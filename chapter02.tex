@@ -1,0 +1,1122 @@
+% Math 51 self-study: Chapter 2 exercises (Section 2.6)
+% Textbook: "Linear Algebra, Multivariable Calculus, and Modern Applications"
+% (Stanford Math 51, version of March 25, 2021).
+% The exercise statements below are paraphrased; check each against the book.
+%
+% Compile with:  latexmk -pdf chapter02.tex
+%
+% ---------- Example: how to write a solution ----------
+% Each solution starts with the final answer inside an answer box,
+% then gives the explanation as ordinary text after the box.
+% (This example is a comment, so it does not appear in the PDF.)
+% An answer box can hold several lines of sentences and displayed equations
+% written with \[...\]. Two limits come from the varwidth package, which
+% shrinks the box to fit: a blank line starts a new line but prints no empty
+% line, and align* is pushed to the right instead of centered.
+% For a blank line inside a box, leave a blank line and then \vspace{\baselineskip}.
+%
+%   \begin{solution}
+%   \begin{enumerate}
+%     \item
+%       \begin{answer}
+%         $\begin{bmatrix} 1 \\ 2 \end{bmatrix} \cdot
+%          \begin{bmatrix} 3 \\ 4 \end{bmatrix} = 11$
+%       \end{answer}
+%       The dot product multiplies matching entries and adds the products
+%       (Definition 2.1.6(i)).
+%     \item
+%       \begin{answer}
+%         Not defined.
+%       \end{answer}
+%       Explanation for part (b) goes here.
+%   \end{enumerate}
+%   \end{solution}
+
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}  % page margins
+\usepackage{amsmath,amssymb}       % bmatrix, align, \mathbb, etc.
+\usepackage{amsthm}                % theorem-style environments
+\usepackage{enumitem}              % (a), (b), (c) lists
+\usepackage{varwidth}              % boxes that shrink to fit their contents
+\usepackage[most]{tcolorbox}       % boxes; [most] enables page-breaking boxes
+
+% ---------- Notation ----------
+\newcommand{\R}{\mathbb{R}}                    % the real numbers
+\newcommand{\vect}[1]{\mathbf{#1}}             % bold vector: \vect{v}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert} % length: \norm{\vect{v}}
+
+% Row spacing in bmatrix (and every other array): n times the normal height
+\renewcommand{\arraystretch}{1.2}
+
+% ---------- Exercise and solution environments ----------
+\theoremstyle{definition}
+\newtheorem*{exercise}{Exercise}               % numbered by hand below
+% \leavevmode\par puts "Solution." on a line of its own, so the first
+% answer box has the full line width to itself.
+\newenvironment{solution}
+  {\begin{proof}[Solution]\leavevmode\par}
+  {\end{proof}}
+
+% Answer box: white background, sharp black border.
+% hbox and varwidth upper make the box only as wide as its widest line.
+% The box can still hold several lines and \[...\] displayed equations;
+% text wraps once it reaches the maximum width, \linewidth-28pt. The 28pt
+% leaves room for the border and padding, so the box stays inside the margin.
+% nobeforeafter keeps the box on the same line as the (a), (b) label.
+% baseline sets how far the label's line sits above the box's bottom edge:
+% the box's height (\tcb@height) minus the border (0.8pt), the top padding
+% (4pt), and the height of one line of text (\ht\strutbox). This lines the
+% label up with the first line of text inside the box.
+% \tcb@height contains @, which LaTeX allows in a name only between
+% \makeatletter and \makeatother.
+% parbox=false lets blank lines inside the box start new paragraphs, each on
+% a new line with no space between paragraphs.
+\makeatletter
+\newtcolorbox{answer}{colback=white, colframe=black,
+  boxrule=0.8pt, arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  hbox, varwidth upper=\linewidth-28pt, nobeforeafter, parbox=false,
+  baseline=\tcb@height-4.8pt-\ht\strutbox,
+  after=\par\medskip}
+\makeatother
+
+% A list inside an answer box would otherwise print the (a), (b) label
+% inside the box, on top of its left border. \leavevmode prints the label
+% before the box starts. (\BeforeBeginEnvironment comes from etoolbox,
+% which tcolorbox loads.)
+\BeforeBeginEnvironment{answer}{\leavevmode}
+
+\setlist[enumerate,1]{label=(\alph*)}
+% Bulleted lists (used only inside answer boxes): no extra vertical space,
+% and an indent only as wide as the bullet, so they fit the narrow box.
+\setlist[itemize]{nosep, leftmargin=*}
+
+\title{Math 51, Chapter 2 Exercises\\
+  \large Vector geometry in $\R^n$ and correlation coefficients (Section 2.6)}
+\author{Jeff Trevino}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\section*{Exercise 2.1}
+\begin{exercise}
+Let
+$\vect{a} = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$,
+$\vect{b} = \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}$, and
+$\vect{c} = \begin{bmatrix} 3 \\ 2 \\ 1 \end{bmatrix}$.
+For each expression, compute its value, or say that it is not defined.
+\begin{enumerate}
+  \item $\vect{a} \cdot (\vect{b} + \vect{c})$
+  \item $(\vect{a} - \vect{b}) \cdot \vect{c}$
+  \item $\norm{\vect{a} + \vect{c}}$
+  \item $(\vect{a} \cdot \vect{b}) + \vect{c}$
+  \item $\norm{-\vect{a}}$
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	$16$
+	\end{answer}
+	$\vect{a} \cdot (\vect{b} + \vect{c}) = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} \cdot \left(\begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix} + \begin{bmatrix} 3 \\ 2 \\ 1 \end{bmatrix}\right)$, which by vector addition (Definition 1.3.1) $= \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} \cdot \begin{bmatrix} 4 \\ 3 \\ 2 \end{bmatrix} $, which equals $4 + 6 + 6 = 16$.
+
+  \item
+  	\begin{answer}
+	$4$
+	\end{answer}
+		$(\vect{a} - \vect{b}) \cdot \vect{c} = \left(\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} - \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}\right) \cdot \begin{bmatrix} 3 \\ 2 \\ 1 \end{bmatrix} = \begin{bmatrix}0\\1\\2\end{bmatrix} \cdot \begin{bmatrix} 3 \\ 2 \\ 1 \end{bmatrix} = 0 + 2 + 2 = 4$.
+
+  \item
+  	\begin{answer}
+	$4\sqrt{3}$
+	\end{answer}
+		$\norm{\vect{a} + \vect{c}} = \norm{\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} + \begin{bmatrix} 3 \\ 2 \\ 1 \end{bmatrix}}$, which equals $\norm{\begin{bmatrix}4\\4\\4\end{bmatrix}}$. We compute its value as $\sqrt{4^2 + 4^2 + 4^2} = 4\sqrt{3}$.
+
+  \item
+  	\begin{answer}
+	Not defined.
+	\end{answer}
+		$(\vect{a} \cdot \vect{b}) + \vect{c}$, $\left(\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} \cdot \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}\right) + \begin{bmatrix} 3 \\ 2 \\ 1 \end{bmatrix}$, is not defined: the dot product of two vectors is a scalar, and we cannot add a scalar to a vector.
+
+  \item
+  	\begin{answer}
+	$\sqrt{14}$
+	\end{answer}
+		$\norm{-\vect{a}} = \norm{\vect{a}}$, because $\norm{c\vect{a}} = |c|\norm{\vect{a}}$, which for $c = -1$ equals $|-1|\norm{\vect{a}} = \norm{\vect{a}} = \sqrt{14}$. Alternatively, the definition of length gives us the same result: $\norm{\begin{bmatrix} -1 \\ -2 \\ -3 \end{bmatrix}} = \sqrt{(-1)^2 + (-2)^2 + (-3)^2} = \sqrt{14}$.
+
+  
+  
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 2.2}
+\begin{exercise}
+Suppose $\vect{a}$, $\vect{b}$, $\vect{c}$ are unit $n$-vectors with
+$\vect{a} \cdot \vect{b} = 0$, $\vect{a} \cdot \vect{c} = \frac{1}{2}$, and
+$\vect{b} \cdot \vect{c} = \frac{1}{5}$. Use the fact that
+$\norm{\vect{v}}^2 = \vect{v} \cdot \vect{v}$ for every $n$-vector $\vect{v}$
+to compute each of the following.
+\begin{enumerate}
+  \item $\norm{\vect{a} + \vect{b}}^2$
+  \item $\norm{\vect{b} - \vect{c}}^2$
+  \item $\norm{\vect{a} + \vect{b} + \vect{c}}^2$
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	2
+	\end{answer}
+	Using Theorem 2.2.1 (parts i, ii, and iii),
+	\[\norm{\vect{a} + \vect{b}}^2 = (\vect{a} + \vect{b}) \cdot (\vect{a} + \vect{b}) = \vect{a} \cdot (\vect{a} + \vect{b}) + \vect{b} \cdot (\vect{a} + \vect{b}) = \vect{a} \cdot \vect{a} + 2(\vect{a} \cdot \vect{b}) + \vect{b} \cdot \vect{b}.\]
+	Because we know that $\vect{a} \cdot \vect{b} = 0$, and that $\norm{\vect{v}}^2 = \vect{v} \cdot \vect{v}$, $\norm{\vect{a} + \vect{b}}^2 = \norm{\vect{a}}^2 + \norm{\vect{b}}^2$. Because $\vect{a}$ and $\vect{b}$ are unit vectors, $\norm{\vect{a}}^2 = \vect{a} \cdot \vect{a} = 1$ and $\norm{\vect{b}}^2 = \vect{b} \cdot \vect{b} = 1$, which means that $\norm{\vect{a} + \vect{b}}^2 = 1 + 1 = 2$. 
+	
+  \item
+  	\begin{answer}
+	$\frac{8}{5}$
+	\end{answer}
+	\[\norm{\vect{b} - \vect{c}}^2 = (\vect{b} - \vect{c}) \cdot (\vect{b} - \vect{c}) = \vect{b} \cdot (\vect{b} - \vect{c}) - \vect{c} \cdot (\vect{b} - \vect{c}) = \vect{b} \cdot \vect{b} - 2(\vect{b} \cdot \vect{c}) + \vect{c} \cdot \vect{c}.\]
+	Because $\vect{v} \cdot \vect{v} = \norm{\vect{v}}^2$, $\vect{b}$ and $\vect{c}$ are unit vectors, and $\vect{b} \cdot \vect{c} = \frac{1}{5}$, $\vect{b} \cdot \vect{b} - 2(\vect{b} \cdot \vect{c}) + \vect{c} \cdot \vect{c} = \norm{\vect{b}}^2 - 2(\frac{1}{5}) + \norm{\vect{c}}^2 = 1 - \frac{2}{5} + 1 = \frac{8}{5} $.
+	
+  \item
+ 	 \begin{answer}
+		$\frac{22}{5}$
+	\end{answer}
+	Through a process like the one above, we expand $\norm{\vect{a} + \vect{b} + \vect{c}}^2$ to
+	\[\vect{a} \cdot \vect{a} + \vect{a} \cdot \vect{b} + \vect{a} \cdot \vect{c}
++ \vect{b} \cdot \vect{a} + \vect{b} \cdot \vect{b} + \vect{b} \cdot \vect{c}
++ \vect{c} \cdot \vect{a} + \vect{c} \cdot \vect{b} + \vect{c} \cdot \vect{c}.\]
+Because $\vect{v} \cdot \vect{w} = \vect{w} \cdot \vect{v}$, we can combine like terms and reduce to
+\[\norm{\vect{a}}^2 + 2(\vect{a} \cdot \vect{b}) + 2(\vect{a} \cdot \vect{c}) + \norm{\vect{b}}^2 + 2(\vect{b} \cdot \vect{c}) + \norm{\vect{c}}^2.\]
+Because we suppose $\vect{a}$, $\vect{b}$, $\vect{c}$ are unit $n$-vectors with $\vect{a} \cdot \vect{b} = 0$, $\vect{a} \cdot \vect{c} = \frac{1}{2}$, and $\vect{b} \cdot \vect{c} = \frac{1}{5}$, this becomes $1 + 2(0) + 2(\frac{1}{2}) + 1 + 2(\frac{1}{5}) + 1 = \frac{22}{5}$.
+  
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 2.3}
+\begin{exercise}
+Work in $\R^2$ with the vector $\begin{bmatrix} 3 \\ 4 \end{bmatrix}$.
+\begin{enumerate}
+  \item Find every nonzero vector perpendicular to
+    $\begin{bmatrix} 3 \\ 4 \end{bmatrix}$, and describe the geometric shape
+    formed by all the vectors perpendicular to it.
+  \item Find every unit vector perpendicular to
+    $\begin{bmatrix} 3 \\ 4 \end{bmatrix}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  
+  	\begin{answer}
+		All nonzero vectors $\begin{bmatrix}x\\y\end{bmatrix}$ that lie along the line through the origin $y = -\frac{3}{4}x$ are perpendicular to $\begin{bmatrix} 3 \\ 4 \end{bmatrix}$.
+	\end{answer}
+  
+  By Definition 2.1.6.iii, we know that two vectors with a dot product of 0 are perpendicular. Suppose another vector $\begin{bmatrix}x\\y\end{bmatrix}$ is perpendicular to $\begin{bmatrix}3\\4\end{bmatrix}$. This means that
+  
+  \[\begin{bmatrix}3\\4\end{bmatrix} \cdot \begin{bmatrix}x\\y\end{bmatrix} = 3x + 4y = 0\quad\text{or}\quad y = -\frac{3}{4}x.\]
+  
+  Reading the above in reverse, all points on the line have a dot product of zero with $\begin{bmatrix}3\\4\end{bmatrix}$ and the geometric shape of all the perpendicular vectors is a line through the origin.
+  
+  \item
+  
+  \begin{answer}
+  The unit vectors perpendicular to $\begin{bmatrix} 3 \\ 4 \end{bmatrix}$ are $\begin{bmatrix}-\frac{4}{5}\\\frac{3}{5}\end{bmatrix}$ and $\begin{bmatrix}\frac{4}{5}\\-\frac{3}{5}\end{bmatrix}$.
+  \end{answer}
+  
+We begin with $\begin{bmatrix} -4 \\ 3 \end{bmatrix}$, a point that lies along the line in (a) through the origin perpendicular to $\begin{bmatrix}3\\4 \end{bmatrix}$. To find the unit vector that points in the same direction as this point, we scale this vector by the reciprocal of its length (see Sections 1.6 and 1.7),
+  
+  \[\norm{\begin{bmatrix}-4\\3\end{bmatrix}} = \sqrt{(-4)^2 + 3^2} =5, \]
+  
+  which gives a unit vector of $\begin{bmatrix}-\frac{4}{5}\\\frac{3}{5}\end{bmatrix}$.
+  
+Also from Section 1.6, because $\norm{c\vect{v}} = |c|\norm{\vect{v}}$, the negative of the unit vector, $\begin{bmatrix}\frac{4}{5}\\-\frac{3}{5}\end{bmatrix}$, also has a length of 1, as $\norm{(-1)\vect{v}} = |-1|\norm{\vect{v}} = \norm{\vect{v}}$.
+
+To prove that there are exactly two unit vectors, consider that by the definition of length $\sqrt{x^2 + y^2} = 1$. As the unit vector points must also lie on the line $y = -\frac{3}{4}x$, we can substitute for $y$ and arrive at
+
+\[x^2 + y^2 = x^2 + (-\frac{3}{4}x)^2 = x^2 + \frac{9}{16}x^2 = \frac{25}{16}x^2 = 1,\]
+
+which by its two solutions demonstrates that there are exactly two $x$ coordinates of perpendicular unit vectors: the two points found above.
+  
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 2.4}
+\begin{exercise}
+Work in $\R^3$ with the vector $\begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix}$.
+\begin{enumerate}
+  \item Find two nonzero vectors perpendicular to
+    $\begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix}$ such that neither is a scalar
+    multiple of the other. Describe the geometric shape formed by all the
+    vectors perpendicular to $\begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix}$.
+  \item Find one unit vector perpendicular to
+    $\begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix}$, and describe the geometric
+    shape formed by all such unit vectors.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	Two nonzero perpendicular vectors that are not scalar multiples of each other are $\begin{bmatrix}0\\2\\-2\end{bmatrix}$ and $\begin{bmatrix}8\\-2\\-2\end{bmatrix}$. The shape formed by all perpendicular vectors will be a plane in $\R^3$.
+
+	\end{answer}
+	
+	A $3$-vector $\begin{bmatrix}x\\y\\z\end{bmatrix}$ is perpendicular to $\begin{bmatrix}1\\2\\2\end{bmatrix}$ if their dot product is $0$. This means that
+	
+	\[x + 2y + 2z = 0.\]
+	
+	$0 + 2(2) + 2(-2) = 0$ and $8 + 2(-2) + 2(-2) = 0$. The shape formed by all perpendicular vectors will be a plane in $\R^3$ described by the equation $x + 2y + 2z = 0$.
+  
+  \item
+  	\begin{answer}
+	$\begin{bmatrix}0\\\frac{2}{2\sqrt{2}}\\\frac{-2}{2\sqrt{2}}\end{bmatrix}$ is a perpendicular unit vector. All perpendicular unit vectors form a circle of radius 1 centered at the origin on the plane found in (a).
+	\end{answer}
+  
+  To find the unit vector that points in the same direction as a non-unit vector, we multiply the vector by the reciprocal of its length (Sections 1.6 and 1.7):
+  
+  \[\frac{1}{\sqrt{0^2 + 2^2 + (-2)^2}}\begin{bmatrix}0\\2\\-2\end{bmatrix} = \frac{1}{2\sqrt{2}}\begin{bmatrix}0\\2\\-2\end{bmatrix} = \begin{bmatrix}0\\\frac{2}{2\sqrt{2}}\\\frac{-2}{2\sqrt{2}}\end{bmatrix}.\]
+  
+The perpendicular unit vectors form a circle of radius 1 centered at the origin on the plane described in (a): every unit vector has a length of 1, and every perpendicular unit vector lies on the plane in (a), which passes through the origin.
+  
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 2.5}
+\begin{exercise}
+\begin{enumerate}
+  \item Sketch all the 2-vectors $\begin{bmatrix} x \\ y \end{bmatrix}$ that
+    make a $45^\circ$ angle with $\begin{bmatrix} 1 \\ -1 \end{bmatrix}$, and
+    mark which of them are unit vectors.
+  \item Find those unit vectors algebraically, using dot products instead of
+    the picture. (The book's point: algebra reaches the same conclusions as
+    geometry, and algebra is what carries over to $\R^n$ for $n > 3$.)
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  
+  (See notebook.)
+  
+  \item
+  \begin{answer}
+  The unit vectors $\begin{bmatrix}1\\0\end{bmatrix}$ and $\begin{bmatrix}0\\-1\end{bmatrix}$ form a $45^\circ$ angle with $\begin{bmatrix}1\\-1\end{bmatrix}$.
+  \end{answer}
+  
+  Because $\cos(45^\circ) = \frac{\sqrt{2}}{2}$, we are looking for unit vectors where both
+  
+  \[\frac{x - y}{\sqrt{x^2 + y^2}\sqrt{(1)^2 + (-1)^2}} = \frac{\sqrt{2}}{2}
+  \quad\text{and}\quad
+  x^2 + y^2 = 1\]
+  
+  Substituting the unit condition into the denominator of the dot product gives
+  
+  \[\frac{x - y}{\sqrt{2}} = \frac{\sqrt{2}}{2}
+  \quad\text{or}\quad
+  x - y = 1
+  \quad\text{or}\quad
+x = y + 1
+  \]
+  
+  Substituting this result back into the unit condition gives
+  
+  \[(y + 1)^2 + y^2 = 1
+  \quad\text{or}\quad
+  (y^2 + 2y + 1) + y^2 = 1
+  \quad\text{or}\quad
+  2y^2 + 2y = 0
+  \quad\text{or}\quad
+  2y(y + 1) = 0
+  \]
+ 
+ and $y = 0, -1$. Because $x = y + 1$, the $2$-vectors $\begin{bmatrix}1\\0\end{bmatrix}$ and $\begin{bmatrix}0\\-1\end{bmatrix}$ are the unit vectors that make a $45^\circ$ angle with $\begin{bmatrix}1\\-1\end{bmatrix}$.
+  
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 2.6}
+\begin{exercise}
+\begin{enumerate}
+  \item Give two orthogonal 1000-vectors $\vect{v}$, $\vect{w}$ in which no
+    entry is 0.
+  \item Give two orthogonal 999-vectors $\vect{v}$, $\vect{w}$ in which no
+    entry is 0.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	$\vect{v}$ can be the $1000$-vector whose entries are all $1$, and $\vect{w}$ can be the $1000$-vector whose first $500$ entries are $1$ and whose last $500$ entries are $-1$.
+	%$\begin{bmatrix}v_1 = 1 \\ \vdots \\ v_{1000} = 1\end{bmatrix}\quad\text{and}\quad  \begin{bmatrix}v_1 = 1 \\ \vdots \\ v_{500} = 1 \\ v_{501} = -1 \\ \vdots \\ v_{1000} = -1\end{bmatrix}$
+	\end{answer}
+	Two perpendicular vectors $\vect{v}$ and $\vect{w}$ have a dot product of 0. When $n$ is even, it is possible for two vectors entirely full of $1$ and $-1$ to be orthogonal (have a dot product of 0). The first $500$ products will be $1 \cdot 1 = 1$ and the last $500$ will be $1 \cdot (-1) = -1$, so $\vect{v} \cdot \vect{w} = 500 - 500 = 0$.
+	
+	
+  
+  \item
+  	\begin{answer}
+	$\vect{v}$ can be the $999$-vector whose first 998 entries have a value of $\frac{-1}{\sqrt{998}}$ and whose 999th entry is $1$, while $\vect{w}$ can be the $999$-vector whose first $998$ entries have a value of $\frac{1}{\sqrt{998}}$ and whose $999$th entry is $1$.	\end{answer}
+	
+	Two perpendicular vectors $\vect{v}$ and $\vect{w}$ have a dot product of 0. When $n$ is odd, entries of only $1$ and $-1$ don't work, because a sum of an odd number of $1$s and $-1$s is always odd, while $0$ is even, and we need another approach. The first $998$ products will total $-1$ and the final product will total $1$, such that $\vect{v} \cdot \vect{w} = -1 + 1 = 0$.
+  
+  
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 2.7}
+\begin{exercise}
+\begin{enumerate}
+  \item Verify that $\vect{v} = \begin{bmatrix} 3 \\ 4 \\ 5 \end{bmatrix}$
+    makes a $45^\circ$ angle with every vector
+    $\vect{u} = \begin{bmatrix} 0 \\ 0 \\ t \end{bmatrix}$ with $t > 0$
+    (the vectors pointing along the positive $z$-axis in $\R^3$).
+  \item For $x > 0$, express the cosine of the angle between
+    $\vect{w} = \begin{bmatrix} 1 \\ -4 \\ 1 \end{bmatrix}$ and
+    $\vect{z} = \begin{bmatrix} x \\ 1 \\ -1 \end{bmatrix}$ in terms of $x$.
+    Differentiate this expression to find the $x$ at which the angle is
+    largest, and use it to confirm that the largest angle is $120^\circ$,
+    that is, $30^\circ$ past a right angle. (Pictures may suggest that the
+    angle shrinks as $x \to \infty$; you are not asked to prove that.)
+    No calculator is needed.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	For every $t > 0$, $\cos(\theta) = \frac{\sqrt{2}}{2}$, so $\theta = 45^\circ$.
+	\end{answer}
+  
+  $\cos(45^\circ) = \frac{\sqrt{2}}{2}$, and we must show that:
+  
+  \[\cos(\theta) = \frac{\sqrt{2}}{2} = \frac{\vect{v} \cdot \vect{u}}{\norm{\vect{v}}\norm{\vect{u}}}\]
+  
+  We observe that $\vect{u} = t\begin{bmatrix}0\\0\\1\end{bmatrix}$. Let $\vect{e} = \begin{bmatrix}0\\0\\1\end{bmatrix}$. Using properties of vector lengths (Section 1.6) and dot products (Theorem 2.2.1), this gives
+  
+  \[\frac{\vect{v} \cdot \vect{u}}{\norm{\vect{v}}\norm{\vect{u}}}
+  = \frac{\vect{v} \cdot t\vect{e}}{\norm{\vect{v}}\norm{t\vect{e}}}
+  = \frac{t(\vect{v} \cdot \vect{e})}{|t|\norm{\vect{v}}\norm{\vect{e}}}\]
+  
+  Because $t > 0$, $|t| = t$ and $t$ cancels, leaving $\frac{\vect{v} \cdot \vect{e}}{\norm{\vect{v}}\norm{\vect{e}}}$. This equals $\frac{5}{\sqrt{50}} = \frac{\sqrt{2}}{2}$. If $\cos(\theta) = \frac{\sqrt{2}}{2}$, $\theta = 45^\circ$, and $\vect{v}$ makes a $45^\circ$ angle with every vector $\vect{u}$ with $t > 0$.
+  
+  \item
+ 
+  \begin{answer}
+  The cosine of the angle in terms of $x$ between
+    $\vect{w} = \begin{bmatrix} 1 \\ -4 \\ 1 \end{bmatrix}$ and
+    $\vect{z} = \begin{bmatrix} x \\ 1 \\ -1 \end{bmatrix}$ is
+    
+    \[f(x) = \frac{x -5}{\sqrt{18(x^2 + 2)}}.\]
+    
+    For $x > 0$ there is no largest angle: the angle decreases toward $\approx 146.4^\circ$ as $x \rightarrow 0$. The derivative's only critical point, $x = -\frac{2}{5}$, gives $150^\circ$, not $120^\circ$.
+
+\end{answer}
+
+  By the quotient rule, the derivative of this function is
+  
+  \[f'(x) = \frac{1}{\sqrt{18}}\frac{5x + 2}{(x^2 + 2)^{3/2}}.\]
+ 
+ When $x = -\frac{2}{5}$, the derivative is zero. When $x < -\frac{2}{5}$, the derivative is negative, and when $x > -\frac{2}{5}$, the derivative is positive; the minimum value of $\cos(\theta)$ occurs at $ x = \frac{-2}{5}$. Because $\cos(\theta)$ decreases from $0^\circ$ to $180^\circ$, the smallest value of $\cos(\theta)$ corresponds to the largest angle.
+ 
+ Substituting into $f(x)$, 
+ 
+ \[\cos(\theta) = \frac{\frac{-2}{5} - 5}{\sqrt{18((\frac{-2}{5})^2 + 2)}} = \frac{\frac{-27}{5}}{\frac{18\sqrt{3}}{5}} = -\frac{27}{18\sqrt3} = -\frac{3}{2\sqrt3} = -\frac{\sqrt{3}}{2},\]
+ 
+ the $\arccos$ of which is $150^\circ$, not $120^\circ$. Although the question asks about $x > 0$, the largest angle occurs when $x < 0$. For $x > 0$, $5x + 2 > 0$, so $f'(x) > 0$ and the angle decreases as $x$ increases. This means that no $x > 0$ gives a largest angle: as $x \rightarrow 0$, $\cos(\theta) \rightarrow -\frac{5}{6}$, and the angle approaches $\cos^{-1}(-\frac{5}{6}) \approx 146.4^\circ$ without reaching it.
+ 
+  
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 2.8}
+\begin{exercise}
+Use the formula $\vect{v} \cdot \vect{w} = (\cos\theta)\norm{\vect{v}}\norm{\vect{w}}$,
+for nonzero 3-vectors $\vect{v}$, $\vect{w}$ at angle $\theta$, to do the
+following.
+\begin{enumerate}
+  \item Give nonzero 3-vectors $\vect{v}$, $\vect{w}$ with
+    $\lvert \vect{v} \cdot \vect{w} \rvert < \norm{\vect{v}}\norm{\vect{w}}$.
+  \item Give nonzero 3-vectors $\vect{v}$, $\vect{w}$ with
+    $\lvert \vect{v} \cdot \vect{w} \rvert = \norm{\vect{v}}\norm{\vect{w}}$.
+  \item Explain why no nonzero 3-vectors $\vect{v}$, $\vect{w}$ satisfy
+    $\lvert \vect{v} \cdot \vect{w} \rvert > \norm{\vect{v}}\norm{\vect{w}}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	$|\vect{v} \cdot \vect{w}| < \norm{\vect{v}}\norm{\vect{w}}$
+	for nonzero $3$-vectors 
+	$\vect{v} = \begin{bmatrix}0\\0\\1\end{bmatrix}$ and $\vect{w} = \begin{bmatrix}0\\1\\1\end{bmatrix}$.
+	\end{answer}
+	
+	By $|\vect{v} \cdot \vect{w}| = |\cos\theta|\norm{\vect{v}}\norm{\vect{w}}$, if $|\vect{v} \cdot \vect{w}| < \norm{\vect{v}}\norm{\vect{w}}$, $|\cos{\theta}| < 1$. $|\cos{\theta}| = 1$ when one vector is a multiple of the other, and we need two $3$-vectors that aren't multiples of one another. For the $3$-vectors $\begin{bmatrix}0\\0\\1\end{bmatrix}$ and $\begin{bmatrix}0\\1\\1\end{bmatrix}$, $|\cos(\theta)| = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}$, and
+	\[
+		|\vect{v} \cdot \vect{w}| = 1
+	\]
+	\[
+		\norm{\vect{v}}\norm{\vect{w}} = \sqrt{2}
+	\]
+  
+  
+  \item
+	
+	\begin{answer}
+	$|\vect{v} \cdot \vect{w}| = \norm{\vect{v}}\norm{\vect{w}}$
+	for nonzero $3$-vectors 
+	$\vect{v} = \begin{bmatrix}2\\3\\4\end{bmatrix}$ and $\vect{w} = \begin{bmatrix}-2\\-3\\-4\end{bmatrix}$.
+	\end{answer}
+	
+	By $|\vect{v} \cdot \vect{w}| = |\cos(\theta)|\norm{\vect{v}}\norm{\vect{w}}$, if $|\vect{v} \cdot \vect{w}| = \norm{\vect{v}}\norm{\vect{w}}$, $|\cos{\theta}| = 1$. $|\cos{\theta}| = 1$ when one vector is a multiple of the other, and we need two $3$-vectors that are multiples of one another. For the $3$-vectors $\begin{bmatrix}2\\3\\4\end{bmatrix}$ and $\begin{bmatrix}-2\\-3\\-4\end{bmatrix}$, $|\cos(\theta)| = 1$, and
+	\[
+		|\vect{v} \cdot \vect{w}| = 29
+	\]
+	\[
+		\norm{\vect{v}}\norm{\vect{w}} = 29
+	\]
+  
+  \item
+    	\begin{answer}
+	
+	By $|\vect{v} \cdot \vect{w}| = |\cos\theta|\norm{\vect{v}}\norm{\vect{w}}$,  because $0 \le |\cos(\theta)| \le 1$, $0 \le |\vect{v} \cdot \vect{w}| \le \norm{\vect{v}}\norm{\vect{w}}$, and $|\vect{v} \cdot \vect{w}|$ can equal but not exceed $\norm{\vect{v}}\norm{\vect{w}}$.
+	
+	\end{answer}
+	
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 2.9}
+\begin{exercise}
+Use the formula
+\[
+  \norm{\vect{v} + \vect{w}}^2
+  = (\vect{v} + \vect{w}) \cdot (\vect{v} + \vect{w})
+  = \norm{\vect{v}}^2 + 2\,\vect{v} \cdot \vect{w} + \norm{\vect{w}}^2
+\]
+to give nonzero $\vect{v}, \vect{w} \in \R^3$ for each case.
+\begin{enumerate}
+  \item $\norm{\vect{v} + \vect{w}}^2 = \norm{\vect{v}}^2 + \norm{\vect{w}}^2$
+  \item $\norm{\vect{v} + \vect{w}}^2 > \norm{\vect{v}}^2 + \norm{\vect{w}}^2$
+  \item $\norm{\vect{v} + \vect{w}}^2 < \norm{\vect{v}}^2 + \norm{\vect{w}}^2$
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}  
+
+The formula tells us that
+  \[
+  \norm{\vect{v} + \vect{w}}^2 - (\norm{\vect{v}}^2 + \norm{\vect{w}}^2)
+  = 2\,\vect{v} \cdot \vect{w},
+  \]
+  
+  which entails that the value of $\vect{v} \cdot \vect{w}$ determines each of the $3$ conditions above. When
+  
+  \[
+  \vect{v} \cdot \vect{w} = 0, \norm{\vect{v} + \vect{w}}^2 = \norm{\vect{v}}^2 + \norm{\vect{w}}^2;
+   \]
+   \[ 
+    \vect{v} \cdot \vect{w} > 0, \norm{\vect{v} + \vect{w}}^2 > \norm{\vect{v}}^2 + \norm{\vect{w}}^2;
+    \]
+    \[
+        \vect{v} \cdot \vect{w} < 0, \norm{\vect{v} + \vect{w}}^2 < \norm{\vect{v}}^2 + \norm{\vect{w}}^2.
+    \]
+    
+    To satisfy each of the three conditions, we choose nonzero vector pairs in $\R^3$ that match each case of $\vect{v} \cdot \vect{w}$:
+    
+    \[
+    (-1)(2) + (1)(-2) + (4)(1) = 0
+    \]
+    
+    \[
+    (1)(2) + (1)(2) + (4)(1) = 8 > 0
+    \]
+    
+    \[
+    (-1)(2) + (-1)(2) + (-4)(1) = -8 < 0
+    \]
+
+
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	$
+		\begin{bmatrix}
+		-1\\1\\4
+		\end{bmatrix}
+	$
+	and
+	$
+		\begin{bmatrix}
+		2\\-2\\1
+		\end{bmatrix}
+	$
+	\end{answer}
+  
+  \item
+  	\begin{answer}
+	$
+		\begin{bmatrix}
+		1\\1\\4
+		\end{bmatrix}
+	$
+	and
+	$
+		\begin{bmatrix}
+		2\\2\\1
+		\end{bmatrix}
+	$
+	\end{answer}
+  
+  \item
+  	\begin{answer}
+	$
+		\begin{bmatrix}
+		-1\\-1\\-4
+		\end{bmatrix}
+	$
+	and
+	$
+		\begin{bmatrix}
+		2\\2\\1
+		\end{bmatrix}
+	$
+	\end{answer}
+  
+  
+
+  
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 2.10}
+\begin{exercise}
+Let $\vect{v}$ and $\vect{w}$ be nonzero $n$-vectors.
+\begin{enumerate}
+  \item Prove that if $\vect{v} + \vect{w}$ and $\vect{v} - \vect{w}$ are
+    perpendicular, then $\vect{v}$ and $\vect{w}$ have the same length.
+  \item Prove the converse: if $\vect{v}$ and $\vect{w}$ have the same
+    length, then $\vect{v} + \vect{w}$ and $\vect{v} - \vect{w}$ are
+    perpendicular.
+\end{enumerate}
+\end{exercise}
+\break
+\begin{solution}
+\begin{enumerate}
+  \item
+  % -------------------------- 2.10a Answer --------------------------
+  	\begin{answer}
+	Assuming $\vect{v} + \vect{w}$ and $\vect{v} - \vect{w}$ are perpendicular, we must show that $\vect{v}$ and $\vect{w}$ have the same length. By Definition 2.1.6.3, we know that
+	
+	\[
+	(\vect{v} + \vect{w}) \cdot (\vect{v} - \vect{w}) = 0.
+	\]
+
+By Theorem 2.2.1(iii),
+
+	\[
+	(\vect{v} + \vect{w}) \cdot (\vect{v} - \vect{w}) = \vect{v} \cdot (\vect{v} - \vect{w}) + \vect{w} \cdot (\vect{v} - \vect{w}) = 0.
+	\]
+
+This expands to
+
+	\[
+	(\vect{v} \cdot \vect{v}) + (\vect{v} \cdot -\vect{w}) + (\vect{w} \cdot \vect{v}) + (\vect{w} \cdot -\vect{w}) = 0.
+	\]
+	
+Again by 2.2.1(iii), $\vect{v} \cdot (c\vect{w}) = c(\vect{v} \cdot \vect{w})$, so
+	\[
+	(\vect{v} \cdot \vect{v}) + -(\vect{v} \cdot \vect{w}) + (\vect{w} \cdot \vect{v}) + -(\vect{w} \cdot \vect{w}) = 0.
+	\]
+	
+By theorem 2.2.1(i), $\vect{v} \cdot \vect{w} = \vect{w} \cdot \vect{v}$, and
+
+	\[
+	(\vect{v} \cdot \vect{v}) - (\vect{v} \cdot \vect{w}) + (\vect{v} \cdot \vect{w}) - (\vect{w} \cdot \vect{w}) = 0.
+	\]
+
+The middle terms cancel and we're left with
+
+	\[
+	(\vect{v} \cdot \vect{v}) = (\vect{w} \cdot \vect{w}) .
+	\]
+
+By Theorem 2.2.1(ii), $\vect{v} \cdot \vect{v} = \norm{\vect{v}}^2$, and the above becomes
+
+	\[
+	\norm{\vect{v}}^2 = \norm{\vect{w}}^2
+	\]
+
+Because the length of a vector is always $\ge 0$, this also means that
+
+	\[
+	\norm{\vect{v}} = \norm{\vect{w}}.
+	\]
+
+	\end{answer}
+  
+  \item
+    % -------------------------- 2.10b Answer --------------------------
+  	\begin{answer}
+	
+	Assuming that $\norm{\vect{v}} = \norm{\vect{w}}$, we must show that $(\vect{v} + \vect{w}) \cdot (\vect{v} - \vect{w}) = 0$.
+	
+	Because the length of a vector is always $\ge 0$, this also means that
+
+	\[
+	\norm{\vect{v}}^2 = \norm{\vect{w}}^2
+	\]
+	
+	By Theorem 2.2.1(ii), $\norm{\vect{v}}^2 = \vect{v} \cdot \vect{v}$, the above becomes
+
+	\[
+	(\vect{v} \cdot \vect{v}) - (\vect{w} \cdot \vect{w}) = 0 .
+	\]
+
+Adding two middle terms that cancel gives
+
+	\[
+	(\vect{v} \cdot \vect{v}) - (\vect{v} \cdot \vect{w}) + (\vect{v} \cdot \vect{w}) - (\vect{w} \cdot \vect{w}) = 0.
+	\]
+	
+By theorem 2.2.1(i), $\vect{v} \cdot \vect{w} = \vect{w} \cdot \vect{v}$, and
+	\[
+	(\vect{v} \cdot \vect{v}) - (\vect{v} \cdot \vect{w}) + (\vect{w} \cdot \vect{v}) - (\vect{w} \cdot \vect{w}) = 0,
+	\]
+
+which by theorem 2.2.1(iii) becomes
+		\[
+	\vect{v} \cdot (\vect{v} - \vect{w}) + \vect{w} \cdot (\vect{v} - \vect{w}) = 0,
+	\]
+
+and again by theorem 2.2.1(iii) becomes
+	\[
+	(\vect{v} + \vect{w}) \cdot (\vect{v} - \vect{w}) = 0,
+	\]
+		so $(\vect{v} + \vect{w})$ and $(\vect{v} - \vect{w})$ are perpendicular by Definition 2.1.6(iii).
+	
+  	\end{answer}
+  
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 2.11}
+\begin{exercise}
+Let $\vect{v}$ and $\vect{w}$ be nonzero 2-vectors of equal length.
+\begin{enumerate}
+  \item Using dot products (Definition 2.1.6), prove that
+    $\vect{v} + \vect{w}$ bisects the angle between $\vect{v}$ and
+    $\vect{w}$. (Equivalently, the angle between $\vect{v} + \vect{w}$ and
+    $\vect{v}$ equals the angle between $\vect{v} + \vect{w}$ and $\vect{w}$;
+    you may find this form easier. By the parallelogram picture, this also
+    explains the Euclidean fact that a diagonal of a rhombus bisects the
+    rhombus's angles at its two ends.)
+  \item For $\vect{v} = \begin{bmatrix} 3 \\ 4 \end{bmatrix}$ and
+    $\vect{w} = \begin{bmatrix} 5 \\ 0 \end{bmatrix}$, find a nonzero
+    $\vect{u} \in \R^2$ that bisects the angle between $\vect{v}$ and
+    $\vect{w}$.
+  \item For $\vect{v}' = \begin{bmatrix} 4 \\ 3 \end{bmatrix}$ and
+    $\vect{w}' = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$, which do not have
+    the same length, find a nonzero $\vect{u}' \in \R^2$ that bisects the
+    angle between $\vect{v}'$ and $\vect{w}'$. (Hint: does replacing
+    $\vect{w}'$ with a positive scalar multiple of it change the angle?)
+\end{enumerate}
+\end{exercise}
+\break
+\begin{solution}
+\begin{enumerate}
+
+
+  \item
+  	\begin{answer}
+	
+	Given $\vect{v}$, $\vect{w}$, and $\vect{v} + \vect{w}$ are nonzero and $\norm{\vect{v}} = \norm{\vect{w}} = l$, we must show that the angle between $\vect{v} + \vect{w}$ and $\vect{v}$ equals the angle between $\vect{v} + \vect{w}$ and $\vect{w}$. By the angle formula in Definition 2.1.6(ii), the cosines of the angle between $\vect{v} + \vect{w}$ and $\vect{v}$ and of the angle between $\vect{v} + \vect{w}$ and $\vect{w}$ are
+	\[
+	\cos(\angle_{v, v + w}) = \frac{\vect{v} \cdot (\vect{v} + \vect{w})}{l\norm{\vect{v} + \vect{w}}} \quad\text{and}\quad \cos(\angle_{w, v + w}) = \frac{\vect{w} \cdot (\vect{v} + \vect{w})}{l\norm{\vect{v} + \vect{w}}}
+	\]
+	
+	By Theorem 2.2.1(iii), the above numerator expands to
+	
+	\[
+	\frac{\vect{v} \cdot \vect{v} + \vect{v} \cdot \vect{w}}{l\norm{\vect{v} + \vect{w}}} \quad\text{and}\quad \frac{\vect{w} \cdot \vect{v} + \vect{w} \cdot \vect{w}}{l\norm{\vect{v} + \vect{w}}}.
+	\]
+	
+	By Theorem 2.2.1(ii), $\vect{v} \cdot \vect{v} = \norm{\vect{v}}^2$, and
+	\[
+	\frac{\norm{\vect{v}}^2 + \vect{v} \cdot \vect{w}}{l\norm{\vect{v} + \vect{w}}} \quad\text{and}\quad \frac{\vect{w} \cdot \vect{v} + \norm{\vect{w}}^2}{l\norm{\vect{v} + \vect{w}}}.
+	\]
+	
+	By Theorem 2.2.1(i), $\vect{v} \cdot \vect{w} = \vect{w} \cdot \vect{v}$:
+		\[
+	\frac{\norm{\vect{v}}^2 + \vect{v} \cdot \vect{w}}{l\norm{\vect{v} + \vect{w}}} \quad\text{and}\quad \frac{\vect{v} \cdot \vect{w} + \norm{\vect{w}}^2}{l\norm{\vect{v} + \vect{w}}}.
+	\]
+	
+	Because $\norm{\vect{v}} = \norm{\vect{w}} = l$ and a vector length is always positive, $\norm{\vect{v}}^2 = \norm{\vect{w}}^2 = l^2$, and we see that the two cosines are equal:
+	\[
+	\frac{l^2 + \vect{v} \cdot \vect{w}}{l\norm{\vect{v} + \vect{w}}} = \frac{l^2 + \vect{v} \cdot \vect{w}}{l\norm{\vect{v} + \vect{w}}}.
+	\]
+	
+	Because $\cos$ decreases on the interval $0^\circ \le \theta \le 180^\circ$, the two equal cosines indicate two equal angles.
+	
+	\end{answer}
+  
+  \item
+  	\begin{answer}
+	(2, 1)
+	\end{answer}
+	
+	By Definition 2.1.6(ii),
+	\[
+		\frac{3u_x + 4u_y}{5\norm{\vect{u}}} = \frac{5u_x}{5\norm{\vect{u}}}
+	\]
+	or
+		\[
+		2u_y = u_x
+	\]
+	
+	So for example the nonzero $\vect{u}$ in $\R^2$ (2, 1) bisects the angle formed by vectors $\vect{v}$ and $\vect{w}$, as shown by the way it forms the same angle with both vectors:
+			\[
+		\frac{2(3) + 1(4)}{5\sqrt{5}} = \frac{2(5) + 1(0)}{5\sqrt{5}}
+	\]
+  
+  
+  \item
+	\begin{answer}
+	(3, 1)
+	\end{answer}
+	
+	By Definition 2.1.6(ii),
+	\[
+		\frac{4u_x + 3u_y}{5\norm{\vect{u}}} = \frac{u_x}{\norm{\vect{u}}}
+	\]
+	and
+		\[
+		\frac{4}{5}u_x + \frac{3}{5}u_y = u_x
+	\]
+	
+	which reduces to
+	
+			\[
+		\frac{3}{5}u_y = \frac{1}{5}u_x
+	\]
+	
+	and further to
+	
+				\[
+		u_y = \frac{1}{3}u_x
+	\]
+	
+	So for example the nonzero $\vect{u}$ in $\R^2$ (3, 1) bisects the angle formed by vectors $\vect{v}$ and $\vect{w}$, as shown by the way it forms the same angle with both vectors:
+			\[
+		\frac{3(4) + 1(3)}{5\sqrt{10}} = \frac{3(1) + 1(0)}{\sqrt{10}} = \frac{3}{\sqrt{10}}
+	\]
+  
+
+	
+	Replacing $\vect{w'}$ with a positive scalar multiple doesn't change the angle because, as stated in Theorem 2.2.1(iii),
+	\[
+	\vect{v} \cdot (c\vect{w}) = c(\vect{v} \cdot \vect{w})
+	\]
+	In tandem with Section 1.6,
+	\[
+	\norm{c\vect{v}} = |c|\norm{\vect{v}},
+	\]
+	
+	the 2.1.6(ii) angle theorem reduces as
+	\[
+	\frac{\vect{v} \cdot c\vect{u}}{\norm{\vect{v}}\norm{c\vect{u}}}
+	= \frac{c(\vect{v} \cdot \vect{u})}{|c|\norm{\vect{v}}\norm{\vect{u}}}
+	\]
+	
+	Because $c > 0$, $|c| = c$ and $c$ cancels, leaving only
+\[
+	\frac{(\vect{v} \cdot \vect{u})}{\norm{\vect{v}}\norm{\vect{u}}}
+	\]
+
+
+  
+  
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 2.12}
+\begin{exercise}
+This exercise connects an algebraic and a geometric description of a plane
+in $\R^3$, a topic Chapter 3 develops in detail. Let
+$\vect{n} = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$.
+\begin{enumerate}
+  \item Find a nonzero vector perpendicular to $\vect{n}$.
+  \item Find scalars $a$, $b$, $c$ such that the 3-vectors perpendicular to
+    $\vect{n}$ are exactly the $\begin{bmatrix} x \\ y \\ z \end{bmatrix}$
+    satisfying $ax + by + cz = 0$.
+  \item Find a nonzero 3-vector perpendicular to the plane given by
+    $3x + 4y + 5z = 0$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	$\begin{bmatrix}2\\-1\\0\end{bmatrix}$ is a nonzero vector perpendicular to $\vect{n}$.
+	\end{answer}
+  
+  Nonzero vectors perpendicular to $\begin{bmatrix}1\\2\\3\end{bmatrix}$ satisfy the equation for the plane $x + 2y + 3z = 0$ (and lie on this plane). This is one condition on three unknowns, and we have two free variables. Taking $x = 2$ and $z = 0$ gives us $2 + 2y = 0$ and $y = -1$, so $\begin{bmatrix}2\\-1\\0\end{bmatrix}$. We check that $1(2) + 2(-1) + 0 = 0$.
+  
+  \item
+  \begin{answer}
+  Scalars $a$, $b$, and $c$ are $1$, $2$, and $3$ respectively.
+  \end{answer}
+  
+  The $3$-vectors perpendicular to $\vect{n}$ lie on the plane $x + 2y + 3z = 0$: every vector $\begin{bmatrix}x\\y\\z\end{bmatrix}$ perpendicular to $\begin{bmatrix}1\\2\\3\end{bmatrix}$ satisfies $\begin{bmatrix}1\\2\\3\end{bmatrix} \cdot \begin{bmatrix}x\\y\\z\end{bmatrix} = 0$ and this is the same as satisfying $x + 2y + 3z = 0$. Every vector that satisfies $x + 2y + 3z = 0$ is perpendicular to $\begin{bmatrix}1\\2\\3\end{bmatrix}$ because $x + 2y + 3z = 0$ is the same as $\begin{bmatrix}1\\2\\3\end{bmatrix} \cdot \begin{bmatrix}x\\y\\z\end{bmatrix} = 0$, which is the definition of orthogonality for the dot product.
+  
+  
+  \item
+  	\begin{answer}
+		$\begin{bmatrix}3\\4\\5\end{bmatrix}$ is a nonzero $3$-vector perpendicular to the plane $3x + 4y + 5z =0$.
+	\end{answer}
+	
+	Because $3x + 4y + 5z =0$ equals $\begin{bmatrix}3\\4\\5\end{bmatrix} \cdot \begin{bmatrix}x\\y\\z\end{bmatrix} = 0$, and a zero dot product indicates orthogonality, the nonzero $3$-vector $\begin{bmatrix}3\\4\\5\end{bmatrix}$ is perpendicular to every point on the plane $3x + 4y + 5z =0$. 
+  
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 2.13}
+\begin{exercise}
+Let $P = \begin{bmatrix} x \\ y \end{bmatrix}$ and
+$\vect{v} = \begin{bmatrix} v_1 \\ v_2 \end{bmatrix}$ be nonzero 2-vectors,
+and let $\ell$ be the line through the origin made of all scalar multiples
+of $\vect{v}$. The shortest distance from $P$ to $\ell$ is the length of the
+segment $L'$ that contains $P$ and is perpendicular to $\ell$. Let $\vect{v}'$
+be the vector from the origin to the point where $\ell$ meets $L'$; so
+$\vect{v}'$ is a scalar multiple of $\vect{v}$. (Figure 2.6.1 in the book
+shows two cases: the angle between $\vect{v}$ and $P$ acute, and obtuse.)
+
+The goal is a formula for $\vect{v}'$ as a scalar multiple of $\vect{v}$,
+with the scalar computed from dot products in the same way in every case.
+This shows how dot-product algebra avoids the case-checking (acute or
+obtuse?) that pictures require.
+\begin{enumerate}
+  \item Let $\vect{w}$ be a 2-vector parallel to $L'$ with the same length
+    as $L'$ (the distance from $P$ to $\ell$); there are two such vectors,
+    one for each direction. Using the figure, explain why
+    $P \pm \vect{w} = \vect{v}'$, where the sign depends on the direction
+    of $\vect{w}$.
+  \item Using (a) and the fact that $\vect{v}$ is orthogonal to
+    $\pm\vect{w}$, show that the scalar $\lambda$ with
+    $\vect{v}' = \lambda\vect{v}$ is
+    $\lambda = (\vect{v} \cdot P)/\norm{\vect{v}}^2$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+
+  \item
+  
+  	\begin{answer}
+	By the figure, vector $\vect{v'} - P$ is parallel to $L'$ and has the same length; this means it is $\vect{w}$. The other $\vect{w}$ spans the same two endpoints in the opposite direction: $\vect{w} = P - \vect{v'}$. Considering both values for $\vect{w}$, $ P + (\vect{v'} - P) = \vect{v'}$ and $P - (P - \vect{v'}) = \vect{v'}$, so $P \pm \vect{w} = \vect{v'}$.
+		
+	\end{answer}
+	
+  
+  \item
+  \begin{answer}
+  
+If we know from (a) that $\vect{w} = \vect{v'} - P$, then $\vect{w} = \lambda\vect{v} - P$ and
+  \[
+  \vect{w} = (\lambda\vect{v}_x - P_x, \lambda\vect{v}_y - P_y).
+  \]
+  
+If $\vect{v}$ is orthogonal to $\vect{w}$, then $\vect{v} \cdot \vect{w} = 0$, and
+  \[
+  (\lambda\vect{v}_x - P_x)\vect{v}_x + (\lambda\vect{v}_y - P_y)\vect{v}_y = 0,
+  \]
+  
+  which expands to
+  \[
+  \lambda\vect{v}_x^2 - P_x\vect{v}_x + \lambda\vect{v}_y^2 - P_y\vect{v}_y = 0.
+  \]
+  
+  Because we know $\vect{v} \ne 0$, we can solve for $\lambda$ as
+  \[
+  \lambda = \frac{P_x\vect{v}_x + P_y\vect{v}_y}{\vect{v}_x^2 + \vect{v}_y^2}.
+  \]
+  
+  By the definition of the dot product (Definition 2.1.6(i)) and Theorem 2.2.1(ii),
+  \[
+\lambda = \frac{P \cdot \vect{v}}{\norm{\vect{v}}^2}.
+  \]
+  By Theorem 2.2.1(i), $P \cdot \vect{v} = \vect{v} \cdot P$, and
+  \[
+  	\lambda = \frac{(\vect{v} \cdot P)}{\norm{\vect{v}}^2}.
+  \]
+  
+  \end{answer}
+  
+  
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 2.14}
+\begin{exercise}
+Consider the four data points $(1, 1)$, $(-1, -1)$, $(k, -k)$, $(-k, k)$,
+where $k$ is a nonzero scalar.
+\begin{enumerate}
+  \item Compute the correlation coefficient $r$ when $k = 1$, and plot the
+    four points in that case (they form a symmetric picture).
+  \item Compute the correlation coefficient $r(k)$ for general $k$. Explain,
+    first algebraically and then geometrically, why $-1 < r(k) < 1$ always;
+    that is, give both kinds of reason that $r(k) = \pm 1$ is impossible.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	The correlation coefficient r = 0.
+	\end{answer}
+  	
+	$\vect{X} = \begin{bmatrix}1\\-1\\1\\-1\end{bmatrix}$
+	$\vect{Y} = \begin{bmatrix}1\\-1\\-1\\1\end{bmatrix}$
+	$r = \frac{0}{4} = 0$
+  
+  \item
+  	\begin{answer}
+	The correlation coefficient $r(k) = \frac{1 - k^2}{1 + k^2}.$
+
+	\vspace{\baselineskip}	
+	Algebraically, solving $r(k) = 1$ for $k$ gives
+	\[
+		1 - k^2 = 1 + k^2
+	\]
+	\[
+		0 = 2k^2
+	\]
+	so $k = 0$, but $ k \ne 0$, so there is no solution to $r(k) = 1$.
+	
+		\vspace{\baselineskip}
+
+	And solving $r(k) = -1$ for $k$ gives
+	\[
+		1 - k^2 = -1(1 + k^2)
+	\]
+		\[
+		1 - k^2 = -1 - k^2
+	\]
+	\[
+		1 = -1,
+	\]
+	
+	so there is no solution to $r(k) = -1$.
+		
+	\vspace{\baselineskip}
+	Geometrically, the first two points, $(1, 1)$ and $(-1, -1)$ suggest a line with a slope of $1$ through the origin where, if $y = mx$, $m = 1$; on the other hand, the third and fourth points $(k, -k)$ and $(-k, k)$ suggest an orthogonal line with a slope of $-1$ through the origin where, if $y = mx$, $m = -1$. ($k \ne 0$, and the third and fourth points cannot lie on the line $y = x$.) A correlation coefficient $r$ of $1$ or $-1$ would require all points to lie on a single line, but no single line can have both $m = 1$ and $m = -1$, so $r(k) = \pm 1$ is impossible.
+	\end{answer}
+  
+  $\vect{X} = \begin{bmatrix}1\\-1\\k\\-k\end{bmatrix}$
+	$\vect{Y} = \begin{bmatrix}1\\-1\\-k\\k\end{bmatrix}$
+	$r = \frac{2(1 - k^2)}{2(1 + k^2)} = \frac{1 - k^2}{1 + k^2}$
+	
+	
+  
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 2.15}
+\begin{exercise}
+For each set of five data points below, write the 5-vectors $\vect{X}$ and
+$\vect{Y}$ and compute the correlation coefficient $r$. Then compare $r$
+with a plot of the points (the book plots each set), and say in your own
+words what $r$ tells you about the data.
+\begin{enumerate}
+  \item $(-2, -4)$, $(-1, -2)$, $(0, 0)$, $(1, 2)$, $(2, 4)$
+  \item $(-2, -5)$, $(-1, 3)$, $(0, 1)$, $(1, -3)$, $(2, 4)$
+  \item $(-2, 6)$, $(-1, 2)$, $(0, -1)$, $(1, -2)$, $(2, -5)$
+  \item $(-2, 4)$, $(-1, -2)$, $(0, -1)$, $(1, 3)$, $(2, -4)$
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	$\vect{X} = \begin{bmatrix}-2\\-1\\0\\1\\2\end{bmatrix}$
+	$\vect{Y} = \begin{bmatrix}-4\\-2\\0\\2\\4\end{bmatrix}$
+	$r = \frac{(8 + 2 + 0 + 2 + 8)}{\sqrt{4 + 1 + 0 + 1 + 4}\sqrt{16 + 4 + 0 + 4 + 16}}$
+	$= \frac{20}{\sqrt{10}\sqrt{40}}$
+	$= \frac{20}{20} = 1$
+	
+	\vspace{\baselineskip}
+	These points all land on the same positively sloping line.
+	\end{answer}
+  
+  \item
+  \begin{answer}
+	$\vect{X} = \begin{bmatrix}-2\\-1\\0\\1\\2\end{bmatrix}$
+	$\vect{Y} = \begin{bmatrix}-5\\3\\1\\-3\\4\end{bmatrix}$
+	$r = \frac{(10 - 3 + 0 - 3 + 8)}{\sqrt{4 + 1 + 0 + 1 + 4}\sqrt{25 + 9 + 1 + 9 + 16}}$
+	$= \frac{12}{\sqrt{10}\sqrt{60}}$
+	$= \frac{12}{10\sqrt{6}} \approx 0.490 $
+	
+	\vspace{\baselineskip}
+	These points don't really land on any line, but they have more to do with a positively sloping line than with a negatively sloping one.
+	\end{answer}
+  
+  \item
+  \begin{answer}
+	$\vect{X} = \begin{bmatrix}-2\\-1\\0\\1\\2\end{bmatrix}$
+	$\vect{Y} = \begin{bmatrix}6\\2\\-1\\-2\\-5\end{bmatrix}$
+	$r = \frac{(-12 - 2 + 0 - 2 - 10)}{\sqrt{4 + 1 + 0 + 1 + 4}\sqrt{36 + 4 + 1 + 4 + 25}}$
+	$= \frac{-26}{\sqrt{10}\sqrt{70}}$
+	$= \frac{-26}{10\sqrt{7}} \approx -0.983 $
+	
+	\vspace{\baselineskip}
+	These points all lie pretty much along the same negatively sloping line.
+	\end{answer}
+  
+  \item
+    \begin{answer}
+	$\vect{X} = \begin{bmatrix}-2\\-1\\0\\1\\2\end{bmatrix}$
+	$\vect{Y} = \begin{bmatrix}4\\-2\\-1\\3\\-4\end{bmatrix}$
+	$r = \frac{(-8 + 2 + 0 + 3 - 8)}{\sqrt{4 + 1 + 0 + 1 + 4}\sqrt{16 + 4 + 1 + 9 + 16}}$
+	$= \frac{-11}{\sqrt{10}\sqrt{46}}$
+	$= \frac{-11}{2\sqrt{115}} \approx -0.513 $
+	
+	\vspace{\baselineskip}
+	These points don't really land on any line, but they have more to do with a negatively sloping line than with a positively sloping one.
+	\end{answer}
+  
+\end{enumerate}
+\end{solution}
+
+\end{document}
