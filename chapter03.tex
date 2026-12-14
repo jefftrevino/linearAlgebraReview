@@ -1,0 +1,828 @@
+% Math 51 self-study: Chapter 3 exercises (Section 3.5)
+% Textbook: "Linear Algebra, Multivariable Calculus, and Modern Applications"
+% (Stanford Math 51, version of March 25, 2021).
+% The exercise statements below are paraphrased; check each against the book.
+%
+% Compile with:  latexmk -pdf chapter03.tex
+%
+% ---------- Example: how to write a solution ----------
+% Each solution starts with the final answer inside an answer box,
+% then gives the explanation as ordinary text after the box.
+% (This example is a comment, so it does not appear in the PDF.)
+% An answer box can hold several lines of sentences and displayed equations
+% written with \[...\]. Two limits come from the varwidth package, which
+% shrinks the box to fit: a blank line starts a new line but prints no empty
+% line, and align* is pushed to the right instead of centered.
+% A blank line inside a box starts a new paragraph with a blank line of space.
+%
+%   \begin{solution}
+%   \begin{enumerate}
+%     \item
+%       \begin{answer}
+%         $\begin{bmatrix} 1 \\ 2 \end{bmatrix} \cdot
+%          \begin{bmatrix} 3 \\ 4 \end{bmatrix} = 11$
+%       \end{answer}
+%       The dot product multiplies matching entries and adds the products
+%       (Definition 2.1.6(i)).
+%     \item
+%       \begin{answer}
+%         Not defined.
+%       \end{answer}
+%       Explanation for part (b) goes here.
+%   \end{enumerate}
+%   \end{solution}
+
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}  % page margins
+\usepackage{amsmath,amssymb}       % bmatrix, align, \mathbb, etc.
+\usepackage{amsthm}                % theorem-style environments
+\usepackage{enumitem}              % (a), (b), (c) lists
+\usepackage{varwidth}              % boxes that shrink to fit their contents
+\usepackage[most]{tcolorbox}       % boxes; [most] enables page-breaking boxes
+% A blank line in the source starts a new paragraph with one blank line of
+% space before it and no indent. (Inside the (a), (b) lists, parsep below does
+% the same job, since lists use their own paragraph spacing.)
+\usepackage[skip=\baselineskip]{parskip}
+
+% ---------- Notation ----------
+\newcommand{\R}{\mathbb{R}}                    % the real numbers
+\newcommand{\vect}[1]{\mathbf{#1}}             % bold vector: \vect{v}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert} % length: \norm{\vect{v}}
+
+% Row spacing in bmatrix (and every other array): n times the normal height
+\renewcommand{\arraystretch}{1.2}
+
+% ---------- Exercise and solution environments ----------
+\theoremstyle{definition}
+\newtheorem*{exercise}{Exercise}               % numbered by hand below
+% \leavevmode\par puts "Solution." on a line of its own, so the first
+% answer box has the full line width to itself.
+\newenvironment{solution}
+  {\begin{proof}[Solution]\leavevmode\par}
+  {\end{proof}}
+
+% Answer box: white background, sharp black border.
+% hbox and varwidth upper make the box only as wide as its widest line.
+% The box can still hold several lines and \[...\] displayed equations;
+% text wraps once it reaches the maximum width, \linewidth-28pt. The 28pt
+% leaves room for the border and padding, so the box stays inside the margin.
+% nobeforeafter keeps the box on the same line as the (a), (b) label.
+% baseline sets how far the label's line sits above the box's bottom edge:
+% the box's height (\tcb@height) minus the border (0.8pt), the top padding
+% (4pt), and the height of one line of text (\ht\strutbox). This lines the
+% label up with the first line of text inside the box.
+% \tcb@height contains @, which LaTeX allows in a name only between
+% \makeatletter and \makeatother.
+% parbox=false lets blank lines inside the box start new paragraphs, each on
+% a new line. before upper gives those paragraphs one blank line of space
+% before them, as outside the box (tcolorbox otherwise sets it to zero).
+\makeatletter
+\newtcolorbox{answer}{colback=white, colframe=black,
+  boxrule=0.8pt, arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  hbox, varwidth upper=\linewidth-28pt, nobeforeafter, parbox=false,
+  baseline=\tcb@height-4.8pt-\ht\strutbox,
+  after=\par\medskip,
+  before upper app={\AddToHookNext{para/after}{\setlength{\parskip}{\baselineskip}}}}
+\makeatother
+
+% A list inside an answer box would otherwise print the (a), (b) label
+% inside the box, on top of its left border. \leavevmode prints the label
+% before the box starts. (\BeforeBeginEnvironment comes from etoolbox,
+% which tcolorbox loads.)
+\BeforeBeginEnvironment{answer}{\leavevmode}
+
+\setlist[enumerate,1]{label=(\alph*), parsep=\baselineskip, itemsep=0pt}
+% Bulleted lists: an indent only as wide as the bullet, so they fit inside
+% the narrow answer boxes. nosep removes the default spacing; topsep and
+% itemsep then add half a line above the list and between items, so tall
+% math (such as \overrightarrow arrows) doesn't touch the line above.
+\setlist[itemize]{nosep, leftmargin=*, topsep=0.5\baselineskip,
+  itemsep=0.5\baselineskip}
+
+\title{Math 51, Chapter 3 Exercises\\
+  \large Planes in $\R^3$ (Section 3.5)}
+\author{Jeff Trevino}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\section*{Exercise 3.1}
+\begin{exercise}
+Consider the three different points $(3, -2, 5)$, $(1/2, 0, 4)$, and
+$(1, -2, 10)$ in $\R^3$.
+\begin{enumerate}
+  \item Use difference vectors to show that these points do not lie on a
+    common line, so there is exactly one plane $\mathcal{P}$ containing all
+    of them.
+  \item Give a parametric form for the plane $\mathcal{P}$ from (a).
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	Given points $P = (3, -2, 5)$, $Q = (1/2, 0, 4)$, and $R = (1, -2, 10)$ in $\R^3$, the difference vectors are
+	\[
+	\overrightarrow{PQ} = Q - P = \begin{bmatrix}1/2 - 3 \\ 0 + 2 \\ 4 - 5 \end{bmatrix} =   \begin{bmatrix}-5/2 \\ 2 \\ -1 \end{bmatrix},
+	\]
+	and
+	\[
+	\overrightarrow{PR} = R - P = \begin{bmatrix}1 - 3 \\ -2 + 2 \\ 10 - 5 \end{bmatrix} =   \begin{bmatrix}-2 \\ 0 \\ 5 \end{bmatrix}.
+	\]
+	
+	By Remark 3.2.1, the three points do not lie on the same line, because the difference vectors are not scalar multiples of one another.
+	\end{answer}
+  
+  
+  \item
+  	\begin{answer}
+	
+	The parametric form of the plane $\mathcal{P}$ is
+	\[
+	\begin{bmatrix}3\\-2\\5\end{bmatrix} + t\begin{bmatrix}-5/2\\2\\-1\end{bmatrix} + t'\begin{bmatrix}-2\\0\\5\end{bmatrix}
+	= \begin{bmatrix}3 -(5/2)t - 2t'\\-2 + 2t\\5 - t + 5t'\end{bmatrix}
+	\]
+	
+	\end{answer}
+	
+	As in Equation 3.2.3, the parametric form of a plane in $\R^3$ is $P + t\vect{e} + t'\vect{e'}$, where $t$ and $t'$ take all possible scalar values and vectors $\vect{e}$ and $\vect{e'}$ are the difference vectors found in (a).
+  
+  
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 3.2}
+\begin{exercise}
+Give an equation describing the plane $\mathcal{P}$ in Exercise 3.1.
+\end{exercise}
+
+\begin{solution}
+	\vspace{\baselineskip}
+	\begin{answer}
+		The equation of the plane $\mathcal{P}$ in Exercise 3.1 is $20x + 29y + 8z = 42$.
+	\end{answer}
+
+To find an equation for the plane $\mathcal{P}$ in Exercise 3.1, we first find a vector normal to the plane's difference vectors, which means that each difference vector's dot product with normal vector $\begin{bmatrix}a\\b\\c\end{bmatrix}$ is 0:
+\[
+\vect{n} \cdot \begin{bmatrix}-5/2\\2\\-1\end{bmatrix} = 0\quad\text{or}\quad
+(-5/2)a + 2b - c = 0
+\]
+\[
+\vect{n} \cdot \begin{bmatrix}-2\\0\\5\end{bmatrix} = 0\quad\text{or}\quad -2a + 5c = 0
+\]																																																	Solving the bottom equation for $a$ gives $a = (5/2)c$, and substituting this into the top equation gives $(-5/2)(5/2)c + 2b - c = 0$ or $b = (29/8)c$, and a vector normal to the plane in terms of $c$ is
+\[
+\vect{n} = \begin{bmatrix}(5/2)c\\(29/8)c\\c\end{bmatrix}\quad\text{or with $c = 8$,}\quad\begin{bmatrix}20\\29\\8\end{bmatrix}
+\]
+Because the normal vector is by definition perpendicular to any vector on the plane, and because the plane passes through the point $\begin{bmatrix}3\\-2\\5\end{bmatrix}$, we can derive the equation for the plane from the dot product between the normal vector and some planar displacement vector: if $\begin{bmatrix}x\\y\\z\end{bmatrix}$ is any point on the plane,
+\[
+\begin{bmatrix}x - 3\\y + 2\\z - 5\end{bmatrix} \cdot \begin{bmatrix}20\\29\\8\end{bmatrix} = 0;
+\quad\text{}\quad(20)(x - 3) + (29)(y + 2) + (8)(z - 5) = 0;
+%\quad\text{}\quad(20)x - 60 + (29)y + 58 + 8z - 40 = 0
+\quad\text{}\quad20x + 29y + 8z = 42.
+\]
+\end{solution}																																																																																																																															
+
+% =====================================================================
+\section*{Exercise 3.3}
+\begin{exercise}
+Find a parametric form for the plane in $\R^3$ given by the equation
+$6x - 6y - z = 7$.
+\end{exercise}
+
+\begin{solution}
+
+\vspace{\baselineskip}
+	\begin{answer}
+	The parametric form of the plane $6x - 6y - z = 7$ is $\begin{bmatrix}1 - t\\1 - t - t'\\-7 + 6t'\end{bmatrix}$.
+	\end{answer}
+	
+	By plugging in points that satisfy $6x - 6y - z = 7$, we have three points on the plane:
+	\[
+	P = \begin{bmatrix}1\\1\\-7\end{bmatrix}\quad Q = \begin{bmatrix}0\\0\\-7\end{bmatrix}\quad R = \begin{bmatrix}1\\0\\-1\end{bmatrix}
+	\]
+	Next, we use these three points to construct two difference vectors on the plane:
+	\[
+	\overrightarrow{PQ} = Q - P = \begin{bmatrix}0 -1\\0 - 1\\-7 + 7\end{bmatrix} = \begin{bmatrix}-1\\-1\\0\end{bmatrix}
+	\]
+		\[
+	\overrightarrow{PR} = R - P = \begin{bmatrix}1 - 1\\0 - 1\\-1 + 7\end{bmatrix} = \begin{bmatrix}0\\-1\\6\end{bmatrix}
+	\]
+	
+		We inspect the two difference vectors to confirm that they are not collinear scalar multiples of each other, because the first entries are $-1$ and $0$. Lastly, we use these difference vectors to construct the parametric form of the plane $P + t\vect{e} + t'\vect{e'}$ where $\vect{e} = \overrightarrow{PQ}$ and $\vect{e'} = \overrightarrow{PR}$:
+	\[
+	\begin{bmatrix}1\\1\\-7\end{bmatrix} + t\begin{bmatrix}-1\\-1\\0\end{bmatrix} + t'\begin{bmatrix}0\\-1\\6\end{bmatrix}
+	=\begin{bmatrix}1 - t\\1 - t - t'\\-7 + 6t'\end{bmatrix}.
+	\]
+
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 3.4}
+\begin{exercise}
+Find an equation for the plane that is parallel to $4x - 7y + 2z = 1$ and
+passes through the point $\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$.
+\end{exercise}
+
+\begin{solution}
+\vspace{\baselineskip}
+	\begin{answer}
+	$4x - 7y  + 2z = -4$ is an equation for a plane parallel to $4x - 7y + 2z = 1$ that passes through the point $\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$.
+	\end{answer}
+	
+	Because all planes parallel to $4x - 7y + 2z = 1$ are also orthogonal to the normal vector $\vect{n} = \begin{bmatrix}4\\-7\\2\end{bmatrix}$, if $\begin{bmatrix}x\\y\\z\end{bmatrix}$ is a point on a plane parallel to $4x - 7y + 2z = 1$ that passes through the point $\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$, then 
+	$\vect{v} = \begin{bmatrix}x - 1\\y - 2\\z -3\end{bmatrix}$
+	is a difference vector on said plane such that $\vect{v} \cdot \vect{n} = 0$, or
+	\[
+	4(x - 1) - 7(y - 2) + 2(z - 3) = 0\quad\text{or}\quad 4x - 7y  + 2z = -4.
+	\]
+
+
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 3.5}
+\begin{exercise}
+Let $P$ and $Q$ be different points in $\R^3$, and let $\mathcal{P}$ be the
+collection of 3-vectors $\vect{v}$ that are the same distance from $P$ as
+from $Q$: $\norm{P - \vect{v}} = \norm{Q - \vect{v}}$.
+\begin{enumerate}
+  \item By squaring both sides of the distance equality and using
+    $\norm{\vect{w}}^2 = \vect{w} \cdot \vect{w}$, show that $\mathcal{P}$
+    consists of exactly those 3-vectors $\vect{v}$ satisfying
+    \[
+      \vect{v} \cdot (P - Q) = \tfrac{1}{2}\left(\norm{P}^2 - \norm{Q}^2\right).
+    \]
+    In particular, the plane $\mathcal{P}$ has (nonzero) normal direction
+    $P - Q$. Draw a picture showing why it is reasonable that this is a
+    plane with normal direction $P - Q$.
+  \item For $P = \begin{bmatrix} 3 \\ 4 \\ 3 \end{bmatrix}$ and
+    $Q = \begin{bmatrix} -1 \\ 5 \\ -2 \end{bmatrix}$, give an explicit
+    equation for the plane $\mathcal{P}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	$\norm{P - \vect{v}} = \norm{Q - \vect{v}}$ entails that $\norm{P - \vect{v}}^2 = \norm{Q - \vect{v}}^2$. Because $\norm{\vect{w}}^2 = \vect{w} \cdot \vect{w}$,
+	\[
+	(P -\vect{v}) \cdot (P - \vect{v}) = (Q -\vect{v}) \cdot (Q - \vect{v})
+	\]
+	which by Theorem 2.2.1(i), (ii) and (iii) expands to
+	\[
+	\norm{P}^2 - 2(P \cdot \vect{v}) + \norm{\vect{v}}^2 = \norm{Q}^2 - 2(Q \cdot \vect{v}) + \norm{\vect{v}}^2.
+	\]
+
+	
+	Cancelling and rearranging terms gives
+	\[
+	2(P \cdot \vect{v}) - 2(Q \cdot \vect{v}) = \norm{P}^2 - \norm{Q}^2,
+	\]	
+	and Theorems 2.2.1(i) and (iii) give
+	\[
+	2(\vect{v} \cdot (P - Q)) = \norm{P}^2 - \norm{Q}^2,
+	\]
+	
+	Dividing both sides by two demonstrates that all points on the plane $\mathcal{P}$ satisfy the equation:
+	\[
+	\vect{v} \cdot (P - Q) = \frac{1}{2}(\norm{P}^2 - \norm{Q}^2)
+	\]
+	The steps hold when read backwards, too, with the added condition that last move from squared lengths to the starting lengths depends on the fact that vector lengths are always $\ge 0$: two numbers $\ge 0$ whose squares are equal must equal each other. This reversibility demonstrates that all points that satisfy the equation lie on plane $\mathcal{P}$; thus, the plane includes exactly the $3$-vectors in question. Finally, it is reasonable that this plane's normal direction is $P - Q$, for two reasons: 1) this vector is non-zero, because $P$ and $Q$ are different points, and 2) the equational form of a plane can be described as $\vect{n} \cdot \vect{v} = d$ where $\vect{n}$ is a normal vector (here $(P - Q)$) and, $\vect{v}$ is any vector on the plane (here $\vect{v}$), and $d$ is a number (here the right side of the equation). The plane's normal points along $P - Q$ because it stands square at the midpoint of the segment from $P$ to $Q$.
+  		\end{answer}
+		
+  \item
+  	\begin{answer}
+	The equation of the plane $\mathcal{P}$ orthogonal to the segment from $P$ to $Q$ through the midpoint between $P$ and $Q$ containing all $3$-vectors equidistant to $P$ and $Q$ is $4x - y + 5z = 2$.
+	\end{answer}
+	
+	We know from a) that $P - Q$ is a normal vector $\vect{n}$ to the desired plane:
+	\[
+	\vect{n} = P - Q = \begin{bmatrix}3\\4\\3\end{bmatrix} - \begin{bmatrix}-1\\5\\-2\end{bmatrix} = \begin{bmatrix}4\\-1\\5\end{bmatrix}.
+	\]
+	
+	We also know that the midpoint between $P$ and $Q$, $\begin{bmatrix}1\\9/2\\1/2\end{bmatrix}$ must be on the plane, by the definition of the points on the plane. If we consider another point on the plane $\begin{bmatrix}x\\y\\z\end{bmatrix}$, we have a plane vector $\vect{p} = \begin{bmatrix}x - 1\\y - 9/2\\z - 1/2\end{bmatrix}$. Because we know the plane is orthogonal to the segment from $P$ to $Q$, we have the dot product $\vect{p} \cdot \vect{n} = 0$ or $\begin{bmatrix}x - 1\\y - 9/2\\z - 1/2\end{bmatrix} \cdot \begin{bmatrix}4\\-1\\5\end{bmatrix} = 0$, which gives us the equation for the plane,
+	\[
+	4(x - 1) - (y - 9/2) + 5(z - 1/2) = 0
+	\]
+		\[
+	4x - y + 5z = 2.
+	\]
+  
+  
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 3.6}
+\begin{exercise}
+Let $\mathcal{P}$ be the plane in $\R^3$ given by the equation
+$\pi x + y - z = 0$.
+\begin{enumerate}
+  \item Find three non-collinear points on $\mathcal{P}$.
+  \item Give a description of $\mathcal{P}$ in parametric form.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	$P = (0, 1, 1)$, $Q = (1, \pi, 2\pi)$, and $R = (1, -\pi, 0)$.
+	\end{answer}
+	Choosing points $P = (0, 1, 1)$, $Q = (1, \pi, 2\pi)$, and $R = (1, -\pi, 0)$, we arrive at difference vectors
+	\[
+	\overrightarrow{PQ} = Q - P = \begin{bmatrix}1 \\ \pi - 1 \\ 2\pi - 1\end{bmatrix}
+	\quad
+	\overrightarrow{PR} = R - P
+	= \begin{bmatrix}1 - 0\\ -\pi - 1 \\ 0 - 1\end{bmatrix}
+	= \begin{bmatrix}1\\-\pi - 1 \\-1\end{bmatrix}
+	\]
+	We inspect the difference vectors to confirm that they aren't scalar multiples of each other; we see that the first  entry would require a scalar $c = 1$ while the second and third entry would require different scalars; this means the points aren't collinear.	
+  
+  \item
+  	\begin{answer}
+	\[
+	\begin{bmatrix}0\\1\\1\end{bmatrix} + t\begin{bmatrix}1 \\ \pi - 1 \\ 2\pi - 1\end{bmatrix} + t'\begin{bmatrix}1\\-\pi - 1 \\-1\end{bmatrix}
+	\]
+	\end{answer}
+  
+We can write the parametric form of the plane $P + t\vect{e} + t'\vect{e'}$ based on the difference vectors and the point $P$ above.
+	
+
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 3.7}
+\begin{exercise}
+Consider the four points $P = (0, 0, 0)$, $Q = (0, 1, 2)$, $R = (1, -2, 3)$,
+and $S = (1, 0, 7)$.
+\begin{enumerate}
+  \item Using difference vectors, show that no three of these points are
+    collinear.
+  \item Show that all four points lie in one plane in $\R^3$ by finding an
+    equation of such a plane. (As a safety check, you may want to verify
+    privately that all four points satisfy that equation.)
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	No three of these points are collinear.
+	\end{answer}
+	
+	First we derive difference vectors from each of the possible point pairs
+	\begin{itemize}
+	\item $\overrightarrow{PQ} = Q - P = (0, 1, 2)$
+	\item $\overrightarrow{PR} = R - P = (1, -2, 3)$
+	\item $\overrightarrow{PS} = S - P = (1, 0, 7)$
+	\item $\overrightarrow{QR} = R - Q = (1, -3, 1)$
+	\item $\overrightarrow{QS} = S - Q = (1, -1, 5)$
+	\item $\overrightarrow{RS} = S - R = (0, 2, 4)$
+		\end{itemize}
+	We observe that no point's difference vectors with two other points are scalar multiples of each other.
+  
+  \item
+  	\begin{answer}
+  The equation of such a plane is $-7x -2y + z = 0$.
+	\end{answer}
+  Because the equation form of a plane takes the form $\vect{n} \cdot \vect{v} = d$, we start by using the difference vectors above to find a non-zero normal vector $\vect{n}$
+  \[
+  \vect{n} \cdot (0, 1, 2) = 0\quad y + 2z = 0\quad y = -2z
+  \]
+  \[
+  \vect{n} \cdot (1, 0, 7) = 0\quad x + 7z = 0\quad x = -7z
+  \]
+  Solving the two equations in terms of $z$ gives a normal vector $\vect{n} = (-7z, -2z, z)$ or $(-7, -2, 1)$ when we treat $z$ as a scalar multiple. Because $(0, 0, 0)$ is a point on the plane, this means that $\vect{v} = (x, y, z)$ is a difference vector on the plane and $\vect{n} \cdot \vect{v} = d$ becomes
+  \[
+  -7x -2y + z = 0
+  \]
+  We confirm that all four points satisfy this equation.
+  
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 3.8}
+\begin{exercise}
+Consider the lines $\ell_1$ and $\ell_2$ in $\R^3$ given in parametric form:
+$\ell_1$ consists of the points
+\[
+  \begin{bmatrix} -4 \\ 2 + 2t_1 \\ 7 + 3t_1 \end{bmatrix}
+  = \begin{bmatrix} -4 \\ 2 \\ 7 \end{bmatrix}
+  + t_1 \begin{bmatrix} 0 \\ 2 \\ 3 \end{bmatrix},
+\]
+and $\ell_2$ consists of the points
+\[
+  \begin{bmatrix} 1 + 5t_2 \\ 0 \\ 5 + t_2 \end{bmatrix}
+  = \begin{bmatrix} 1 \\ 0 \\ 5 \end{bmatrix}
+  + t_2 \begin{bmatrix} 5 \\ 0 \\ 1 \end{bmatrix}.
+\]
+\begin{enumerate}
+  \item Show that these lines have a point in common, by finding such a
+    point.
+  \item Using the common point from (a), give a parametric form for the plane
+    containing these two lines.
+  \item Give an equation of this plane.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	$\begin{bmatrix}-4\\0\\4\end{bmatrix}$
+	\end{answer}
+	To find a point in common, we set corresponding equations equal to each other and solve for $t_1$ and $t_2$:
+	\[
+	1 + 5t_2 = -4\quad t_2 = -1
+	\]
+	\[
+	2 + 2t_1 = 0\quad t_1 = -1
+	\]
+	
+	We must also check that the equation for $z$ is true for these values of $t_1$ and $t_2$, because it is possible for lines in $\R^3$ to cross in two of three dimensions while differing in their third dimension, which would mean they have no common points:
+	\[
+	7 + 3t_1 = 5 + t_2\quad7 + 3(-1) = 5 + (-1)\quad 4 = 4
+	\]
+	
+	Substituting $t_1$ and $t_2$ into the equations for $x$, $y$, and $z$, we see that $\begin{bmatrix}-4\\0\\4\end{bmatrix}$ is a common point between the two lines. 
+  
+  \item
+  	\begin{answer}
+	$\begin{bmatrix}-4\\0\\4\end{bmatrix} + t\begin{bmatrix}0\\2\\3\end{bmatrix} + t'\begin{bmatrix}5\\0\\1\end{bmatrix}
+	= \begin{bmatrix}-4 + 5t'\\2t\\4 + 3t + t'\end{bmatrix}$
+	\end{answer}
+	
+	Given points $P = \begin{bmatrix}-4\\0\\4\end{bmatrix}$, $Q = \begin{bmatrix}-4\\2\\7\end{bmatrix}$, and $R = \begin{bmatrix}1\\0\\5\end{bmatrix}$, we arrive at plane difference vectors
+	\[
+	\overrightarrow{PQ} = Q - P = \begin{bmatrix}-4 + 4\\2 - 0\\7 - 4\end{bmatrix} 
+	= \begin{bmatrix}0\\2\\3\end{bmatrix}
+	\]
+	and
+	\[
+	\overrightarrow{PR} = R - P = \begin{bmatrix}1 + 4\\0 - 0\\5 - 4\end{bmatrix}
+	= \begin{bmatrix}5\\0\\1\end{bmatrix}
+	\]
+	We know that these two difference vectors are not collinear because they are not scalar multiples of each other. We use the difference vectors with point $P$ to write the parametric form of the plane, $P + t\vect{e} + t'\vect{e'}$.
+  
+  \item
+  	\begin{answer}
+	$-2x - 15y + 10z = 48$ is an equation of this plane.
+	\end{answer}
+	
+	We know that a plane equation has the form $\vect{n} \cdot \vect{v} = d$ where $\vect{n}$ is a non-zero normal vector orthogonal to all plane difference vectors. Because our difference vectors from (b) are on the plane, each should be orthogonal by definition to a normal vector, which means
+	\[
+	\vect{n} \cdot \begin{bmatrix}0\\2\\3\end{bmatrix} = 0\quad\text{and}\quad
+	\vect{n} \cdot \begin{bmatrix}5\\0\\1\end{bmatrix} = 0
+	\]
+	Solving $2y + 3z = 0$ and $5x + z = 0$ in terms of $z$ gives $\begin{bmatrix}(-1/5)z\\(-3/2)z\\z\end{bmatrix}$, and treating $z$ as a scalar multiple chosen to resolve the fractions gives a normal vector $\vect{n} = \begin{bmatrix}-2\\-15\\10\end{bmatrix}$. Considering a plane difference vector $\overrightarrow{P\vect{v}} = \vect{v} - P = \begin{bmatrix}x + 4\\y\\z -4\end{bmatrix}$, the equation of the plane is
+	\[
+	\vect{n} \cdot \overrightarrow{P\vect{v}} = 0\quad\text{or}\quad \begin{bmatrix} -2 \\-15\\10\end{bmatrix} \cdot \begin{bmatrix}x + 4\\y\\z -4\end{bmatrix} = 0
+	\]
+	We compute this dot product and move the constant to the right side to arrive at the equation form of the plane.
+	
+  
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 3.9}
+\begin{exercise}
+Consider the plane $\mathcal{P}$ consisting of the points
+$\begin{bmatrix} 1 + 8t - 8t' \\ 1 + 4t' \\ -2 + 9t - t' \end{bmatrix}$.
+Is the point $Q = \begin{bmatrix} -3 \\ 2 \\ -1 \end{bmatrix}$ on the same
+side of $\mathcal{P}$ as the origin, or are they on different sides?
+\end{exercise}
+
+\begin{solution}
+	\vspace{\baselineskip}
+	\begin{answer}
+		The point $Q$ is on the same side of $\mathcal{P}$ as the origin.
+	\end{answer}
+	
+	We can answer the question by deriving the equation for the plane, inputting point $Q$ into the equation, and then observing if the result is greater than or less than the plane.
+	
+	We begin by rewriting the plane's parametric form as
+	\[
+	\begin{bmatrix}1\\1\\-2\end{bmatrix} + t\begin{bmatrix}8\\0\\9\end{bmatrix} + t'\begin{bmatrix}-8\\4\\-1\end{bmatrix}
+	\]
+	
+	We can find a non-zero vector $\vect{n}$ normal to the plane because we know that $\vect{n}$ is orthogonal to the parametric form's difference vectors:
+	\[
+	\vect{n} \cdot \begin{bmatrix}8\\0\\9\end{bmatrix} = 0
+	\quad\text{and}\quad
+	\vect{n} \cdot \begin{bmatrix}-8\\4\\-1\end{bmatrix} = 0
+	\]
+	Solving $8x + 9z = 0$ and $-8x + 4y - z = 0$ for $x$ and $y$ in terms of $z$ gives
+	$\vect{n} =\begin{bmatrix}(-9/8)z\\-2z\\z\end{bmatrix}$, and treating $z$ as a scalar multiple allows us to resolve fractions and arrive at a normal vector $\vect{n} = \begin{bmatrix}-9\\-16\\8\end{bmatrix}$.
+	
+	We know that the plane's equation has the form $\vect{n} \cdot \vect{v} = 0$ where $\vect{n}$ is a vector normal to the plane and $\vect{v}$ is a plane difference vector. We derive a plane difference vector $\vect{v}$ as the vector between a known point on the plane $\begin{bmatrix}1\\1\\-2\end{bmatrix}$ and another point on the plane $\begin{bmatrix}x\\y\\z\end{bmatrix}$: $\vect{v} = \begin{bmatrix}x - 1\\y - 1\\z + 2\end{bmatrix}$. The plane's equation is
+	\[
+	\vect{n} \cdot \vect{v} = 0\quad\text{or}\quad \begin{bmatrix}-9\\-16\\8\end{bmatrix} \cdot \begin{bmatrix}x - 1\\y - 1\\z + 2\end{bmatrix} = 0
+	\]
+	Calculating the dot product and moving constants to the right side gives a plane equation of
+	\[
+	-9x -16y + 8z = -41
+	\]
+	Finally, we plug point $Q = (-3, 2, -1)$ into the plane equation and observe that plugging in both $Q$ and the origin gives results greater than $-41$. This means that both points lie on the same side of the plane.
+	
+
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 3.10}
+\begin{exercise}
+Up to parallel translation, a plane in $\R^3$ is determined by the line
+perpendicular to it. So the angle between two non-parallel planes is defined
+as the nonzero angle $\theta \le \pi/2$ between their normal lines (see
+Figure 3.5.1 in the book). If $\vect{n}$ and $\vect{n}'$ are (nonzero) normal
+vectors to the planes, this is the angle between those vectors (as defined in
+Chapter 2) or its supplement, whichever is $\le \pi/2$. Giving this angle is
+the same as giving its cosine, and $\theta \le \pi/2$ means the cosine is
+non-negative, so
+\[
+  \cos\theta = \frac{\lvert \vect{n} \cdot \vect{n}' \rvert}
+                    {\norm{\vect{n}}\,\norm{\vect{n}'}}.
+\]
+Find the cosine of the angle between the $xy$-plane and each of the
+following planes:
+\begin{enumerate}
+  \item the plane $\mathcal{P}$ given by the equation $2x - 2y - z = 3$;
+  \item the plane $\mathcal{Q}$ containing the three non-collinear points
+    $(1, 0, 2)$, $(3, 0, -1)$, $(3, 1, 2)$.
+  \item Explain in terms of normal vectors why the planes $\mathcal{P}$ and
+    $\mathcal{Q}$ are not parallel. Non-parallel planes meet in a line; find
+    a parametric form for that line $L$ in this case.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+
+  \item
+  	\begin{answer}
+	The cosine of the angle between the $xy$-plane and the plane $\mathcal{P}$ given by the equation $2x - 2y - z = 3$ is $\frac{1}{3}$.
+	\end{answer}
+	
+	The vector normal to the $xy$-plane $z = 0$ is $\begin{bmatrix}0\\0\\1\end{bmatrix}$. The vector normal to the plane $\mathcal{P}$ given by the equation $2x - 2y - z = 3$ is $\begin{bmatrix}2\\-2\\-1\end{bmatrix}$. The cosine between these two normal vectors is
+	\[
+	\cos(\theta) = \frac{|\vect{n} \cdot \vect{n'}|}{\norm{\vect{n}} \cdot \norm{\vect{n'}}}
+	= \frac{|-1|}{3} = \frac{1}{3}.
+	\]
+  
+  \item
+  	\begin{answer}
+	The cosine of the angle between the $xy$-plane and the plane $\mathcal{Q}$ containing these three non-collinear points is $\frac{2}{7}$.
+	\end{answer}
+	
+	We can find a parametric form of the plane by deriving difference vectors from the points $P = (1, 0, 2)$, $Q = (3, 0, -1)$, and $R = (3, 1, 2)$:
+	\[
+	\overrightarrow{PQ}
+	= Q - P
+	= \begin{bmatrix}3 - 1\\0 - 0\\-1 -2\end{bmatrix}
+	= \begin{bmatrix}2\\0\\-3\end{bmatrix}
+	\]
+	\[
+	\overrightarrow{PR}
+	= R - P
+	= \begin{bmatrix}3 - 1\\1 - 0\\2 -2\end{bmatrix}
+	= \begin{bmatrix}2\\1\\0\end{bmatrix}
+	\]
+	We know that the plane's normal vector is orthogonal to these two difference vectors ($\vect{n} \cdot \vect{v} = 0$), so $2x - 3z = 0$ and $2x + y = 0$. Solving for $x$ and $y$ in terms of $z$ and then taking $z$ as a scalar multiple of the normal vector to eliminate fractions gives
+	\[
+		\begin{bmatrix}(3/2)z\\-3z\\z\end{bmatrix}
+		\quad\text{or with $z = 2$}\quad
+		\vect{n} = \begin{bmatrix}3\\-6\\2\end{bmatrix}
+	\]
+	
+	The cosine between the $xy$-plane's normal vector $\begin{bmatrix}0\\0\\1\end{bmatrix}$ and this normal vector is
+	\[
+	\cos(\theta) = \frac{|\vect{n} \cdot \vect{n'}|}{\norm{\vect{n}} \cdot \norm{\vect{n'}}}
+	= \frac{|2|}{7} = \frac{2}{7}.
+	\]
+  
+  \item
+  	\begin{answer}
+			
+	First, to find an equation form of the plane in (b), we form a difference vector $\vect{v}$ on it by taking the vector from a known point in the plane, $(1, 0, 2)$, to some other point: $\vect{v} = \begin{bmatrix}x - 1\\y\\z - 2\end{bmatrix}$. The plane's equation is $\vect{n} \cdot \vect{v} = 0$ or $\begin{bmatrix}x - 1\\y\\z - 2\end{bmatrix} \cdot \begin{bmatrix}3\\-6\\2\end{bmatrix} = 0$. Calculating the dot product and moving constants to the right side gives
+	\[
+	3x - 6y + 2z = 7
+	\]
+	
+	Parallel planes have normal vectors that are scalar multiples of each other. With equations for the two planes, we can see that their normal vectors
+	$\begin{bmatrix}3\\-6\\2\end{bmatrix}$
+	and
+	$\begin{bmatrix}2\\-2\\-1\end{bmatrix}$
+	are not scalar multiples of each other: the first entry requires scalar $c$ to be $3/2$ while the second entry requires it to be $3$. This means the planes are not parallel.
+	
+	Points on line $L$ satisfy both plane equations, $2x - 2y - z = 3$ and $3x - 6y + 2z = 7$. Because the parametric form of a line consists of one point and one vector scaled by a single free variable, we describe the $x$, $y$, and $z$ coordinates of these points in terms of a single variable. To describe $y$ in terms of $x$, we eliminate $z$
+	\[
+	(3x - 6y + 2z = 7) + 2(2x - 2y - z = 3) = (7x - 10y = 13)\quad y = ((7x - 13) / 10)
+	\]
+To describe $z$ in terms of $x$, we substitute $y$ into the equation for $z$ in terms of $x$:
+	\[
+	z = 2x - 2y - 3\quad z = 2x - 2((7x - 13) / 10) - 3\quad z = (3/5)x - 2/5
+	\]
+We describe the three equations $x = x$, $y = ((7x - 13) / 10)$, and $z = (3/5)x - 2/5$ parametrically by replacing $x$ with parameter $t$, and the parametric form of line $L$ separates the constant portion of each equation into the point and the $x$ portion of each equation into the vector to be multiplied by parameter $t$:
+\[
+\begin{bmatrix}
+	t
+	\\(-13/10) + (7/10)t
+	\\(-2/5 + 3/5t)
+\end{bmatrix}
+= \begin{bmatrix}
+	0
+	\\-13/10
+	\\-2/5
+\end{bmatrix}
++
+t\begin{bmatrix}
+	1
+	\\7/10
+	\\3/5
+\end{bmatrix}
+\]
+	
+	
+	\end{answer}
+  
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 3.11}
+\begin{exercise}
+Consider the lines $\ell_1$ and $\ell_2$ in $\R^3$ given in parametric form:
+$\ell_1$ consists of the points
+\[
+  \begin{bmatrix} 5 + 2t \\ 3 + 3t \\ -t \end{bmatrix}
+  = \begin{bmatrix} 5 \\ 3 \\ 0 \end{bmatrix}
+  + t \begin{bmatrix} 2 \\ 3 \\ -1 \end{bmatrix},
+\]
+and $\ell_2$ consists of the points
+\[
+  \begin{bmatrix} -4 + t' \\ -5 + t' \\ 4 - t' \end{bmatrix}
+  = \begin{bmatrix} -4 \\ -5 \\ 4 \end{bmatrix}
+  + t' \begin{bmatrix} 1 \\ 1 \\ -1 \end{bmatrix}.
+\]
+\begin{enumerate}
+  \item Show that these lines have no point in common.
+  \item Consider lines $\ell$ and $\ell'$ described in the parametric forms
+    $\vect{p} + t\vect{v}$ and $\vect{p}' + t\vect{v}'$. Assuming they have
+    no point in common, show that they cannot lie in a common plane unless
+    the direction vectors $\vect{v}$ and $\vect{v}'$ are scalar multiples of
+    each other. (Hint: lines in a plane that don't touch must be parallel.)
+    Non-parallel lines in $\R^3$ with no common point are called
+    \emph{skew}.
+  \item By (a) and (b), $\ell_1$ and $\ell_2$ are skew, since their direction
+    vectors are not scalar multiples of each other. For skew lines in $\R^3$
+    there is exactly one line perpendicular to both and touching both.
+    Verify this in this case: show that there is only one choice of
+    parameters $t_1$ and $t_2$ whose points $P_1$ on $\ell_1$ and $P_2$ on
+    $\ell_2$ make the line $\ell$ through $P_1$ and $P_2$ perpendicular to
+    both lines. Also give a parametric form for $\ell$. (Hint: the difference
+    vector $P_1 - P_2$ must be perpendicular to the direction vectors of both
+    lines. The $t_1$ and $t_2$ you find will be small integers.)
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	We set the two parametric forms equal to one another as three equations in two unknowns:
+	\[
+	5 + 2t = -4 + t'\quad 3 + 3t = -5 + t'\quad -t = 4 - t'
+	\]
+	Two equations in two unknowns are enough to give us values for both $t$ and $t'$. We solve for $t$ and $t'$ with the first and third equations:
+	\[
+	t' = t + 4
+	\]
+	and by substitution
+	\[
+	5 + 2t = -4 + (t + 4)
+	\]
+	so $t = -5$ and $t' = -1$.
+	
+	Because a common point must satisfy all three equations, the first and third equations force these values of $t$ and $t'$, and these values don't satisfy the remaining equation:
+	\[
+	3 + 3(-5) \ne -5 + (-1)\quad
+	\]
+	and this proves that the two lines have no common point.
+	\end{answer}
+  
+  
+  \item
+  	\begin{answer}
+	If lines $\ell$ and $\ell'$ have no point in common and lie in a common plane, by the hint, they must be parallel. Lines are only parallel if their direction vectors are scalar multiples of each other: parallel lines run in the same or opposite direction as each other, so $\vect{v}' = c\vect{v}$ for some scalar $c$. This means that $\ell$ and $\ell'$ cannot lie in a common plane unless $\vect{v}$ and $\vect{v}'$ are scalar multiples of each other.
+	\end{answer}
+  
+  \item
+  	\begin{answer}
+	
+	A point $P_1$ on line $\ell_1$ has the form $
+	\begin{bmatrix}
+		2t_1 + 5
+		\\3t_1 + 3
+		\\-t_1
+	\end{bmatrix}
+	$.
+	
+	A point $P_2$ on line $\ell_2$ has the form $
+	\begin{bmatrix}
+		t_2 - 4
+		\\t_2 - 5
+		\\4 - t_2
+	\end{bmatrix}
+	$.
+	
+	Vector $\overrightarrow{P_2P_1} = P_1 - P_2 = 
+	\begin{bmatrix}
+		9 + 2t_1 - t_2
+		\\8 + 3t_1 - t_2
+		\\-4 -t_1 + t_2
+	\end{bmatrix}
+	$.
+	
+	If line $\ell$ through $P_1$ and $P_2$ is orthogonal to both lines, the dot product of $(P_1 - P_2)$ with both lines' direction vectors is $0$:
+	$
+	(P_1 - P_2) \cdot \begin{bmatrix}2\\3\\-1\end{bmatrix} = 0
+	$
+	and
+	$
+	(P_1 - P_2) \cdot \begin{bmatrix}1\\1\\-1\end{bmatrix} = 0
+	$.
+	
+	This condition gives two equations in two unknowns:
+	$46 + 14t_1 - 6t_2 = 0$
+	and
+	$21 + 6t_1 - 3t_2 = 0$. Solving the system of equations gives $t_1 = -2$ and $t_2 = 3$ as the only solutions: subtracting twice the second equation from the first gives $4 + 2t_1 = 0$ and $t_1 = -2$, and then substitution of $t_1$ into the second equation forces $t_2 = 3$. Hence there is only one choice of parameters $t_1$ and $t_2$ whose points make the line $\ell$ through both points $P_1$ and $P_2$ orthogonal to both lines. By the equations for the two points, $P_1 = \begin{bmatrix}1\\-3\\2\end{bmatrix}$ and $P_2 = \begin{bmatrix}-1\\-2\\1\end{bmatrix}$. The difference vector that determines the direction of the line, $P_1 - P_2 = \begin{bmatrix}2\\-1\\1\end{bmatrix} $, allows us to write a parametric form for the line $\ell$ through points $P_1$ and $P_2$:
+	\[
+	\ell = \begin{bmatrix}-1\\-2\\1\end{bmatrix} + u\begin{bmatrix}2\\-1\\1\end{bmatrix}.
+	\]
+	\end{answer}  
+  
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 3.12}
+\begin{exercise}
+Consider the plane $\mathcal{P}$ defined by $-x + 5y + 2z = 3$. It is also
+described by the parametric form
+\[
+  \begin{bmatrix} -3 \\ 0 \\ 0 \end{bmatrix}
+  + t \begin{bmatrix} 1 \\ -1 \\ 3 \end{bmatrix}
+  + t' \begin{bmatrix} 2 \\ 0 \\ 1 \end{bmatrix}.
+\]
+(You don't have to justify that the two descriptions give the same plane,
+though you may want to check it privately for practice.) Using whichever
+description is more convenient in each case, answer the following.
+\begin{enumerate}
+  \item Is the point $\begin{bmatrix} 2 \\ 1 \\ -3 \end{bmatrix}$ on the
+    plane $\mathcal{P}$?
+  \item Do the points $\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$ and
+    $\begin{bmatrix} -1 \\ 2 \\ 3 \end{bmatrix}$ lie on the same side of the
+    plane $\mathcal{P}$?
+  \item Give an example of a parametric form of a line contained in the plane
+    $\mathcal{P}$ (there are many possible answers). As a safety check,
+    verify that every point on your line satisfies the equation of
+    $\mathcal{P}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	No.
+	\end{answer}
+	Plugging this point into the equation gives $-3$, not $3$, so the point is not on $\mathcal{P}$.
+  
+  \item
+  	\begin{answer}
+	Yes.
+	\end{answer}
+	
+	Plugging the two points into the equation for the plane gives numbers $> 3$ for both points ($15$ and $17$), and this means that they both lie on the same side of the plane.
+  
+  \item
+  	\begin{answer}
+	$\begin{bmatrix}-3\\0\\0\end{bmatrix} + t\begin{bmatrix}2\\0\\1\end{bmatrix}$
+	\end{answer}
+	
+	A line in the plane will have one free variable. Freezing the value of $t$ as $t = 0$ and allowing $t'$ to vary as a free variable gives us one line on the plane, for the reason that all solutions to the parametric form of the plane lie on the plane. This means that any form of the plane's parametric form with either of the two variables free and the other fixed will be a line in the plane of the form $P + t\vect{v}$ where $P$ is a point on the plane, $\vect{v}$ is a difference vector along the line, and $t$ is a freely varying scalar. Plugging the parametric form back into the equation, $-(-3 + 2t) + 5(0) + 2t = 3$.
+  
+\end{enumerate}
+\end{solution}
+
+\end{document}
