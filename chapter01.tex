@@ -50,6 +50,11 @@
 
 % Row spacing in bmatrix (and every other array): n times the normal height
 \renewcommand{\arraystretch}{1.2}
+% Minimum gap between lines when tall inline math (vectors) would crowd
+% the line above: if two lines come closer than \lineskiplimit, TeX
+% separates them by \lineskip instead.
+\setlength{\lineskiplimit}{4pt}
+\setlength{\lineskip}{4pt}
 
 % ---------- Exercise and solution environments ----------
 \theoremstyle{definition}
