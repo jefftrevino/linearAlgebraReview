@@ -32,11 +32,25 @@
 %   \end{enumerate}
 %   \end{solution}
 
-\documentclass[11pt]{article}
+\documentclass[12pt]{article}
 
 \usepackage[margin=1in]{geometry}  % page margins
-\usepackage{amsmath,amssymb}       % bmatrix, align, \mathbb, etc.
-\usepackage{amsthm}                % theorem-style environments
+\usepackage{amsmath}               % bmatrix, align, etc.
+\usepackage{amsthm}                % theorem-style environments (load before newtxmath)
+\usepackage[T1]{fontenc}
+\usepackage[lining]{ebgaramond}    % text font: EB Garamond
+\usepackage[ebgaramond,vvarbb]{newtxmath} % matching Garamond math; also \mathbb
+\usepackage{microtype}             % finer letter spacing and line breaks
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{8C1515} % Stanford cardinal
+\pagecolor{accent!4}               % page background: same faint tint as the answer boxes
+\usepackage{titlesec}              % section-heading style: cardinal small caps, thin rule
+\titleformat{\section}{\large\scshape\color{accent}}{}{0pt}{}[{\color{accent!40}\titlerule}]
+\titlespacing*{\section}{0pt}{2.2em}{0.8em}
+\usepackage{needspace}
+% Start a new page before an Exercise heading unless at least 8 lines remain,
+% so a heading never sits alone at the bottom of a page.
+\preto\section{\needspace{8\baselineskip}}
 \usepackage{enumitem}              % (a), (b), (c) lists
 \usepackage{varwidth}              % boxes that shrink to fit their contents
 \usepackage[most]{tcolorbox}       % boxes; [most] enables page-breaking boxes
@@ -51,9 +65,13 @@
 \renewcommand{\arraystretch}{1.2}
 % Minimum gap between lines when tall inline math (vectors) would crowd
 % the line above: if two lines come closer than \lineskiplimit, TeX
-% separates them by \lineskip instead.
+% separates them by \lineskip instead. The \normal... versions are what
+% LaTeX restores on every font-size change (such as inside answer boxes),
+% so they are set too.
 \setlength{\lineskiplimit}{4pt}
 \setlength{\lineskip}{4pt}
+\setlength{\normallineskiplimit}{4pt}
+\setlength{\normallineskip}{4pt}
 
 % ---------- Exercise and solution environments ----------
 \theoremstyle{definition}
@@ -61,7 +79,8 @@
 % \leavevmode\par puts "Solution." on a line of its own, so the first
 % answer box has the full line width to itself.
 \newenvironment{solution}
-  {\begin{proof}[Solution]\leavevmode\par}
+  {\renewcommand{\qedsymbol}{}% no end-of-solution box; the headings mark each exercise
+   \begin{proof}[Solution]\leavevmode\par}
   {\end{proof}}
 
 % Answer box: white background, sharp black border.
@@ -79,8 +98,11 @@
 % parbox=false lets blank lines inside the box start new paragraphs, each on
 % a new line with no space between paragraphs.
 \makeatletter
-\newtcolorbox{answer}{colback=white, colframe=black,
-  boxrule=0.8pt, arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+\newtcolorbox{answer}{colback=accent!4, colframe=accent!70!black,
+  boxrule=0.6pt, arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  % roomier lines inside the box: when a tall line (a vector) would come
+  % within 4pt of its neighbor, separate them by 7pt instead of 4pt
+  fontupper={\setlength{\normallineskiplimit}{4pt}\setlength{\normallineskip}{7pt}\normalsize},
   hbox, varwidth upper=\linewidth-28pt, nobeforeafter, parbox=false,
   baseline=\tcb@height-4.8pt-\ht\strutbox,
   after=\par\medskip}
