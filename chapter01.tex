@@ -48,10 +48,19 @@
 \usepackage{titlesec}              % section-heading style: cardinal small caps, thin rule
 \titleformat{\section}{\large\scshape\color{accent}}{}{0pt}{}[{\color{accent!40}\titlerule}]
 \titlespacing*{\section}{0pt}{2.2em}{0.8em}
-\usepackage{needspace}
-% Start a new page before an Exercise heading unless at least 8 lines remain,
-% so a heading never sits alone at the bottom of a page.
-\preto\section{\needspace{8\baselineskip}}
+% Start a new page before an Exercise heading unless at least 10 lines remain,
+% so a heading never sits alone at the bottom of a page. (The needspace
+% package also nudged TeX toward a page break before every heading, which
+% once left page 1 blank after the title; this version doesn't.)
+\makeatletter
+% \keepspace{n}: start a new page here unless at least n lines remain.
+\newcommand{\keepspace}[1]{\par\penalty\@M\begingroup
+  \dimen@ii\pagegoal \advance\dimen@ii-\pagetotal
+  \ifdim\dimen@ii>\z@ % (if the page is already full, TeX breaks on its own)
+    \ifdim #1\baselineskip>\dimen@ii \vfil\break\fi
+  \fi\endgroup}
+\makeatother
+\preto\section{\keepspace{10}}
 \usepackage{enumitem}              % (a), (b), (c) lists
 \usepackage{varwidth}              % boxes that shrink to fit their contents
 \usepackage[most]{tcolorbox}       % boxes; [most] enables page-breaking boxes
@@ -79,9 +88,12 @@
 \newtheorem*{exercise}{Exercise}               % numbered by hand below
 % \leavevmode\par puts "Solution." on a line of its own, so the first
 % answer box has the full line width to itself.
+% \keepspace{6} and \nopagebreak keep "Solution." off the last line of a
+% page: it moves to the next page together with what follows it.
 \newenvironment{solution}
-  {\renewcommand{\qedsymbol}{}% no end-of-solution box; the headings mark each exercise
-   \begin{proof}[Solution]\leavevmode\par}
+  {\keepspace{6}%
+   \renewcommand{\qed}{}% no end-of-solution mark (not even an empty line); the headings mark each exercise
+   \begin{proof}[Solution]\leavevmode\par\nopagebreak}
   {\end{proof}}
 
 % Answer box: white background, sharp black border.
@@ -107,6 +119,33 @@
   hbox, varwidth upper=\linewidth-28pt, nobeforeafter, parbox=false,
   baseline=\tcb@height-4.8pt-\ht\strutbox,
   after=\par\medskip}
+\makeatother
+
+% Long-answer box: same look as the answer box, but full width and able to
+% split across pages (breakable), so a tall answer never leaves a page half
+% empty. Use it for answers longer than a few lines.
+% Inside an (a), (b) list, the label would otherwise sit on a line of its
+% own above the box. \longanswer@grablabel takes the waiting label off the
+% line, and the overlay draws it beside the box's first line of text, where
+% the short answer box puts it.
+\makeatletter
+\newsavebox{\longanswer@label}
+\newcommand{\longanswer@grablabel}{%
+  \if@inlabel
+    \global\setbox\longanswer@label\box\@labels
+    \global\@inlabelfalse
+  \else
+    \global\setbox\longanswer@label\box\voidb@x
+  \fi}
+\newtcolorbox{longanswer}{enhanced, breakable,
+  colback=accent!4, colframe=accent!70!black,
+  boxrule=0.6pt, arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fontupper={\setlength{\normallineskiplimit}{4pt}\setlength{\normallineskip}{7pt}\normalsize},
+  parbox=false, before={\longanswer@grablabel\par},
+  after skip=\medskipamount,
+  overlay unbroken and first={\node[anchor=base west, inner sep=0pt, outer sep=0pt]
+    at ([yshift=-4.6pt-\the\ht\strutbox]frame.north west) {\usebox{\longanswer@label}};},
+  before upper app={\AddToHookNext{para/after}{\setlength{\parskip}{\baselineskip}}}}
 \makeatother
 
 \setlist[enumerate,1]{label=(\alph*)}
@@ -567,7 +606,7 @@ $\vect{v}-\vect{w}$.)
 \begin{solution}
 \begin{enumerate}
   \item
-  	\begin{answer}
+  	\begin{longanswer}
 	
 	The law of cosines, $c^2 = a^2 + b^2 - 2ab\cos (C)$, where $a$, $b$, and $c$ are side lengths and $C$ is the angle opposite side $c$, generalizes the Pythagorean Theorem to apply to all triangles. Assuming $n = 2$ and applying this law to the two halves of the parallelogram with $\theta$ as the angle at the origin between $\vect{v}$ and $\vect{w}$ and opposite the diagonal $\vect{v} - \vect{w}$,
 	
@@ -592,10 +631,10 @@ $\vect{v}-\vect{w}$.)
 	The final terms cancel when adding the two equations, and we get the polarization identity
 	$\norm{\vect{v} + \vect{w}}^2 + \norm{\vect{v} - \vect{w}}^2 = 2\norm{\vect{v}}^2 + 2\norm{\vect{w}}^2$.
   
-  	\end{answer}
+  	\end{longanswer}
   
   \item
-    \begin{answer}
+    \begin{longanswer}
     
    For a general $n$,  the $n$-dimensional Pythagorean Theorem (definition 1.6.1) $\norm{\vect{v}} = \sqrt{v_1^2 + \hdots + v_n^2}$ gives us the length of an $n$-vector. And because squaring cancels a square root, the square of vector $\vect{v}$'s length is the sum of its terms' squares $v_1^2 + \hdots + v_n^2$. When we take the difference between $n$-vectors $\vect{v}$ and $\vect{w}$, the result is a new $n$-vector with entries $v_i - w_i$; summing two vectors gives us an $n$-vector with entries $v_i + w_i$.
    
@@ -609,7 +648,7 @@ says the same thing as
 $\norm{\vect{v} + \vect{w}}^2 + \norm{\vect{v} - \vect{w}}^2 = 2\norm{\vect{v}}^2 + 2\norm{\vect{w}}^2$.
    
     
-  \end{answer}
+  \end{longanswer}
   
 \end{enumerate}
 \end{solution}

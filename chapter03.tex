@@ -47,10 +47,19 @@
 \usepackage{titlesec}              % section-heading style: cardinal small caps, thin rule
 \titleformat{\section}{\large\scshape\color{accent}}{}{0pt}{}[{\color{accent!40}\titlerule}]
 \titlespacing*{\section}{0pt}{2.2em}{0.8em}
-\usepackage{needspace}
-% Start a new page before an Exercise heading unless at least 8 lines remain,
-% so a heading never sits alone at the bottom of a page.
-\preto\section{\needspace{8\baselineskip}}
+% Start a new page before an Exercise heading unless at least 10 lines remain,
+% so a heading never sits alone at the bottom of a page. (The needspace
+% package also nudged TeX toward a page break before every heading, which
+% once left page 1 blank after the title; this version doesn't.)
+\makeatletter
+% \keepspace{n}: start a new page here unless at least n lines remain.
+\newcommand{\keepspace}[1]{\par\penalty\@M\begingroup
+  \dimen@ii\pagegoal \advance\dimen@ii-\pagetotal
+  \ifdim\dimen@ii>\z@ % (if the page is already full, TeX breaks on its own)
+    \ifdim #1\baselineskip>\dimen@ii \vfil\break\fi
+  \fi\endgroup}
+\makeatother
+\preto\section{\keepspace{10}}
 \usepackage{enumitem}              % (a), (b), (c) lists
 \usepackage{varwidth}              % boxes that shrink to fit their contents
 \usepackage[most]{tcolorbox}       % boxes; [most] enables page-breaking boxes
@@ -82,9 +91,12 @@
 \newtheorem*{exercise}{Exercise}               % numbered by hand below
 % \leavevmode\par puts "Solution." on a line of its own, so the first
 % answer box has the full line width to itself.
+% \keepspace{6} and \nopagebreak keep "Solution." off the last line of a
+% page: it moves to the next page together with what follows it.
 \newenvironment{solution}
-  {\renewcommand{\qedsymbol}{}% no end-of-solution box; the headings mark each exercise
-   \begin{proof}[Solution]\leavevmode\par}
+  {\keepspace{6}%
+   \renewcommand{\qed}{}% no end-of-solution mark (not even an empty line); the headings mark each exercise
+   \begin{proof}[Solution]\leavevmode\par\nopagebreak}
   {\end{proof}}
 
 % Answer box: white background, sharp black border.
@@ -111,6 +123,33 @@
   hbox, varwidth upper=\linewidth-28pt, nobeforeafter, parbox=false,
   baseline=\tcb@height-4.8pt-\ht\strutbox,
   after=\par\medskip,
+  before upper app={\AddToHookNext{para/after}{\setlength{\parskip}{\baselineskip}}}}
+\makeatother
+
+% Long-answer box: same look as the answer box, but full width and able to
+% split across pages (breakable), so a tall answer never leaves a page half
+% empty. Use it for answers longer than a few lines.
+% Inside an (a), (b) list, the label would otherwise sit on a line of its
+% own above the box. \longanswer@grablabel takes the waiting label off the
+% line, and the overlay draws it beside the box's first line of text, where
+% the short answer box puts it.
+\makeatletter
+\newsavebox{\longanswer@label}
+\newcommand{\longanswer@grablabel}{%
+  \if@inlabel
+    \global\setbox\longanswer@label\box\@labels
+    \global\@inlabelfalse
+  \else
+    \global\setbox\longanswer@label\box\voidb@x
+  \fi}
+\newtcolorbox{longanswer}{enhanced, breakable,
+  colback=accent!4, colframe=accent!70!black,
+  boxrule=0.6pt, arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fontupper={\setlength{\normallineskiplimit}{4pt}\setlength{\normallineskip}{7pt}\normalsize},
+  parbox=false, before={\longanswer@grablabel\par},
+  after skip=\medskipamount,
+  overlay unbroken and first={\node[anchor=base west, inner sep=0pt, outer sep=0pt]
+    at ([yshift=-4.6pt-\the\ht\strutbox]frame.north west) {\usebox{\longanswer@label}};},
   before upper app={\AddToHookNext{para/after}{\setlength{\parskip}{\baselineskip}}}}
 \makeatother
 
@@ -297,7 +336,7 @@ from $Q$: $\norm{P - \vect{v}} = \norm{Q - \vect{v}}$.
 \begin{solution}
 \begin{enumerate}
   \item
-  	\begin{answer}
+  	\begin{longanswer}
 	$\norm{P - \vect{v}} = \norm{Q - \vect{v}}$ entails that $\norm{P - \vect{v}}^2 = \norm{Q - \vect{v}}^2$. Because $\norm{\vect{w}}^2 = \vect{w} \cdot \vect{w}$,
 	\[
 	(P -\vect{v}) \cdot (P - \vect{v}) = (Q -\vect{v}) \cdot (Q - \vect{v})
@@ -322,7 +361,7 @@ from $Q$: $\norm{P - \vect{v}} = \norm{Q - \vect{v}}$.
 	\vect{v} \cdot (P - Q) = \frac{1}{2}(\norm{P}^2 - \norm{Q}^2)
 	\]
 	The steps hold when read backwards, too, with the added condition that last move from squared lengths to the starting lengths depends on the fact that vector lengths are always $\ge 0$: two numbers $\ge 0$ whose squares are equal must equal each other. This reversibility demonstrates that all points that satisfy the equation lie on plane $\mathcal{P}$; thus, the plane includes exactly the $3$-vectors in question. Finally, it is reasonable that this plane's normal direction is $P - Q$, for two reasons: 1) this vector is non-zero, because $P$ and $Q$ are different points, and 2) the equational form of a plane can be described as $\vect{n} \cdot \vect{v} = d$ where $\vect{n}$ is a normal vector (here $(P - Q)$) and, $\vect{v}$ is any vector on the plane (here $\vect{v}$), and $d$ is a number (here the right side of the equation). The plane's normal points along $P - Q$ because it stands square at the midpoint of the segment from $P$ to $Q$.
-  		\end{answer}
+  		\end{longanswer}
 		
   \item
   	\begin{answer}
@@ -639,7 +678,7 @@ following planes:
 	\]
   
   \item
-  	\begin{answer}
+  	\begin{longanswer}
 			
 	First, to find an equation form of the plane in (b), we form a difference vector $\vect{v}$ on it by taking the vector from a known point in the plane, $(1, 0, 2)$, to some other point: $\vect{v} = \mx{x - 1\\y\\z - 2}$. The plane's equation is $\vect{n} \cdot \vect{v} = 0$ or $\mx{x - 1\\y\\z - 2} \cdot \mx{3\\-6\\2} = 0$. Calculating the dot product and moving constants to the right side gives
 	\[
@@ -681,7 +720,7 @@ t\mx{
 \]
 	
 	
-	\end{answer}
+	\end{longanswer}
   
 \end{enumerate}
 \end{solution}
@@ -726,7 +765,7 @@ and $\ell_2$ consists of the points
 \begin{solution}
 \begin{enumerate}
   \item
-  	\begin{answer}
+  	\begin{longanswer}
 	We set the two parametric forms equal to one another as three equations in two unknowns:
 	\[
 	5 + 2t = -4 + t'\quad 3 + 3t = -5 + t'\quad -t = 4 - t'
@@ -746,7 +785,7 @@ and $\ell_2$ consists of the points
 	3 + 3(-5) \ne -5 + (-1)\quad
 	\]
 	and this proves that the two lines have no common point.
-	\end{answer}
+	\end{longanswer}
   
   
   \item
@@ -755,7 +794,7 @@ and $\ell_2$ consists of the points
 	\end{answer}
   
   \item
-  	\begin{answer}
+  	\begin{longanswer}
 	
 	A point $P_1$ on line $\ell_1$ has the form $
 	\mx{
@@ -797,7 +836,7 @@ and $\ell_2$ consists of the points
 	\[
 	\ell = \mx{-1\\-2\\1} + u\mx{2\\-1\\1}.
 	\]
-	\end{answer}  
+	\end{longanswer}  
   
 \end{enumerate}
 \end{solution}

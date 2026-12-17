@@ -47,10 +47,19 @@
 \usepackage{titlesec}              % section-heading style: cardinal small caps, thin rule
 \titleformat{\section}{\large\scshape\color{accent}}{}{0pt}{}[{\color{accent!40}\titlerule}]
 \titlespacing*{\section}{0pt}{2.2em}{0.8em}
-\usepackage{needspace}
-% Start a new page before an Exercise heading unless at least 8 lines remain,
-% so a heading never sits alone at the bottom of a page.
-\preto\section{\needspace{8\baselineskip}}
+% Start a new page before an Exercise heading unless at least 10 lines remain,
+% so a heading never sits alone at the bottom of a page. (The needspace
+% package also nudged TeX toward a page break before every heading, which
+% once left page 1 blank after the title; this version doesn't.)
+\makeatletter
+% \keepspace{n}: start a new page here unless at least n lines remain.
+\newcommand{\keepspace}[1]{\par\penalty\@M\begingroup
+  \dimen@ii\pagegoal \advance\dimen@ii-\pagetotal
+  \ifdim\dimen@ii>\z@ % (if the page is already full, TeX breaks on its own)
+    \ifdim #1\baselineskip>\dimen@ii \vfil\break\fi
+  \fi\endgroup}
+\makeatother
+\preto\section{\keepspace{10}}
 \usepackage{enumitem}              % (a), (b), (c) lists
 \usepackage{varwidth}              % boxes that shrink to fit their contents
 \usepackage[most]{tcolorbox}       % boxes; [most] enables page-breaking boxes
@@ -78,9 +87,12 @@
 \newtheorem*{exercise}{Exercise}               % numbered by hand below
 % \leavevmode\par puts "Solution." on a line of its own, so the first
 % answer box has the full line width to itself.
+% \keepspace{6} and \nopagebreak keep "Solution." off the last line of a
+% page: it moves to the next page together with what follows it.
 \newenvironment{solution}
-  {\renewcommand{\qedsymbol}{}% no end-of-solution box; the headings mark each exercise
-   \begin{proof}[Solution]\leavevmode\par}
+  {\keepspace{6}%
+   \renewcommand{\qed}{}% no end-of-solution mark (not even an empty line); the headings mark each exercise
+   \begin{proof}[Solution]\leavevmode\par\nopagebreak}
   {\end{proof}}
 
 % Answer box: white background, sharp black border.
@@ -106,6 +118,33 @@
   hbox, varwidth upper=\linewidth-28pt, nobeforeafter, parbox=false,
   baseline=\tcb@height-4.8pt-\ht\strutbox,
   after=\par\medskip}
+\makeatother
+
+% Long-answer box: same look as the answer box, but full width and able to
+% split across pages (breakable), so a tall answer never leaves a page half
+% empty. Use it for answers longer than a few lines.
+% Inside an (a), (b) list, the label would otherwise sit on a line of its
+% own above the box. \longanswer@grablabel takes the waiting label off the
+% line, and the overlay draws it beside the box's first line of text, where
+% the short answer box puts it.
+\makeatletter
+\newsavebox{\longanswer@label}
+\newcommand{\longanswer@grablabel}{%
+  \if@inlabel
+    \global\setbox\longanswer@label\box\@labels
+    \global\@inlabelfalse
+  \else
+    \global\setbox\longanswer@label\box\voidb@x
+  \fi}
+\newtcolorbox{longanswer}{enhanced, breakable,
+  colback=accent!4, colframe=accent!70!black,
+  boxrule=0.6pt, arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fontupper={\setlength{\normallineskiplimit}{4pt}\setlength{\normallineskip}{7pt}\normalsize},
+  parbox=false, before={\longanswer@grablabel\par},
+  after skip=\medskipamount,
+  overlay unbroken and first={\node[anchor=base west, inner sep=0pt, outer sep=0pt]
+    at ([yshift=-4.6pt-\the\ht\strutbox]frame.north west) {\usebox{\longanswer@label}};},
+  before upper app={\AddToHookNext{para/after}{\setlength{\parskip}{\baselineskip}}}}
 \makeatother
 
 % A list inside an answer box would otherwise print the (a), (b) label
@@ -651,12 +690,11 @@ Let $\vect{v}$ and $\vect{w}$ be nonzero $n$-vectors.
     perpendicular.
 \end{enumerate}
 \end{exercise}
-\break
 \begin{solution}
 \begin{enumerate}
   \item
   % -------------------------- 2.10a Answer --------------------------
-  	\begin{answer}
+  	\begin{longanswer}
 	Assuming $\vect{v} + \vect{w}$ and $\vect{v} - \vect{w}$ are perpendicular, we must show that $\vect{v}$ and $\vect{w}$ have the same length. By Definition 2.1.6.3, we know that
 	
 	\[
@@ -704,11 +742,11 @@ Because the length of a vector is always $\ge 0$, this also means that
 	\norm{\vect{v}} = \norm{\vect{w}}.
 	\]
 
-	\end{answer}
+	\end{longanswer}
   
   \item
     % -------------------------- 2.10b Answer --------------------------
-  	\begin{answer}
+  	\begin{longanswer}
 	
 	Assuming that $\norm{\vect{v}} = \norm{\vect{w}}$, we must show that $(\vect{v} + \vect{w}) \cdot (\vect{v} - \vect{w}) = 0$.
 	
@@ -746,7 +784,7 @@ and again by theorem 2.2.1(iii) becomes
 	\]
 		so $(\vect{v} + \vect{w})$ and $(\vect{v} - \vect{w})$ are perpendicular by Definition 2.1.6(iii).
 	
-  	\end{answer}
+  	\end{longanswer}
   
 \end{enumerate}
 \end{solution}
@@ -774,13 +812,12 @@ Let $\vect{v}$ and $\vect{w}$ be nonzero 2-vectors of equal length.
     $\vect{w}'$ with a positive scalar multiple of it change the angle?)
 \end{enumerate}
 \end{exercise}
-\break
 \begin{solution}
 \begin{enumerate}
 
 
   \item
-  	\begin{answer}
+  	\begin{longanswer}
 	
 	Given $\vect{v}$, $\vect{w}$, and $\vect{v} + \vect{w}$ are nonzero and $\norm{\vect{v}} = \norm{\vect{w}} = l$, we must show that the angle between $\vect{v} + \vect{w}$ and $\vect{v}$ equals the angle between $\vect{v} + \vect{w}$ and $\vect{w}$. By the angle formula in Definition 2.1.6(ii), the cosines of the angle between $\vect{v} + \vect{w}$ and $\vect{v}$ and of the angle between $\vect{v} + \vect{w}$ and $\vect{w}$ are
 	\[
@@ -810,7 +847,7 @@ Let $\vect{v}$ and $\vect{w}$ be nonzero 2-vectors of equal length.
 	
 	Because $\cos$ decreases on the interval $0^\circ \le \theta \le 180^\circ$, the two equal cosines indicate two equal angles.
 	
-	\end{answer}
+	\end{longanswer}
   
   \item
   	\begin{answer}
@@ -975,7 +1012,7 @@ obtuse?) that pictures require.
 	
   
   \item
-  \begin{answer}
+  \begin{longanswer}
   
 If we know from (a) that $\vect{w} = \vect{v'} - P$, then $\vect{w} = \lambda\vect{v} - P$ and
   \[
@@ -1006,7 +1043,7 @@ If $\vect{v}$ is orthogonal to $\vect{w}$, then $\vect{v} \cdot \vect{w} = 0$, a
   	\lambda = \frac{(\vect{v} \cdot P)}{\norm{\vect{v}}^2}.
   \]
   
-  \end{answer}
+  \end{longanswer}
   
   
 \end{enumerate}
@@ -1038,7 +1075,7 @@ where $k$ is a nonzero scalar.
 	$r = \frac{0}{4} = 0$
   
   \item
-  	\begin{answer}
+  	\begin{longanswer}
 	The correlation coefficient $r(k) = \frac{1 - k^2}{1 + k^2}.$
 
 	\vspace{\baselineskip}	
@@ -1068,7 +1105,7 @@ where $k$ is a nonzero scalar.
 		
 	\vspace{\baselineskip}
 	Geometrically, the first two points, $(1, 1)$ and $(-1, -1)$ suggest a line with a slope of $1$ through the origin where, if $y = mx$, $m = 1$; on the other hand, the third and fourth points $(k, -k)$ and $(-k, k)$ suggest an orthogonal line with a slope of $-1$ through the origin where, if $y = mx$, $m = -1$. ($k \ne 0$, and the third and fourth points cannot lie on the line $y = x$.) A correlation coefficient $r$ of $1$ or $-1$ would require all points to lie on a single line, but no single line can have both $m = 1$ and $m = -1$, so $r(k) = \pm 1$ is impossible.
-	\end{answer}
+	\end{longanswer}
   
   $\vect{X} = \mx{1\\-1\\k\\-k}$
 	$\vect{Y} = \mx{1\\-1\\-k\\k}$
