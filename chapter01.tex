@@ -18,9 +18,9 @@
 %   \begin{enumerate}
 %     \item
 %       \begin{answer}
-%         $2\begin{bmatrix} 1 \\ 3 \end{bmatrix}
-%         + \begin{bmatrix} 4 \\ -1 \end{bmatrix}
-%         = \begin{bmatrix} 6 \\ 5 \end{bmatrix}$
+%         $2\mx{ 1 \\ 3 }
+%         + \mx{ 4 \\ -1 }
+%         = \mx{ 6 \\ 5 }$
 %       \end{answer}
 %       Scalar multiplication multiplies each entry by 2, giving $(2, 6)$
 %       (Definition 1.3.2). Vector addition then adds matching entries:
@@ -46,6 +46,7 @@
 \newcommand{\R}{\mathbb{R}}                    % the real numbers
 \newcommand{\vect}[1]{\mathbf{#1}}             % bold vector: \vect{v}
 \newcommand{\norm}[1]{\left\lVert #1 \right\rVert} % length: \norm{\vect{v}}
+\newcommand{\mx}[1]{\begin{bmatrix}#1\end{bmatrix}} % column vector/matrix: \mx{1\\-3\\2}
 
 % Row spacing in bmatrix (and every other array): n times the normal height
 \renewcommand{\arraystretch}{1.2}
@@ -108,12 +109,12 @@ every week, because small corrections (such as typo fixes) are made over time.
 \begin{exercise}
 Write each expression as a single column vector.
 \begin{enumerate}
-  \item $3\begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix}
-        - 2\begin{bmatrix} 0 \\ 1 \\ 0 \end{bmatrix}
-        + 5\begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}$
-  \item $\begin{bmatrix} 4 \\ -1 \\ 2 \\ 7 \end{bmatrix}
-        - 3\begin{bmatrix} 2 \\ 0 \\ -1 \\ 1 \end{bmatrix}
-        + 2\begin{bmatrix} 4 \\ -5 \\ 3 \\ 1 \end{bmatrix}$
+  \item $3\mx{ 1 \\ 0 \\ 0 }
+        - 2\mx{ 0 \\ 1 \\ 0 }
+        + 5\mx{ 0 \\ 0 \\ 1 }$
+  \item $\mx{ 4 \\ -1 \\ 2 \\ 7 }
+        - 3\mx{ 2 \\ 0 \\ -1 \\ 1 }
+        + 2\mx{ 4 \\ -5 \\ 3 \\ 1 }$
 \end{enumerate}
 \end{exercise}
 
@@ -121,12 +122,12 @@ Write each expression as a single column vector.
 \begin{enumerate}
   \item
        \begin{answer}
-         $\begin{bmatrix} 3 \\ -2 \\ 5 \end{bmatrix}$
+         $\mx{ 3 \\ -2 \\ 5 }$
        \end{answer}
        Scalar multiplication multiplies each entry by the scalar (Definition 1.3.2); vector addition adds matching entries (Definition 1.3.1).
      \item
        \begin{answer}
-         $\begin{bmatrix} 6 \\ -11 \\ 11 \\ 6 \end{bmatrix}$
+         $\mx{ 6 \\ -11 \\ 11 \\ 6 }$
        \end{answer}
        As in (a), multiply each vector's entries by its scalar and then add matching entries.
 \end{enumerate}
@@ -139,18 +140,18 @@ The geometric meaning of the algebra in this exercise is explained later, in
 Figure~3.1.2, by drawing a grid of parallelograms on a plane.
 \begin{enumerate}
   \item Find scalars $t$ and $t'$ with
-        $t\begin{bmatrix} 1 \\ 2 \end{bmatrix}
-        + t'\begin{bmatrix} 2 \\ 3 \end{bmatrix}
-        = \begin{bmatrix} 4 \\ 5 \end{bmatrix}$.
+        $t\mx{ 1 \\ 2 }
+        + t'\mx{ 2 \\ 3 }
+        = \mx{ 4 \\ 5 }$.
         (Hint: compare entries on both sides to get two equations in two unknowns.)
   \item Find scalars $t$ and $t'$ with
-        $t\begin{bmatrix} 1 \\ 2 \end{bmatrix}
-        + t'\begin{bmatrix} 2 \\ 3 \end{bmatrix}
-        = \begin{bmatrix} -2 \\ -1 \end{bmatrix}$.
+        $t\mx{ 1 \\ 2 }
+        + t'\mx{ 2 \\ 3 }
+        = \mx{ -2 \\ -1 }$.
   \item For arbitrary $x$ and $y$, find $t$ and $t'$ in terms of $x$ and $y$ with
-        $t\begin{bmatrix} 1 \\ 2 \end{bmatrix}
-        + t'\begin{bmatrix} 2 \\ 3 \end{bmatrix}
-        = \begin{bmatrix} x \\ y \end{bmatrix}$.
+        $t\mx{ 1 \\ 2 }
+        + t'\mx{ 2 \\ 3 }
+        = \mx{ x \\ y }$.
         Check that $(x,y) = (4,5)$ gives your answer to (a) and
         $(x,y) = (-2,-1)$ gives your answer to (b).
 \end{enumerate}
@@ -164,9 +165,9 @@ Figure~3.1.2, by drawing a grid of parallelograms on a plane.
        \end{answer}
        Scalar multiplication multiplies each entry by the scalar (Definition 1.3.2) and vector addition adds matching entries (Definition 1.3.1), which gives
        
-       $\begin{bmatrix} t \\ 2t \end{bmatrix} +
-       \begin{bmatrix} 2t' \\ 3t' \end{bmatrix} =
-       \begin{bmatrix} 4 \\ 5 \end{bmatrix}$
+       $\mx{ t \\ 2t } +
+       \mx{ 2t' \\ 3t' } =
+       \mx{ 4 \\ 5 }$
        
        Because vectors are equal when their matching entries are equal (Definition 1.1.2), we have two equations of two unknowns,
        
@@ -174,7 +175,7 @@ Figure~3.1.2, by drawing a grid of parallelograms on a plane.
        
        $2t + 3t' = 5$
        
-       and we can solve by isolating the unknowns. Subtracting 2 times the first equation from the second gives $t' = 3$; substituting into the first equation gives $t = -2$. We confirm that  $-2\begin{bmatrix} 1 \\ 2 \end{bmatrix} + 3\begin{bmatrix} 2 \\ 3 \end{bmatrix}  = \begin{bmatrix} 4 \\ 5 \end{bmatrix}$.
+       and we can solve by isolating the unknowns. Subtracting 2 times the first equation from the second gives $t' = 3$; substituting into the first equation gives $t = -2$. We confirm that  $-2\mx{ 1 \\ 2 } + 3\mx{ 2 \\ 3 }  = \mx{ 4 \\ 5 }$.
 
        
        
@@ -183,9 +184,9 @@ Figure~3.1.2, by drawing a grid of parallelograms on a plane.
        \end{answer}
       Scalar multiplication multiplies each entry by the scalar (Definition 1.3.2) and vector addition adds matching entries (Definition 1.3.1), which gives
        
-       $\begin{bmatrix} t \\ 2t \end{bmatrix} +
-       \begin{bmatrix} 2t' \\ 3t' \end{bmatrix} =
-       \begin{bmatrix} -2 \\ -1 \end{bmatrix}$
+       $\mx{ t \\ 2t } +
+       \mx{ 2t' \\ 3t' } =
+       \mx{ -2 \\ -1 }$
        
        We have two equations of two unknowns,
        
@@ -193,7 +194,7 @@ Figure~3.1.2, by drawing a grid of parallelograms on a plane.
        
        $2t + 3t' = -1$
        
-       and we can solve by isolating the unknowns. Subtracting 2 times the first equation from the second gives $t' = -3$; substituting into the first equation gives $t = 4$. We confirm that  $4\begin{bmatrix} 1 \\ 2 \end{bmatrix} - 3\begin{bmatrix} 2 \\ 3 \end{bmatrix}  = \begin{bmatrix} -2 \\ -1 \end{bmatrix}$.
+       and we can solve by isolating the unknowns. Subtracting 2 times the first equation from the second gives $t' = -3$; substituting into the first equation gives $t = 4$. We confirm that  $4\mx{ 1 \\ 2 } - 3\mx{ 2 \\ 3 }  = \mx{ -2 \\ -1 }$.
   \item \begin{answer}
          $t = - 3x + 2y$ and $t' = 2x - y$.
        \end{answer}
@@ -228,27 +229,27 @@ On square grids, draw your answers to Exercise 1.3(a) and 1.3(b).
 For each vector $\vect{v}$, compute and draw
 $-\vect{v}$, $2\vect{v}$, $\tfrac{1}{2}\vect{v}$, and $-\tfrac{4}{3}\vect{v}$.
 \begin{enumerate}
-  \item $\vect{v} = \begin{bmatrix} 2 \\ 3 \end{bmatrix}$
-  \item $\vect{v} = \begin{bmatrix} 1 \\ -2 \end{bmatrix}$
+  \item $\vect{v} = \mx{ 2 \\ 3 }$
+  \item $\vect{v} = \mx{ 1 \\ -2 }$
 \end{enumerate}
 \end{exercise}
 
 \begin{solution}
 \begin{enumerate}
   \item \begin{answer}
-         $\mathbf{v} = \begin{bmatrix} 2 \\ 3 \end{bmatrix}$,
-         $-\mathbf{v} = \begin{bmatrix} -2 \\ -3 \end{bmatrix}$,
-         $2\mathbf{v} = \begin{bmatrix} 4 \\ 6 \end{bmatrix}$,
-         $\frac{1}{2}\mathbf{v} = \begin{bmatrix} 1 \\ \frac{3}{2} \end{bmatrix}$, and
-         $-\frac{4}{3}\mathbf{v} = \begin{bmatrix} -\frac{8}{3} \\ -4 \end{bmatrix}$.
+         $\mathbf{v} = \mx{ 2 \\ 3 }$,
+         $-\mathbf{v} = \mx{ -2 \\ -3 }$,
+         $2\mathbf{v} = \mx{ 4 \\ 6 }$,
+         $\frac{1}{2}\mathbf{v} = \mx{ 1 \\ \frac{3}{2} }$, and
+         $-\frac{4}{3}\mathbf{v} = \mx{ -\frac{8}{3} \\ -4 }$.
        \end{answer}
        Scalar multiplication multiplies each entry by the scalar (Definition 1.3.2).
   \item \begin{answer}
-         $\mathbf{v} = \begin{bmatrix} 1 \\ -2 \end{bmatrix}$,
-         $-\mathbf{v} = \begin{bmatrix} -1 \\ 2 \end{bmatrix}$,
-         $2\mathbf{v} = \begin{bmatrix} 2 \\ -4 \end{bmatrix}$,
-         $\frac{1}{2}\mathbf{v} = \begin{bmatrix} \frac{1}{2} \\ -1 \end{bmatrix}$, and
-         $-\frac{4}{3}\mathbf{v} = \begin{bmatrix} -\frac{4}{3} \\ \frac{8}{3} \end{bmatrix}$.
+         $\mathbf{v} = \mx{ 1 \\ -2 }$,
+         $-\mathbf{v} = \mx{ -1 \\ 2 }$,
+         $2\mathbf{v} = \mx{ 2 \\ -4 }$,
+         $\frac{1}{2}\mathbf{v} = \mx{ \frac{1}{2} \\ -1 }$, and
+         $-\frac{4}{3}\mathbf{v} = \mx{ -\frac{4}{3} \\ \frac{8}{3} }$.
        \end{answer}
        Scalar multiplication multiplies each entry by the scalar (Definition 1.3.2).
 
@@ -262,10 +263,10 @@ For each pair of 2-vectors $\vect{v}, \vect{w}$, compute and draw
 $\vect{v}+\vect{w}$, $\vect{v}-\vect{w}$, $2\vect{w}$, $3\vect{w}$,
 $\vect{v}+2\vect{w}$, and $\vect{v}+3\vect{w}$.
 \begin{enumerate}
-  \item $\vect{v} = \begin{bmatrix} 3 \\ 1 \end{bmatrix}$,
-        $\vect{w} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}$
-  \item $\vect{v} = \begin{bmatrix} 3 \\ 1 \end{bmatrix}$,
-        $\vect{w} = \begin{bmatrix} -1 \\ -2 \end{bmatrix}$
+  \item $\vect{v} = \mx{ 3 \\ 1 }$,
+        $\vect{w} = \mx{ 1 \\ 2 }$
+  \item $\vect{v} = \mx{ 3 \\ 1 }$,
+        $\vect{w} = \mx{ -1 \\ -2 }$
 \end{enumerate}
 \end{exercise}
 
@@ -273,33 +274,33 @@ $\vect{v}+2\vect{w}$, and $\vect{v}+3\vect{w}$.
 \begin{enumerate}
   \item 
   	\begin{answer}
-	$\mathbf{v} + \mathbf{w} = \begin{bmatrix} 4 \\ 3 \end{bmatrix}$
+	$\mathbf{v} + \mathbf{w} = \mx{ 4 \\ 3 }$
 	
-	$\mathbf{v} - \mathbf{w} = \begin{bmatrix} 2 \\ -1 \end{bmatrix}$
+	$\mathbf{v} - \mathbf{w} = \mx{ 2 \\ -1 }$
 	
-	$2\mathbf{w} = \begin{bmatrix} 2 \\ 4 \end{bmatrix}$
+	$2\mathbf{w} = \mx{ 2 \\ 4 }$
 	
-	$3\mathbf{w} = \begin{bmatrix} 3 \\ 6 \end{bmatrix}$
+	$3\mathbf{w} = \mx{ 3 \\ 6 }$
 	
-	$\mathbf{v} + 2\mathbf{w} = \begin{bmatrix} 5 \\ 5 \end{bmatrix}$
+	$\mathbf{v} + 2\mathbf{w} = \mx{ 5 \\ 5 }$
 	
-	$\mathbf{v} + 3\mathbf{w} = \begin{bmatrix} 6 \\ 7 \end{bmatrix}$
+	$\mathbf{v} + 3\mathbf{w} = \mx{ 6 \\ 7 }$
 	\end{answer}
 	
 	 Scalar multiplication multiplies each entry by the scalar (Definition 1.3.2); vector addition adds matching entries (Definition 1.3.1).
 	
   \item \begin{answer}
-	$\mathbf{v} + \mathbf{w} = \begin{bmatrix} 2 \\ -1 \end{bmatrix}$
+	$\mathbf{v} + \mathbf{w} = \mx{ 2 \\ -1 }$
 	
-	$\mathbf{v} - \mathbf{w} = \begin{bmatrix} 4 \\ 3 \end{bmatrix}$
+	$\mathbf{v} - \mathbf{w} = \mx{ 4 \\ 3 }$
 	
-	$2\mathbf{w} = \begin{bmatrix} -2 \\ -4 \end{bmatrix}$
+	$2\mathbf{w} = \mx{ -2 \\ -4 }$
 	
-	$3\mathbf{w} = \begin{bmatrix} -3 \\ -6 \end{bmatrix}$
+	$3\mathbf{w} = \mx{ -3 \\ -6 }$
 	
-	$\mathbf{v} + 2\mathbf{w} = \begin{bmatrix} 1 \\ -3 \end{bmatrix}$
+	$\mathbf{v} + 2\mathbf{w} = \mx{ 1 \\ -3 }$
 	
-	$\mathbf{v} + 3\mathbf{w} = \begin{bmatrix} 0 \\ -5 \end{bmatrix}$
+	$\mathbf{v} + 3\mathbf{w} = \mx{ 0 \\ -5 }$
 	\end{answer}
 	
 	 Scalar multiplication multiplies each entry by the scalar (Definition 1.3.2); vector addition adds matching entries (Definition 1.3.1).
@@ -323,10 +324,10 @@ region of all vectors $r\vect{v} + s\vect{w}$ with $r, s \ge 0$ and $r + s \le 1
 (Hint: $r\vect{v} + s\vect{w} = r\vect{v} + s\vect{w} + (1-r-s)\vect{0}$ is a
 convex combination.)
 \begin{enumerate}
-  \item $\vect{v} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$,
-        $\vect{w} = \begin{bmatrix} 0 \\ 2 \end{bmatrix}$
-  \item $\vect{v} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}$,
-        $\vect{w} = \begin{bmatrix} 2 \\ -1 \end{bmatrix}$
+  \item $\vect{v} = \mx{ 1 \\ 0 }$,
+        $\vect{w} = \mx{ 0 \\ 2 }$
+  \item $\vect{v} = \mx{ 1 \\ 2 }$,
+        $\vect{w} = \mx{ 2 \\ -1 }$
 \end{enumerate}
 \end{exercise}
 
@@ -340,9 +341,9 @@ convex combination.)
 	
 	$0 \le t \le 1$ gives $0 \le 1 - t \le 1$, so the point's x-coordinate lies somewhere between $\vect{v}$'s x-coordinate (1) and $\vect{w}$'s x-coordinate (0).
 	\end{answer}
-	The slope of a line through $\begin{bmatrix} 1 \\ 0 \end{bmatrix}$ and $\begin{bmatrix} 0 \\ 2 \end{bmatrix}$ is $-2$. The point-slope form of the line is $y = -2(x - 1)$ or $y = -2x + 2$. 
+	The slope of a line through $\mx{ 1 \\ 0 }$ and $\mx{ 0 \\ 2 }$ is $-2$. The point-slope form of the line is $y = -2(x - 1)$ or $y = -2x + 2$. 
 	
-	$(1 - t)\vect{v} + t\vect{w} = (1-t)\begin{bmatrix} 1 \\ 0 \end{bmatrix} + t\begin{bmatrix} 0 \\ 2 \end{bmatrix} = \begin{bmatrix} 1 - t \\ 0 \end{bmatrix} + \begin{bmatrix} 0 \\ 2t \end{bmatrix} = \begin{bmatrix} 1 - t \\ 2t \end{bmatrix}$.
+	$(1 - t)\vect{v} + t\vect{w} = (1-t)\mx{ 1 \\ 0 } + t\mx{ 0 \\ 2 } = \mx{ 1 - t \\ 0 } + \mx{ 0 \\ 2t } = \mx{ 1 - t \\ 2t }$.
 	
 	Substituting into the line's equation, $2t = -2(1 - t) + 2$. The fact that $-2(1 - t) + 2$ simplifies to $2t$ demonstrates that the line's equation holds for every value of $t$, and every point $(1 - t)\vect{v} + t\vect{w}$ is a point on line $L$. $0 \le t \le 1$ gives $0 \le 1 - t \le 1$, so the point's x-coordinate lies somewhere between $\vect{v}$'s x-coordinate (1) and $\vect{w}$'s x-coordinate (0).
 	
@@ -353,9 +354,9 @@ convex combination.)
 	
 	$0 \le t \le 1$ gives $1 \le t + 1 \le 2$, so the point's x-coordinate lies somewhere between $\vect{v}$'s x-coordinate (1) and $\vect{w}$'s x-coordinate (2).
 	\end{answer}
-	The slope of a line through $\begin{bmatrix} 1 \\ 2 \end{bmatrix}$ and $\begin{bmatrix} 2 \\ -1 \end{bmatrix}$ is $-3$. The point-slope form of the line is $y + 1 = -3(x - 2)$ or $y = -3x + 5$. 
+	The slope of a line through $\mx{ 1 \\ 2 }$ and $\mx{ 2 \\ -1 }$ is $-3$. The point-slope form of the line is $y + 1 = -3(x - 2)$ or $y = -3x + 5$. 
 	
-	$(1 - t)\vect{v} + t\vect{w} = (1-t)\begin{bmatrix} 1 \\ 2 \end{bmatrix} + t\begin{bmatrix} 2 \\ -1 \end{bmatrix} = \begin{bmatrix} 1 - t \\ 2 - 2t \end{bmatrix} + \begin{bmatrix} 2t \\ -t \end{bmatrix} = \begin{bmatrix}t + 1\\-3t + 2 \end{bmatrix}$.
+	$(1 - t)\vect{v} + t\vect{w} = (1-t)\mx{ 1 \\ 2 } + t\mx{ 2 \\ -1 } = \mx{ 1 - t \\ 2 - 2t } + \mx{ 2t \\ -t } = \mx{t + 1\\-3t + 2 }$.
 	
 	Substituting into the line's equation, $-3t + 2 = -3(t + 1) + 5$. The fact that $-3(t + 1) + 5$ simplifies to $-3t + 2$ demonstrates that the line's equation holds for every value of $t$, and every point $(1 - t)\vect{v} + t\vect{w}$ is a point on line $L$. $0 \le t \le 1$ gives $1 \le t + 1 \le 2$, so the point's x-coordinate lies somewhere between $\vect{v}$'s x-coordinate (1) and $\vect{w}$'s x-coordinate (2).
 
@@ -399,11 +400,11 @@ $\text{A+} = 4.3$, $\text{A} = 4.0$, $\text{A}- = 3.7$, and so on.
 	
   \item 
   	\begin{answer}
-	$\vect{v}_1 = \begin{bmatrix}4.0 \\ 4.3 \\ \vdots \\ v_{1,8}\end{bmatrix}$
-	$\vect{v}_2 = \begin{bmatrix}4.0 \\ 4.3\\ \vdots \\ v_{2,8}\end{bmatrix}$
-	$\vect{v}_3 = \begin{bmatrix}4.3 \\ 4.0\\ \vdots \\ v_{3,8}\end{bmatrix}$
-	$\vect{v}_4 = \begin{bmatrix}4.3 \\ 4.0\\ \vdots \\ v_{4,8}\end{bmatrix}$
-	$\vect{v}_5 = \begin{bmatrix}4.3 \\ 4.0\\ \vdots \\ v_{5,8}\end{bmatrix}$
+	$\vect{v}_1 = \mx{4.0 \\ 4.3 \\ \vdots \\ v_{1,8}}$
+	$\vect{v}_2 = \mx{4.0 \\ 4.3\\ \vdots \\ v_{2,8}}$
+	$\vect{v}_3 = \mx{4.3 \\ 4.0\\ \vdots \\ v_{3,8}}$
+	$\vect{v}_4 = \mx{4.3 \\ 4.0\\ \vdots \\ v_{4,8}}$
+	$\vect{v}_5 = \mx{4.3 \\ 4.0\\ \vdots \\ v_{5,8}}$
 	\end{answer}
 	Classes $C_1$ and $C_2$ together contribute half of the GPA, while classes $C_3$, $C_4$, and $C_5$ together contribute the other half; these two groups are evenly weighted. This means that student 1 and student 2 will earn the same GPA if one of them earns an A+ in courses $C_1$ and $C_2$ and an A in courses $C_3$, $C_4$, and $C_5$, while the other earns an A in courses $C_1$ and $C_2$ and an A+ in courses $C_3$, $C_4$, and $C_5$. The GPA is 4.15.
 	
@@ -416,10 +417,10 @@ $\text{A+} = 4.3$, $\text{A} = 4.0$, $\text{A}- = 3.7$, and so on.
 \begin{exercise}
 Compute the distance between $\vect{v}$ and $\vect{w}$.
 \begin{enumerate}
-  \item $\vect{v} = \begin{bmatrix} -2 \\ 2 \end{bmatrix}$,
-        $\vect{w} = \begin{bmatrix} 1 \\ -2 \end{bmatrix}$
-  \item $\vect{v} = \begin{bmatrix} 3 \\ -1 \\ 4 \\ 1 \end{bmatrix}$,
-        $\vect{w} = \begin{bmatrix} -2 \\ 3 \\ 3 \\ -2 \end{bmatrix}$
+  \item $\vect{v} = \mx{ -2 \\ 2 }$,
+        $\vect{w} = \mx{ 1 \\ -2 }$
+  \item $\vect{v} = \mx{ 3 \\ -1 \\ 4 \\ 1 }$,
+        $\vect{w} = \mx{ -2 \\ 3 \\ 3 \\ -2 }$
 \end{enumerate}
 \end{exercise}
 
@@ -429,7 +430,7 @@ Compute the distance between $\vect{v}$ and $\vect{w}$.
   	\begin{answer}
 		The distance between vectors $\vect{v}$ and $\vect{w}$, $\norm{\vect{v} - \vect{w}}$, is $\sqrt{3^2 + 4^2} = \sqrt{25} = 5$.
 	\end{answer}
-	$\norm{\begin{bmatrix}-2\\2\end{bmatrix} - \begin{bmatrix}1\\-2\end{bmatrix}} = \norm{\begin{bmatrix}-3\\4\end{bmatrix}}
+	$\norm{\mx{-2\\2} - \mx{1\\-2}} = \norm{\mx{-3\\4}}
 	= \sqrt{(-3)^2 + 4^2} = \sqrt{25} = 5$
 
 	
@@ -438,8 +439,8 @@ Compute the distance between $\vect{v}$ and $\vect{w}$.
 		The distance between vectors $\vect{v}$ and $\vect{w}$, $\norm{\vect{v} - \vect{w}}$, is $\sqrt{5^2 + 4^2 + 1^2 + 3^2} = \sqrt{51}$.
 	\end{answer}
 	
-		$\norm{\begin{bmatrix}3\\-1\\4\\1\end{bmatrix} - \begin{bmatrix}-2\\3\\3\\-2\end{bmatrix}} = 
-		\norm{\begin{bmatrix}5\\-4\\1\\3\end{bmatrix}}
+		$\norm{\mx{3\\-1\\4\\1} - \mx{-2\\3\\3\\-2}} = 
+		\norm{\mx{5\\-4\\1\\3}}
 		=\sqrt{5^2 + (-4)^2 + 1^2 + 3^2} = \sqrt{51}$
 		
 		The distance between two $n$-vectors $\vect{x}$ and $\vect{y}$ is $\norm{\vect{x} - \vect{y}}$ (Definition 1.6.4) and can be found by applying the $n$-dimensional version of the Pythagorean theorem (Definition 1.6.1).
@@ -452,9 +453,9 @@ Compute the distance between $\vect{v}$ and $\vect{w}$.
 Compute $\norm{\vect{v}}$ and the unit vector pointing in the same direction
 as $\vect{v}$.
 \begin{enumerate}
-  \item $\vect{v} = \begin{bmatrix} 1 \\ 3 \\ -1 \end{bmatrix}$
-  \item $\vect{v} = \begin{bmatrix} -8 \\ 15 \end{bmatrix}$
-  \item $\vect{v} = \begin{bmatrix} 1 \\ 1 \\ \vdots \\ 1 \end{bmatrix}$,
+  \item $\vect{v} = \mx{ 1 \\ 3 \\ -1 }$
+  \item $\vect{v} = \mx{ -8 \\ 15 }$
+  \item $\vect{v} = \mx{ 1 \\ 1 \\ \vdots \\ 1 }$,
         an $n$-vector (answer in terms of $n$)
 \end{enumerate}
 \end{exercise}
@@ -465,19 +466,19 @@ as $\vect{v}$.
   	\begin{answer}
 	  	$\norm{\vect{v}} = \sqrt{11}$;
 	
-		$\frac{\vect{v}}{\norm{\vect{v}}} = \begin{bmatrix}
+		$\frac{\vect{v}}{\norm{\vect{v}}} = \mx{
 			\frac{1}{\sqrt{11}}\\
 			\frac{3}{\sqrt{11}}\\
 			\frac{-1}{\sqrt{11}}
-		\end{bmatrix}$
+		}$
 	\end{answer}
 	
 	$\norm{\vect{v}} = \sqrt{1^2 + 3^2 + (-1)^2} = \sqrt{11}$ and $\frac{\vect{v}}{\norm{\vect{v}}} =
-	\begin{bmatrix}
+	\mx{
 		\frac{1}{\sqrt{11}}\\
 		\frac{3}{\sqrt{11}}\\
 		\frac{-1}{\sqrt{11}}
-	\end{bmatrix}$
+	}$
 	
 	$\sqrt{(\frac{1}{\sqrt{11}})^2 + (\frac{3}{\sqrt{11}})^2 + (\frac{-1}{\sqrt{11}})^2} = \sqrt{\frac{1}{11} + \frac{9}{11} + \frac{1}{11}} = 1$
 	
@@ -485,32 +486,32 @@ as $\vect{v}$.
   \begin{answer}
   $\norm{\vect{v}} = 17$;
   
-      $\frac{\vect{v}}{\norm{\vect{v}}} = \begin{bmatrix}
+      $\frac{\vect{v}}{\norm{\vect{v}}} = \mx{
 			\frac{-8}{17} \\ \frac{15}{17}
-		\end{bmatrix}$
+		}$
 \end{answer}
 		$\norm{\vect{v}} = \sqrt{(-8)^2 + 15^2} = 17$ and $\frac{\vect{v}}{\norm{\vect{v}}} = 
-		\begin{bmatrix}
+		\mx{
 			\frac{-8}{17} \\ \frac{15}{17}
-		\end{bmatrix}$
+		}$
   \item
   	\begin{answer}
 	$\norm{\vect{v}} = \sqrt{n}$;
 	
 	
-		$\frac{\vect{v}}{\norm{\vect{v}}} = \begin{bmatrix}
+		$\frac{\vect{v}}{\norm{\vect{v}}} = \mx{
 			\frac{1}{\sqrt{n}}\\
 			\vdots\\
 			\frac{1}{\sqrt{n}}
-		\end{bmatrix}$
+		}$
 	\end{answer}
   
   	$\norm{\vect{v}} = \sqrt{n}$ and $\frac{\vect{v}}{\norm{\vect{v}}} = 
-	\begin{bmatrix}
+	\mx{
 		\frac{1}{\sqrt{n}}\\
 		\vdots\\
 		\frac{1}{\sqrt{n}}
-	\end{bmatrix}
+	}
 	$
   
   The unit vector pointing in the same direction as $\vect{v}$ can be obtained by scaling $\vect{v}$ by $\frac{1}{\norm{\vect{v}}}$ (Section 1.7).
@@ -615,12 +616,12 @@ pictured. The algorithm is:
 Six consumers rate Coca-Cola (first entry) and Pepsi (second entry) from 1
 (dislike very much) to 5 (like very much):
 \[
-  \vect{x}_1 = \begin{bmatrix} 1 \\ 1 \end{bmatrix},\;
-  \vect{x}_2 = \begin{bmatrix} 1 \\ 5 \end{bmatrix},\;
-  \vect{x}_3 = \begin{bmatrix} 2 \\ 4 \end{bmatrix},\;
-  \vect{x}_4 = \begin{bmatrix} 3 \\ 1 \end{bmatrix},\;
-  \vect{x}_5 = \begin{bmatrix} 3 \\ 2 \end{bmatrix},\;
-  \vect{x}_6 = \begin{bmatrix} 4 \\ 1 \end{bmatrix}.
+  \vect{x}_1 = \mx{ 1 \\ 1 },\;
+  \vect{x}_2 = \mx{ 1 \\ 5 },\;
+  \vect{x}_3 = \mx{ 2 \\ 4 },\;
+  \vect{x}_4 = \mx{ 3 \\ 1 },\;
+  \vect{x}_5 = \mx{ 3 \\ 2 },\;
+  \vect{x}_6 = \mx{ 4 \\ 1 }.
 \]
 Use $K = 2$.
 \begin{enumerate}
@@ -648,9 +649,9 @@ Use $K = 2$.
  The two clusters are $ \{\vect{x}_1, \vect{x}_4, \vect{x}_6\}$ and  $\{\vect{x}_2, \vect{x}_3, \vect{x}_5\}$.
   
   We update the cluster centroids as $\vect{C}_1 = (\vect{x}_1 + \vect{x}_4 + \vect{x}_6)/3
-  = \begin{bmatrix}(1 + 3 + 4) / 3 \\ (1 + 1 + 1)/3\end{bmatrix} = \begin{bmatrix}\frac{8}{3} \\ 1\end{bmatrix}$
+  = \mx{(1 + 3 + 4) / 3 \\ (1 + 1 + 1)/3} = \mx{\frac{8}{3} \\ 1}$
   
-  and $\vect{C}_2 = (\vect{x}_2 + \vect{x}_3 +  \vect{x}_5) / 3 = \begin{bmatrix}(1 + 2 + 3)/3\\(5 + 4 + 2)/3\end{bmatrix} = \begin{bmatrix}2\\\frac{11}{3}\end{bmatrix}$.
+  and $\vect{C}_2 = (\vect{x}_2 + \vect{x}_3 +  \vect{x}_5) / 3 = \mx{(1 + 2 + 3)/3\\(5 + 4 + 2)/3} = \mx{2\\\frac{11}{3}}$.
   
     \textbf{pass two}
     
@@ -659,9 +660,9 @@ Use $K = 2$.
   The algorithm continues because $\vect{x}_5$ moved clusters, and we update the cluster centroids as
   
   $\vect{C}_1 = (\vect{x}_1 + \vect{x}_4 + \vect{x}_5 + \vect{x}_6)/4
-  = \begin{bmatrix}(1 + 3 + 3 + 4) / 4 \\ (1 + 1 + 2 + 1)/4\end{bmatrix} = \begin{bmatrix}\frac{11}{4} \\ \frac{5}{4}\end{bmatrix}$
+  = \mx{(1 + 3 + 3 + 4) / 4 \\ (1 + 1 + 2 + 1)/4} = \mx{\frac{11}{4} \\ \frac{5}{4}}$
   
-  and $\vect{C}_2 = (\vect{x}_2 + \vect{x}_3 ) / 2 = \begin{bmatrix}(1 + 2)/2\\(5 + 4)/2\end{bmatrix} = \begin{bmatrix}\frac{3}{2}\\\frac{9}{2}\end{bmatrix}$.
+  and $\vect{C}_2 = (\vect{x}_2 + \vect{x}_3 ) / 2 = \mx{(1 + 2)/2\\(5 + 4)/2} = \mx{\frac{3}{2}\\\frac{9}{2}}$.
  
   
   \textbf{pass three}
@@ -682,15 +683,15 @@ Use $K = 2$.
  The two clusters are $ \{\vect{x}_2\}$ and  $\{\vect{x}_1, \vect{x}_3, \vect{x}_4, \vect{x}_5, \vect{x}_6\}$.
  
  We update the cluster centroids as $\vect{C}_1 = (\vect{x}_2 )/1
-  = \begin{bmatrix}1 \\ 5\end{bmatrix}$ and $\vect{C}_2 = (\vect{x}_1 + \vect{x}_3 + \vect{x}_4 + \vect{x}_5 + \vect{x}_6)/5
-  = \begin{bmatrix}(1 + 2 + 3 + 3 + 4) / 5 \\ (1 + 4 + 1 + 2+ 1)/5\end{bmatrix} = \begin{bmatrix}\frac{13}{5} \\ \frac{9}{5}\end{bmatrix}$.
+  = \mx{1 \\ 5}$ and $\vect{C}_2 = (\vect{x}_1 + \vect{x}_3 + \vect{x}_4 + \vect{x}_5 + \vect{x}_6)/5
+  = \mx{(1 + 2 + 3 + 3 + 4) / 5 \\ (1 + 4 + 1 + 2+ 1)/5} = \mx{\frac{13}{5} \\ \frac{9}{5}}$.
   
   \textbf{pass two}
   
   The two clusters are $ \{\vect{x}_2, \vect{x}_3\}$ and  $\{\vect{x}_1, \vect{x}_4, \vect{x}_5, \vect{x}_6\}$.   The algorithm continues because $\vect{x}_3$ moved clusters, and we update the cluster centroids as
   $\vect{C}_1 = (\vect{x}_2 + \vect{x}_3)/2
-  = \begin{bmatrix}(1 + 2)/2\\(5 + 4)/2\end{bmatrix} = \begin{bmatrix}\frac{3}{2} \\ \frac{9}{2}\end{bmatrix}$ and $\vect{C}_2 = (\vect{x}_1 + \vect{x}_4 + \vect{x}_5 + \vect{x}_6)/4
-  = \begin{bmatrix}(1 + 3 + 3 + 4) / 4 \\ (1 + 1 + 2 + 1)/4\end{bmatrix} = \begin{bmatrix}\frac{11}{4} \\ \frac{5}{4}\end{bmatrix}$.
+  = \mx{(1 + 2)/2\\(5 + 4)/2} = \mx{\frac{3}{2} \\ \frac{9}{2}}$ and $\vect{C}_2 = (\vect{x}_1 + \vect{x}_4 + \vect{x}_5 + \vect{x}_6)/4
+  = \mx{(1 + 3 + 3 + 4) / 4 \\ (1 + 1 + 2 + 1)/4} = \mx{\frac{11}{4} \\ \frac{5}{4}}$.
   
     \textbf{pass three}
     

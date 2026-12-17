@@ -19,8 +19,8 @@
 %   \begin{enumerate}
 %     \item
 %       \begin{answer}
-%         $\begin{bmatrix} 1 \\ 2 \end{bmatrix} \cdot
-%          \begin{bmatrix} 3 \\ 4 \end{bmatrix} = 11$
+%         $\mx{ 1 \\ 2 } \cdot
+%          \mx{ 3 \\ 4 } = 11$
 %       \end{answer}
 %       The dot product multiplies matching entries and adds the products
 %       (Definition 2.1.6(i)).
@@ -49,6 +49,7 @@
 \newcommand{\R}{\mathbb{R}}                    % the real numbers
 \newcommand{\vect}[1]{\mathbf{#1}}             % bold vector: \vect{v}
 \newcommand{\norm}[1]{\left\lVert #1 \right\rVert} % length: \norm{\vect{v}}
+\newcommand{\mx}[1]{\begin{bmatrix}#1\end{bmatrix}} % column vector/matrix: \mx{1\\-3\\2}
 
 % Row spacing in bmatrix (and every other array): n times the normal height
 \renewcommand{\arraystretch}{1.2}
@@ -127,11 +128,11 @@ $(1, -2, 10)$ in $\R^3$.
   	\begin{answer}
 	Given points $P = (3, -2, 5)$, $Q = (1/2, 0, 4)$, and $R = (1, -2, 10)$ in $\R^3$, the difference vectors are
 	\[
-	\overrightarrow{PQ} = Q - P = \begin{bmatrix}1/2 - 3 \\ 0 + 2 \\ 4 - 5 \end{bmatrix} =   \begin{bmatrix}-5/2 \\ 2 \\ -1 \end{bmatrix},
+	\overrightarrow{PQ} = Q - P = \mx{1/2 - 3 \\ 0 + 2 \\ 4 - 5 } =   \mx{-5/2 \\ 2 \\ -1 },
 	\]
 	and
 	\[
-	\overrightarrow{PR} = R - P = \begin{bmatrix}1 - 3 \\ -2 + 2 \\ 10 - 5 \end{bmatrix} =   \begin{bmatrix}-2 \\ 0 \\ 5 \end{bmatrix}.
+	\overrightarrow{PR} = R - P = \mx{1 - 3 \\ -2 + 2 \\ 10 - 5 } =   \mx{-2 \\ 0 \\ 5 }.
 	\]
 	
 	By Remark 3.2.1, the three points do not lie on the same line, because the difference vectors are not scalar multiples of one another.
@@ -143,8 +144,8 @@ $(1, -2, 10)$ in $\R^3$.
 	
 	The parametric form of the plane $\mathcal{P}$ is
 	\[
-	\begin{bmatrix}3\\-2\\5\end{bmatrix} + t\begin{bmatrix}-5/2\\2\\-1\end{bmatrix} + t'\begin{bmatrix}-2\\0\\5\end{bmatrix}
-	= \begin{bmatrix}3 -(5/2)t - 2t'\\-2 + 2t\\5 - t + 5t'\end{bmatrix}
+	\mx{3\\-2\\5} + t\mx{-5/2\\2\\-1} + t'\mx{-2\\0\\5}
+	= \mx{3 -(5/2)t - 2t'\\-2 + 2t\\5 - t + 5t'}
 	\]
 	
 	\end{answer}
@@ -167,20 +168,20 @@ Give an equation describing the plane $\mathcal{P}$ in Exercise 3.1.
 		The equation of the plane $\mathcal{P}$ in Exercise 3.1 is $20x + 29y + 8z = 42$.
 	\end{answer}
 
-To find an equation for the plane $\mathcal{P}$ in Exercise 3.1, we first find a vector normal to the plane's difference vectors, which means that each difference vector's dot product with normal vector $\begin{bmatrix}a\\b\\c\end{bmatrix}$ is 0:
+To find an equation for the plane $\mathcal{P}$ in Exercise 3.1, we first find a vector normal to the plane's difference vectors, which means that each difference vector's dot product with normal vector $\mx{a\\b\\c}$ is 0:
 \[
-\vect{n} \cdot \begin{bmatrix}-5/2\\2\\-1\end{bmatrix} = 0\quad\text{or}\quad
+\vect{n} \cdot \mx{-5/2\\2\\-1} = 0\quad\text{or}\quad
 (-5/2)a + 2b - c = 0
 \]
 \[
-\vect{n} \cdot \begin{bmatrix}-2\\0\\5\end{bmatrix} = 0\quad\text{or}\quad -2a + 5c = 0
+\vect{n} \cdot \mx{-2\\0\\5} = 0\quad\text{or}\quad -2a + 5c = 0
 \]																																																	Solving the bottom equation for $a$ gives $a = (5/2)c$, and substituting this into the top equation gives $(-5/2)(5/2)c + 2b - c = 0$ or $b = (29/8)c$, and a vector normal to the plane in terms of $c$ is
 \[
-\vect{n} = \begin{bmatrix}(5/2)c\\(29/8)c\\c\end{bmatrix}\quad\text{or with $c = 8$,}\quad\begin{bmatrix}20\\29\\8\end{bmatrix}
+\vect{n} = \mx{(5/2)c\\(29/8)c\\c}\quad\text{or with $c = 8$,}\quad\mx{20\\29\\8}
 \]
-Because the normal vector is by definition perpendicular to any vector on the plane, and because the plane passes through the point $\begin{bmatrix}3\\-2\\5\end{bmatrix}$, we can derive the equation for the plane from the dot product between the normal vector and some planar displacement vector: if $\begin{bmatrix}x\\y\\z\end{bmatrix}$ is any point on the plane,
+Because the normal vector is by definition perpendicular to any vector on the plane, and because the plane passes through the point $\mx{3\\-2\\5}$, we can derive the equation for the plane from the dot product between the normal vector and some planar displacement vector: if $\mx{x\\y\\z}$ is any point on the plane,
 \[
-\begin{bmatrix}x - 3\\y + 2\\z - 5\end{bmatrix} \cdot \begin{bmatrix}20\\29\\8\end{bmatrix} = 0;
+\mx{x - 3\\y + 2\\z - 5} \cdot \mx{20\\29\\8} = 0;
 \quad\text{}\quad(20)(x - 3) + (29)(y + 2) + (8)(z - 5) = 0;
 %\quad\text{}\quad(20)x - 60 + (29)y + 58 + 8z - 40 = 0
 \quad\text{}\quad20x + 29y + 8z = 42.
@@ -198,25 +199,25 @@ $6x - 6y - z = 7$.
 
 \vspace{\baselineskip}
 	\begin{answer}
-	The parametric form of the plane $6x - 6y - z = 7$ is $\begin{bmatrix}1 - t\\1 - t - t'\\-7 + 6t'\end{bmatrix}$.
+	The parametric form of the plane $6x - 6y - z = 7$ is $\mx{1 - t\\1 - t - t'\\-7 + 6t'}$.
 	\end{answer}
 	
 	By plugging in points that satisfy $6x - 6y - z = 7$, we have three points on the plane:
 	\[
-	P = \begin{bmatrix}1\\1\\-7\end{bmatrix}\quad Q = \begin{bmatrix}0\\0\\-7\end{bmatrix}\quad R = \begin{bmatrix}1\\0\\-1\end{bmatrix}
+	P = \mx{1\\1\\-7}\quad Q = \mx{0\\0\\-7}\quad R = \mx{1\\0\\-1}
 	\]
 	Next, we use these three points to construct two difference vectors on the plane:
 	\[
-	\overrightarrow{PQ} = Q - P = \begin{bmatrix}0 -1\\0 - 1\\-7 + 7\end{bmatrix} = \begin{bmatrix}-1\\-1\\0\end{bmatrix}
+	\overrightarrow{PQ} = Q - P = \mx{0 -1\\0 - 1\\-7 + 7} = \mx{-1\\-1\\0}
 	\]
 		\[
-	\overrightarrow{PR} = R - P = \begin{bmatrix}1 - 1\\0 - 1\\-1 + 7\end{bmatrix} = \begin{bmatrix}0\\-1\\6\end{bmatrix}
+	\overrightarrow{PR} = R - P = \mx{1 - 1\\0 - 1\\-1 + 7} = \mx{0\\-1\\6}
 	\]
 	
 		We inspect the two difference vectors to confirm that they are not collinear scalar multiples of each other, because the first entries are $-1$ and $0$. Lastly, we use these difference vectors to construct the parametric form of the plane $P + t\vect{e} + t'\vect{e'}$ where $\vect{e} = \overrightarrow{PQ}$ and $\vect{e'} = \overrightarrow{PR}$:
 	\[
-	\begin{bmatrix}1\\1\\-7\end{bmatrix} + t\begin{bmatrix}-1\\-1\\0\end{bmatrix} + t'\begin{bmatrix}0\\-1\\6\end{bmatrix}
-	=\begin{bmatrix}1 - t\\1 - t - t'\\-7 + 6t'\end{bmatrix}.
+	\mx{1\\1\\-7} + t\mx{-1\\-1\\0} + t'\mx{0\\-1\\6}
+	=\mx{1 - t\\1 - t - t'\\-7 + 6t'}.
 	\]
 
 \end{solution}
@@ -225,17 +226,17 @@ $6x - 6y - z = 7$.
 \section*{Exercise 3.4}
 \begin{exercise}
 Find an equation for the plane that is parallel to $4x - 7y + 2z = 1$ and
-passes through the point $\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$.
+passes through the point $\mx{ 1 \\ 2 \\ 3 }$.
 \end{exercise}
 
 \begin{solution}
 \vspace{\baselineskip}
 	\begin{answer}
-	$4x - 7y  + 2z = -4$ is an equation for a plane parallel to $4x - 7y + 2z = 1$ that passes through the point $\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$.
+	$4x - 7y  + 2z = -4$ is an equation for a plane parallel to $4x - 7y + 2z = 1$ that passes through the point $\mx{ 1 \\ 2 \\ 3 }$.
 	\end{answer}
 	
-	Because all planes parallel to $4x - 7y + 2z = 1$ are also orthogonal to the normal vector $\vect{n} = \begin{bmatrix}4\\-7\\2\end{bmatrix}$, if $\begin{bmatrix}x\\y\\z\end{bmatrix}$ is a point on a plane parallel to $4x - 7y + 2z = 1$ that passes through the point $\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$, then 
-	$\vect{v} = \begin{bmatrix}x - 1\\y - 2\\z -3\end{bmatrix}$
+	Because all planes parallel to $4x - 7y + 2z = 1$ are also orthogonal to the normal vector $\vect{n} = \mx{4\\-7\\2}$, if $\mx{x\\y\\z}$ is a point on a plane parallel to $4x - 7y + 2z = 1$ that passes through the point $\mx{ 1 \\ 2 \\ 3 }$, then 
+	$\vect{v} = \mx{x - 1\\y - 2\\z -3}$
 	is a difference vector on said plane such that $\vect{v} \cdot \vect{n} = 0$, or
 	\[
 	4(x - 1) - 7(y - 2) + 2(z - 3) = 0\quad\text{or}\quad 4x - 7y  + 2z = -4.
@@ -260,8 +261,8 @@ from $Q$: $\norm{P - \vect{v}} = \norm{Q - \vect{v}}$.
     In particular, the plane $\mathcal{P}$ has (nonzero) normal direction
     $P - Q$. Draw a picture showing why it is reasonable that this is a
     plane with normal direction $P - Q$.
-  \item For $P = \begin{bmatrix} 3 \\ 4 \\ 3 \end{bmatrix}$ and
-    $Q = \begin{bmatrix} -1 \\ 5 \\ -2 \end{bmatrix}$, give an explicit
+  \item For $P = \mx{ 3 \\ 4 \\ 3 }$ and
+    $Q = \mx{ -1 \\ 5 \\ -2 }$, give an explicit
     equation for the plane $\mathcal{P}$.
 \end{enumerate}
 \end{exercise}
@@ -303,10 +304,10 @@ from $Q$: $\norm{P - \vect{v}} = \norm{Q - \vect{v}}$.
 	
 	We know from a) that $P - Q$ is a normal vector $\vect{n}$ to the desired plane:
 	\[
-	\vect{n} = P - Q = \begin{bmatrix}3\\4\\3\end{bmatrix} - \begin{bmatrix}-1\\5\\-2\end{bmatrix} = \begin{bmatrix}4\\-1\\5\end{bmatrix}.
+	\vect{n} = P - Q = \mx{3\\4\\3} - \mx{-1\\5\\-2} = \mx{4\\-1\\5}.
 	\]
 	
-	We also know that the midpoint between $P$ and $Q$, $\begin{bmatrix}1\\9/2\\1/2\end{bmatrix}$ must be on the plane, by the definition of the points on the plane. If we consider another point on the plane $\begin{bmatrix}x\\y\\z\end{bmatrix}$, we have a plane vector $\vect{p} = \begin{bmatrix}x - 1\\y - 9/2\\z - 1/2\end{bmatrix}$. Because we know the plane is orthogonal to the segment from $P$ to $Q$, we have the dot product $\vect{p} \cdot \vect{n} = 0$ or $\begin{bmatrix}x - 1\\y - 9/2\\z - 1/2\end{bmatrix} \cdot \begin{bmatrix}4\\-1\\5\end{bmatrix} = 0$, which gives us the equation for the plane,
+	We also know that the midpoint between $P$ and $Q$, $\mx{1\\9/2\\1/2}$ must be on the plane, by the definition of the points on the plane. If we consider another point on the plane $\mx{x\\y\\z}$, we have a plane vector $\vect{p} = \mx{x - 1\\y - 9/2\\z - 1/2}$. Because we know the plane is orthogonal to the segment from $P$ to $Q$, we have the dot product $\vect{p} \cdot \vect{n} = 0$ or $\mx{x - 1\\y - 9/2\\z - 1/2} \cdot \mx{4\\-1\\5} = 0$, which gives us the equation for the plane,
 	\[
 	4(x - 1) - (y - 9/2) + 5(z - 1/2) = 0
 	\]
@@ -337,18 +338,18 @@ $\pi x + y - z = 0$.
 	\end{answer}
 	Choosing points $P = (0, 1, 1)$, $Q = (1, \pi, 2\pi)$, and $R = (1, -\pi, 0)$, we arrive at difference vectors
 	\[
-	\overrightarrow{PQ} = Q - P = \begin{bmatrix}1 \\ \pi - 1 \\ 2\pi - 1\end{bmatrix}
+	\overrightarrow{PQ} = Q - P = \mx{1 \\ \pi - 1 \\ 2\pi - 1}
 	\quad
 	\overrightarrow{PR} = R - P
-	= \begin{bmatrix}1 - 0\\ -\pi - 1 \\ 0 - 1\end{bmatrix}
-	= \begin{bmatrix}1\\-\pi - 1 \\-1\end{bmatrix}
+	= \mx{1 - 0\\ -\pi - 1 \\ 0 - 1}
+	= \mx{1\\-\pi - 1 \\-1}
 	\]
 	We inspect the difference vectors to confirm that they aren't scalar multiples of each other; we see that the first  entry would require a scalar $c = 1$ while the second and third entry would require different scalars; this means the points aren't collinear.	
   
   \item
   	\begin{answer}
 	\[
-	\begin{bmatrix}0\\1\\1\end{bmatrix} + t\begin{bmatrix}1 \\ \pi - 1 \\ 2\pi - 1\end{bmatrix} + t'\begin{bmatrix}1\\-\pi - 1 \\-1\end{bmatrix}
+	\mx{0\\1\\1} + t\mx{1 \\ \pi - 1 \\ 2\pi - 1} + t'\mx{1\\-\pi - 1 \\-1}
 	\]
 	\end{answer}
   
@@ -416,15 +417,15 @@ and $S = (1, 0, 7)$.
 Consider the lines $\ell_1$ and $\ell_2$ in $\R^3$ given in parametric form:
 $\ell_1$ consists of the points
 \[
-  \begin{bmatrix} -4 \\ 2 + 2t_1 \\ 7 + 3t_1 \end{bmatrix}
-  = \begin{bmatrix} -4 \\ 2 \\ 7 \end{bmatrix}
-  + t_1 \begin{bmatrix} 0 \\ 2 \\ 3 \end{bmatrix},
+  \mx{ -4 \\ 2 + 2t_1 \\ 7 + 3t_1 }
+  = \mx{ -4 \\ 2 \\ 7 }
+  + t_1 \mx{ 0 \\ 2 \\ 3 },
 \]
 and $\ell_2$ consists of the points
 \[
-  \begin{bmatrix} 1 + 5t_2 \\ 0 \\ 5 + t_2 \end{bmatrix}
-  = \begin{bmatrix} 1 \\ 0 \\ 5 \end{bmatrix}
-  + t_2 \begin{bmatrix} 5 \\ 0 \\ 1 \end{bmatrix}.
+  \mx{ 1 + 5t_2 \\ 0 \\ 5 + t_2 }
+  = \mx{ 1 \\ 0 \\ 5 }
+  + t_2 \mx{ 5 \\ 0 \\ 1 }.
 \]
 \begin{enumerate}
   \item Show that these lines have a point in common, by finding such a
@@ -439,7 +440,7 @@ and $\ell_2$ consists of the points
 \begin{enumerate}
   \item
   	\begin{answer}
-	$\begin{bmatrix}-4\\0\\4\end{bmatrix}$
+	$\mx{-4\\0\\4}$
 	\end{answer}
 	To find a point in common, we set corresponding equations equal to each other and solve for $t_1$ and $t_2$:
 	\[
@@ -454,23 +455,23 @@ and $\ell_2$ consists of the points
 	7 + 3t_1 = 5 + t_2\quad7 + 3(-1) = 5 + (-1)\quad 4 = 4
 	\]
 	
-	Substituting $t_1$ and $t_2$ into the equations for $x$, $y$, and $z$, we see that $\begin{bmatrix}-4\\0\\4\end{bmatrix}$ is a common point between the two lines. 
+	Substituting $t_1$ and $t_2$ into the equations for $x$, $y$, and $z$, we see that $\mx{-4\\0\\4}$ is a common point between the two lines. 
   
   \item
   	\begin{answer}
-	$\begin{bmatrix}-4\\0\\4\end{bmatrix} + t\begin{bmatrix}0\\2\\3\end{bmatrix} + t'\begin{bmatrix}5\\0\\1\end{bmatrix}
-	= \begin{bmatrix}-4 + 5t'\\2t\\4 + 3t + t'\end{bmatrix}$
+	$\mx{-4\\0\\4} + t\mx{0\\2\\3} + t'\mx{5\\0\\1}
+	= \mx{-4 + 5t'\\2t\\4 + 3t + t'}$
 	\end{answer}
 	
-	Given points $P = \begin{bmatrix}-4\\0\\4\end{bmatrix}$, $Q = \begin{bmatrix}-4\\2\\7\end{bmatrix}$, and $R = \begin{bmatrix}1\\0\\5\end{bmatrix}$, we arrive at plane difference vectors
+	Given points $P = \mx{-4\\0\\4}$, $Q = \mx{-4\\2\\7}$, and $R = \mx{1\\0\\5}$, we arrive at plane difference vectors
 	\[
-	\overrightarrow{PQ} = Q - P = \begin{bmatrix}-4 + 4\\2 - 0\\7 - 4\end{bmatrix} 
-	= \begin{bmatrix}0\\2\\3\end{bmatrix}
+	\overrightarrow{PQ} = Q - P = \mx{-4 + 4\\2 - 0\\7 - 4} 
+	= \mx{0\\2\\3}
 	\]
 	and
 	\[
-	\overrightarrow{PR} = R - P = \begin{bmatrix}1 + 4\\0 - 0\\5 - 4\end{bmatrix}
-	= \begin{bmatrix}5\\0\\1\end{bmatrix}
+	\overrightarrow{PR} = R - P = \mx{1 + 4\\0 - 0\\5 - 4}
+	= \mx{5\\0\\1}
 	\]
 	We know that these two difference vectors are not collinear because they are not scalar multiples of each other. We use the difference vectors with point $P$ to write the parametric form of the plane, $P + t\vect{e} + t'\vect{e'}$.
   
@@ -481,12 +482,12 @@ and $\ell_2$ consists of the points
 	
 	We know that a plane equation has the form $\vect{n} \cdot \vect{v} = d$ where $\vect{n}$ is a non-zero normal vector orthogonal to all plane difference vectors. Because our difference vectors from (b) are on the plane, each should be orthogonal by definition to a normal vector, which means
 	\[
-	\vect{n} \cdot \begin{bmatrix}0\\2\\3\end{bmatrix} = 0\quad\text{and}\quad
-	\vect{n} \cdot \begin{bmatrix}5\\0\\1\end{bmatrix} = 0
+	\vect{n} \cdot \mx{0\\2\\3} = 0\quad\text{and}\quad
+	\vect{n} \cdot \mx{5\\0\\1} = 0
 	\]
-	Solving $2y + 3z = 0$ and $5x + z = 0$ in terms of $z$ gives $\begin{bmatrix}(-1/5)z\\(-3/2)z\\z\end{bmatrix}$, and treating $z$ as a scalar multiple chosen to resolve the fractions gives a normal vector $\vect{n} = \begin{bmatrix}-2\\-15\\10\end{bmatrix}$. Considering a plane difference vector $\overrightarrow{P\vect{v}} = \vect{v} - P = \begin{bmatrix}x + 4\\y\\z -4\end{bmatrix}$, the equation of the plane is
+	Solving $2y + 3z = 0$ and $5x + z = 0$ in terms of $z$ gives $\mx{(-1/5)z\\(-3/2)z\\z}$, and treating $z$ as a scalar multiple chosen to resolve the fractions gives a normal vector $\vect{n} = \mx{-2\\-15\\10}$. Considering a plane difference vector $\overrightarrow{P\vect{v}} = \vect{v} - P = \mx{x + 4\\y\\z -4}$, the equation of the plane is
 	\[
-	\vect{n} \cdot \overrightarrow{P\vect{v}} = 0\quad\text{or}\quad \begin{bmatrix} -2 \\-15\\10\end{bmatrix} \cdot \begin{bmatrix}x + 4\\y\\z -4\end{bmatrix} = 0
+	\vect{n} \cdot \overrightarrow{P\vect{v}} = 0\quad\text{or}\quad \mx{ -2 \\-15\\10} \cdot \mx{x + 4\\y\\z -4} = 0
 	\]
 	We compute this dot product and move the constant to the right side to arrive at the equation form of the plane.
 	
@@ -498,8 +499,8 @@ and $\ell_2$ consists of the points
 \section*{Exercise 3.9}
 \begin{exercise}
 Consider the plane $\mathcal{P}$ consisting of the points
-$\begin{bmatrix} 1 + 8t - 8t' \\ 1 + 4t' \\ -2 + 9t - t' \end{bmatrix}$.
-Is the point $Q = \begin{bmatrix} -3 \\ 2 \\ -1 \end{bmatrix}$ on the same
+$\mx{ 1 + 8t - 8t' \\ 1 + 4t' \\ -2 + 9t - t' }$.
+Is the point $Q = \mx{ -3 \\ 2 \\ -1 }$ on the same
 side of $\mathcal{P}$ as the origin, or are they on different sides?
 \end{exercise}
 
@@ -513,21 +514,21 @@ side of $\mathcal{P}$ as the origin, or are they on different sides?
 	
 	We begin by rewriting the plane's parametric form as
 	\[
-	\begin{bmatrix}1\\1\\-2\end{bmatrix} + t\begin{bmatrix}8\\0\\9\end{bmatrix} + t'\begin{bmatrix}-8\\4\\-1\end{bmatrix}
+	\mx{1\\1\\-2} + t\mx{8\\0\\9} + t'\mx{-8\\4\\-1}
 	\]
 	
 	We can find a non-zero vector $\vect{n}$ normal to the plane because we know that $\vect{n}$ is orthogonal to the parametric form's difference vectors:
 	\[
-	\vect{n} \cdot \begin{bmatrix}8\\0\\9\end{bmatrix} = 0
+	\vect{n} \cdot \mx{8\\0\\9} = 0
 	\quad\text{and}\quad
-	\vect{n} \cdot \begin{bmatrix}-8\\4\\-1\end{bmatrix} = 0
+	\vect{n} \cdot \mx{-8\\4\\-1} = 0
 	\]
 	Solving $8x + 9z = 0$ and $-8x + 4y - z = 0$ for $x$ and $y$ in terms of $z$ gives
-	$\vect{n} =\begin{bmatrix}(-9/8)z\\-2z\\z\end{bmatrix}$, and treating $z$ as a scalar multiple allows us to resolve fractions and arrive at a normal vector $\vect{n} = \begin{bmatrix}-9\\-16\\8\end{bmatrix}$.
+	$\vect{n} =\mx{(-9/8)z\\-2z\\z}$, and treating $z$ as a scalar multiple allows us to resolve fractions and arrive at a normal vector $\vect{n} = \mx{-9\\-16\\8}$.
 	
-	We know that the plane's equation has the form $\vect{n} \cdot \vect{v} = 0$ where $\vect{n}$ is a vector normal to the plane and $\vect{v}$ is a plane difference vector. We derive a plane difference vector $\vect{v}$ as the vector between a known point on the plane $\begin{bmatrix}1\\1\\-2\end{bmatrix}$ and another point on the plane $\begin{bmatrix}x\\y\\z\end{bmatrix}$: $\vect{v} = \begin{bmatrix}x - 1\\y - 1\\z + 2\end{bmatrix}$. The plane's equation is
+	We know that the plane's equation has the form $\vect{n} \cdot \vect{v} = 0$ where $\vect{n}$ is a vector normal to the plane and $\vect{v}$ is a plane difference vector. We derive a plane difference vector $\vect{v}$ as the vector between a known point on the plane $\mx{1\\1\\-2}$ and another point on the plane $\mx{x\\y\\z}$: $\vect{v} = \mx{x - 1\\y - 1\\z + 2}$. The plane's equation is
 	\[
-	\vect{n} \cdot \vect{v} = 0\quad\text{or}\quad \begin{bmatrix}-9\\-16\\8\end{bmatrix} \cdot \begin{bmatrix}x - 1\\y - 1\\z + 2\end{bmatrix} = 0
+	\vect{n} \cdot \vect{v} = 0\quad\text{or}\quad \mx{-9\\-16\\8} \cdot \mx{x - 1\\y - 1\\z + 2} = 0
 	\]
 	Calculating the dot product and moving constants to the right side gives a plane equation of
 	\[
@@ -573,7 +574,7 @@ following planes:
 	The cosine of the angle between the $xy$-plane and the plane $\mathcal{P}$ given by the equation $2x - 2y - z = 3$ is $\frac{1}{3}$.
 	\end{answer}
 	
-	The vector normal to the $xy$-plane $z = 0$ is $\begin{bmatrix}0\\0\\1\end{bmatrix}$. The vector normal to the plane $\mathcal{P}$ given by the equation $2x - 2y - z = 3$ is $\begin{bmatrix}2\\-2\\-1\end{bmatrix}$. The cosine between these two normal vectors is
+	The vector normal to the $xy$-plane $z = 0$ is $\mx{0\\0\\1}$. The vector normal to the plane $\mathcal{P}$ given by the equation $2x - 2y - z = 3$ is $\mx{2\\-2\\-1}$. The cosine between these two normal vectors is
 	\[
 	\cos(\theta) = \frac{|\vect{n} \cdot \vect{n'}|}{\norm{\vect{n}} \cdot \norm{\vect{n'}}}
 	= \frac{|-1|}{3} = \frac{1}{3}.
@@ -588,23 +589,23 @@ following planes:
 	\[
 	\overrightarrow{PQ}
 	= Q - P
-	= \begin{bmatrix}3 - 1\\0 - 0\\-1 -2\end{bmatrix}
-	= \begin{bmatrix}2\\0\\-3\end{bmatrix}
+	= \mx{3 - 1\\0 - 0\\-1 -2}
+	= \mx{2\\0\\-3}
 	\]
 	\[
 	\overrightarrow{PR}
 	= R - P
-	= \begin{bmatrix}3 - 1\\1 - 0\\2 -2\end{bmatrix}
-	= \begin{bmatrix}2\\1\\0\end{bmatrix}
+	= \mx{3 - 1\\1 - 0\\2 -2}
+	= \mx{2\\1\\0}
 	\]
 	We know that the plane's normal vector is orthogonal to these two difference vectors ($\vect{n} \cdot \vect{v} = 0$), so $2x - 3z = 0$ and $2x + y = 0$. Solving for $x$ and $y$ in terms of $z$ and then taking $z$ as a scalar multiple of the normal vector to eliminate fractions gives
 	\[
-		\begin{bmatrix}(3/2)z\\-3z\\z\end{bmatrix}
+		\mx{(3/2)z\\-3z\\z}
 		\quad\text{or with $z = 2$}\quad
-		\vect{n} = \begin{bmatrix}3\\-6\\2\end{bmatrix}
+		\vect{n} = \mx{3\\-6\\2}
 	\]
 	
-	The cosine between the $xy$-plane's normal vector $\begin{bmatrix}0\\0\\1\end{bmatrix}$ and this normal vector is
+	The cosine between the $xy$-plane's normal vector $\mx{0\\0\\1}$ and this normal vector is
 	\[
 	\cos(\theta) = \frac{|\vect{n} \cdot \vect{n'}|}{\norm{\vect{n}} \cdot \norm{\vect{n'}}}
 	= \frac{|2|}{7} = \frac{2}{7}.
@@ -613,15 +614,15 @@ following planes:
   \item
   	\begin{answer}
 			
-	First, to find an equation form of the plane in (b), we form a difference vector $\vect{v}$ on it by taking the vector from a known point in the plane, $(1, 0, 2)$, to some other point: $\vect{v} = \begin{bmatrix}x - 1\\y\\z - 2\end{bmatrix}$. The plane's equation is $\vect{n} \cdot \vect{v} = 0$ or $\begin{bmatrix}x - 1\\y\\z - 2\end{bmatrix} \cdot \begin{bmatrix}3\\-6\\2\end{bmatrix} = 0$. Calculating the dot product and moving constants to the right side gives
+	First, to find an equation form of the plane in (b), we form a difference vector $\vect{v}$ on it by taking the vector from a known point in the plane, $(1, 0, 2)$, to some other point: $\vect{v} = \mx{x - 1\\y\\z - 2}$. The plane's equation is $\vect{n} \cdot \vect{v} = 0$ or $\mx{x - 1\\y\\z - 2} \cdot \mx{3\\-6\\2} = 0$. Calculating the dot product and moving constants to the right side gives
 	\[
 	3x - 6y + 2z = 7
 	\]
 	
 	Parallel planes have normal vectors that are scalar multiples of each other. With equations for the two planes, we can see that their normal vectors
-	$\begin{bmatrix}3\\-6\\2\end{bmatrix}$
+	$\mx{3\\-6\\2}$
 	and
-	$\begin{bmatrix}2\\-2\\-1\end{bmatrix}$
+	$\mx{2\\-2\\-1}$
 	are not scalar multiples of each other: the first entry requires scalar $c$ to be $3/2$ while the second entry requires it to be $3$. This means the planes are not parallel.
 	
 	Points on line $L$ satisfy both plane equations, $2x - 2y - z = 3$ and $3x - 6y + 2z = 7$. Because the parametric form of a line consists of one point and one vector scaled by a single free variable, we describe the $x$, $y$, and $z$ coordinates of these points in terms of a single variable. To describe $y$ in terms of $x$, we eliminate $z$
@@ -634,22 +635,22 @@ To describe $z$ in terms of $x$, we substitute $y$ into the equation for $z$ in 
 	\]
 We describe the three equations $x = x$, $y = ((7x - 13) / 10)$, and $z = (3/5)x - 2/5$ parametrically by replacing $x$ with parameter $t$, and the parametric form of line $L$ separates the constant portion of each equation into the point and the $x$ portion of each equation into the vector to be multiplied by parameter $t$:
 \[
-\begin{bmatrix}
+\mx{
 	t
 	\\(-13/10) + (7/10)t
 	\\(-2/5 + 3/5t)
-\end{bmatrix}
-= \begin{bmatrix}
+}
+= \mx{
 	0
 	\\-13/10
 	\\-2/5
-\end{bmatrix}
+}
 +
-t\begin{bmatrix}
+t\mx{
 	1
 	\\7/10
 	\\3/5
-\end{bmatrix}
+}
 \]
 	
 	
@@ -664,15 +665,15 @@ t\begin{bmatrix}
 Consider the lines $\ell_1$ and $\ell_2$ in $\R^3$ given in parametric form:
 $\ell_1$ consists of the points
 \[
-  \begin{bmatrix} 5 + 2t \\ 3 + 3t \\ -t \end{bmatrix}
-  = \begin{bmatrix} 5 \\ 3 \\ 0 \end{bmatrix}
-  + t \begin{bmatrix} 2 \\ 3 \\ -1 \end{bmatrix},
+  \mx{ 5 + 2t \\ 3 + 3t \\ -t }
+  = \mx{ 5 \\ 3 \\ 0 }
+  + t \mx{ 2 \\ 3 \\ -1 },
 \]
 and $\ell_2$ consists of the points
 \[
-  \begin{bmatrix} -4 + t' \\ -5 + t' \\ 4 - t' \end{bmatrix}
-  = \begin{bmatrix} -4 \\ -5 \\ 4 \end{bmatrix}
-  + t' \begin{bmatrix} 1 \\ 1 \\ -1 \end{bmatrix}.
+  \mx{ -4 + t' \\ -5 + t' \\ 4 - t' }
+  = \mx{ -4 \\ -5 \\ 4 }
+  + t' \mx{ 1 \\ 1 \\ -1 }.
 \]
 \begin{enumerate}
   \item Show that these lines have no point in common.
@@ -730,44 +731,44 @@ and $\ell_2$ consists of the points
   	\begin{answer}
 	
 	A point $P_1$ on line $\ell_1$ has the form $
-	\begin{bmatrix}
+	\mx{
 		2t_1 + 5
 		\\3t_1 + 3
 		\\-t_1
-	\end{bmatrix}
+	}
 	$.
 	
 	A point $P_2$ on line $\ell_2$ has the form $
-	\begin{bmatrix}
+	\mx{
 		t_2 - 4
 		\\t_2 - 5
 		\\4 - t_2
-	\end{bmatrix}
+	}
 	$.
 	
 	Vector $\overrightarrow{P_2P_1} = P_1 - P_2 = 
-	\begin{bmatrix}
+	\mx{
 		9 + 2t_1 - t_2
 		\\8 + 3t_1 - t_2
 		\\-4 -t_1 + t_2
-	\end{bmatrix}
+	}
 	$.
 	
 	If line $\ell$ through $P_1$ and $P_2$ is orthogonal to both lines, the dot product of $(P_1 - P_2)$ with both lines' direction vectors is $0$:
 	$
-	(P_1 - P_2) \cdot \begin{bmatrix}2\\3\\-1\end{bmatrix} = 0
+	(P_1 - P_2) \cdot \mx{2\\3\\-1} = 0
 	$
 	and
 	$
-	(P_1 - P_2) \cdot \begin{bmatrix}1\\1\\-1\end{bmatrix} = 0
+	(P_1 - P_2) \cdot \mx{1\\1\\-1} = 0
 	$.
 	
 	This condition gives two equations in two unknowns:
 	$46 + 14t_1 - 6t_2 = 0$
 	and
-	$21 + 6t_1 - 3t_2 = 0$. Solving the system of equations gives $t_1 = -2$ and $t_2 = 3$ as the only solutions: subtracting twice the second equation from the first gives $4 + 2t_1 = 0$ and $t_1 = -2$, and then substitution of $t_1$ into the second equation forces $t_2 = 3$. Hence there is only one choice of parameters $t_1$ and $t_2$ whose points make the line $\ell$ through both points $P_1$ and $P_2$ orthogonal to both lines. By the equations for the two points, $P_1 = \begin{bmatrix}1\\-3\\2\end{bmatrix}$ and $P_2 = \begin{bmatrix}-1\\-2\\1\end{bmatrix}$. The difference vector that determines the direction of the line, $P_1 - P_2 = \begin{bmatrix}2\\-1\\1\end{bmatrix} $, allows us to write a parametric form for the line $\ell$ through points $P_1$ and $P_2$:
+	$21 + 6t_1 - 3t_2 = 0$. Solving the system of equations gives $t_1 = -2$ and $t_2 = 3$ as the only solutions: subtracting twice the second equation from the first gives $4 + 2t_1 = 0$ and $t_1 = -2$, and then substitution of $t_1$ into the second equation forces $t_2 = 3$. Hence there is only one choice of parameters $t_1$ and $t_2$ whose points make the line $\ell$ through both points $P_1$ and $P_2$ orthogonal to both lines. By the equations for the two points, $P_1 = \mx{1\\-3\\2}$ and $P_2 = \mx{-1\\-2\\1}$. The difference vector that determines the direction of the line, $P_1 - P_2 = \mx{2\\-1\\1} $, allows us to write a parametric form for the line $\ell$ through points $P_1$ and $P_2$:
 	\[
-	\ell = \begin{bmatrix}-1\\-2\\1\end{bmatrix} + u\begin{bmatrix}2\\-1\\1\end{bmatrix}.
+	\ell = \mx{-1\\-2\\1} + u\mx{2\\-1\\1}.
 	\]
 	\end{answer}  
   
@@ -780,18 +781,18 @@ and $\ell_2$ consists of the points
 Consider the plane $\mathcal{P}$ defined by $-x + 5y + 2z = 3$. It is also
 described by the parametric form
 \[
-  \begin{bmatrix} -3 \\ 0 \\ 0 \end{bmatrix}
-  + t \begin{bmatrix} 1 \\ -1 \\ 3 \end{bmatrix}
-  + t' \begin{bmatrix} 2 \\ 0 \\ 1 \end{bmatrix}.
+  \mx{ -3 \\ 0 \\ 0 }
+  + t \mx{ 1 \\ -1 \\ 3 }
+  + t' \mx{ 2 \\ 0 \\ 1 }.
 \]
 (You don't have to justify that the two descriptions give the same plane,
 though you may want to check it privately for practice.) Using whichever
 description is more convenient in each case, answer the following.
 \begin{enumerate}
-  \item Is the point $\begin{bmatrix} 2 \\ 1 \\ -3 \end{bmatrix}$ on the
+  \item Is the point $\mx{ 2 \\ 1 \\ -3 }$ on the
     plane $\mathcal{P}$?
-  \item Do the points $\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$ and
-    $\begin{bmatrix} -1 \\ 2 \\ 3 \end{bmatrix}$ lie on the same side of the
+  \item Do the points $\mx{ 1 \\ 2 \\ 3 }$ and
+    $\mx{ -1 \\ 2 \\ 3 }$ lie on the same side of the
     plane $\mathcal{P}$?
   \item Give an example of a parametric form of a line contained in the plane
     $\mathcal{P}$ (there are many possible answers). As a safety check,
@@ -817,7 +818,7 @@ description is more convenient in each case, answer the following.
   
   \item
   	\begin{answer}
-	$\begin{bmatrix}-3\\0\\0\end{bmatrix} + t\begin{bmatrix}2\\0\\1\end{bmatrix}$
+	$\mx{-3\\0\\0} + t\mx{2\\0\\1}$
 	\end{answer}
 	
 	A line in the plane will have one free variable. Freezing the value of $t$ as $t = 0$ and allowing $t'$ to vary as a free variable gives us one line on the plane, for the reason that all solutions to the parametric form of the plane lie on the plane. This means that any form of the plane's parametric form with either of the two variables free and the other fixed will be a line in the plane of the form $P + t\vect{v}$ where $P$ is a point on the plane, $\vect{v}$ is a difference vector along the line, and $t$ is a freely varying scalar. Plugging the parametric form back into the equation, $-(-3 + 2t) + 5(0) + 2t = 3$.

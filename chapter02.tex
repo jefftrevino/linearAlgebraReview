@@ -19,8 +19,8 @@
 %   \begin{enumerate}
 %     \item
 %       \begin{answer}
-%         $\begin{bmatrix} 1 \\ 2 \end{bmatrix} \cdot
-%          \begin{bmatrix} 3 \\ 4 \end{bmatrix} = 11$
+%         $\mx{ 1 \\ 2 } \cdot
+%          \mx{ 3 \\ 4 } = 11$
 %       \end{answer}
 %       The dot product multiplies matching entries and adds the products
 %       (Definition 2.1.6(i)).
@@ -45,6 +45,7 @@
 \newcommand{\R}{\mathbb{R}}                    % the real numbers
 \newcommand{\vect}[1]{\mathbf{#1}}             % bold vector: \vect{v}
 \newcommand{\norm}[1]{\left\lVert #1 \right\rVert} % length: \norm{\vect{v}}
+\newcommand{\mx}[1]{\begin{bmatrix}#1\end{bmatrix}} % column vector/matrix: \mx{1\\-3\\2}
 
 % Row spacing in bmatrix (and every other array): n times the normal height
 \renewcommand{\arraystretch}{1.2}
@@ -103,9 +104,9 @@
 \section*{Exercise 2.1}
 \begin{exercise}
 Let
-$\vect{a} = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$,
-$\vect{b} = \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}$, and
-$\vect{c} = \begin{bmatrix} 3 \\ 2 \\ 1 \end{bmatrix}$.
+$\vect{a} = \mx{ 1 \\ 2 \\ 3 }$,
+$\vect{b} = \mx{ 1 \\ 1 \\ 1 }$, and
+$\vect{c} = \mx{ 3 \\ 2 \\ 1 }$.
 For each expression, compute its value, or say that it is not defined.
 \begin{enumerate}
   \item $\vect{a} \cdot (\vect{b} + \vect{c})$
@@ -122,31 +123,31 @@ For each expression, compute its value, or say that it is not defined.
   	\begin{answer}
 	$16$
 	\end{answer}
-	$\vect{a} \cdot (\vect{b} + \vect{c}) = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} \cdot \left(\begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix} + \begin{bmatrix} 3 \\ 2 \\ 1 \end{bmatrix}\right)$, which by vector addition (Definition 1.3.1) $= \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} \cdot \begin{bmatrix} 4 \\ 3 \\ 2 \end{bmatrix} $, which equals $4 + 6 + 6 = 16$.
+	$\vect{a} \cdot (\vect{b} + \vect{c}) = \mx{ 1 \\ 2 \\ 3 } \cdot \left(\mx{ 1 \\ 1 \\ 1 } + \mx{ 3 \\ 2 \\ 1 }\right)$, which by vector addition (Definition 1.3.1) $= \mx{ 1 \\ 2 \\ 3 } \cdot \mx{ 4 \\ 3 \\ 2 } $, which equals $4 + 6 + 6 = 16$.
 
   \item
   	\begin{answer}
 	$4$
 	\end{answer}
-		$(\vect{a} - \vect{b}) \cdot \vect{c} = \left(\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} - \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}\right) \cdot \begin{bmatrix} 3 \\ 2 \\ 1 \end{bmatrix} = \begin{bmatrix}0\\1\\2\end{bmatrix} \cdot \begin{bmatrix} 3 \\ 2 \\ 1 \end{bmatrix} = 0 + 2 + 2 = 4$.
+		$(\vect{a} - \vect{b}) \cdot \vect{c} = \left(\mx{ 1 \\ 2 \\ 3 } - \mx{ 1 \\ 1 \\ 1 }\right) \cdot \mx{ 3 \\ 2 \\ 1 } = \mx{0\\1\\2} \cdot \mx{ 3 \\ 2 \\ 1 } = 0 + 2 + 2 = 4$.
 
   \item
   	\begin{answer}
 	$4\sqrt{3}$
 	\end{answer}
-		$\norm{\vect{a} + \vect{c}} = \norm{\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} + \begin{bmatrix} 3 \\ 2 \\ 1 \end{bmatrix}}$, which equals $\norm{\begin{bmatrix}4\\4\\4\end{bmatrix}}$. We compute its value as $\sqrt{4^2 + 4^2 + 4^2} = 4\sqrt{3}$.
+		$\norm{\vect{a} + \vect{c}} = \norm{\mx{ 1 \\ 2 \\ 3 } + \mx{ 3 \\ 2 \\ 1 }}$, which equals $\norm{\mx{4\\4\\4}}$. We compute its value as $\sqrt{4^2 + 4^2 + 4^2} = 4\sqrt{3}$.
 
   \item
   	\begin{answer}
 	Not defined.
 	\end{answer}
-		$(\vect{a} \cdot \vect{b}) + \vect{c}$, $\left(\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} \cdot \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}\right) + \begin{bmatrix} 3 \\ 2 \\ 1 \end{bmatrix}$, is not defined: the dot product of two vectors is a scalar, and we cannot add a scalar to a vector.
+		$(\vect{a} \cdot \vect{b}) + \vect{c}$, $\left(\mx{ 1 \\ 2 \\ 3 } \cdot \mx{ 1 \\ 1 \\ 1 }\right) + \mx{ 3 \\ 2 \\ 1 }$, is not defined: the dot product of two vectors is a scalar, and we cannot add a scalar to a vector.
 
   \item
   	\begin{answer}
 	$\sqrt{14}$
 	\end{answer}
-		$\norm{-\vect{a}} = \norm{\vect{a}}$, because $\norm{c\vect{a}} = |c|\norm{\vect{a}}$, which for $c = -1$ equals $|-1|\norm{\vect{a}} = \norm{\vect{a}} = \sqrt{14}$. Alternatively, the definition of length gives us the same result: $\norm{\begin{bmatrix} -1 \\ -2 \\ -3 \end{bmatrix}} = \sqrt{(-1)^2 + (-2)^2 + (-3)^2} = \sqrt{14}$.
+		$\norm{-\vect{a}} = \norm{\vect{a}}$, because $\norm{c\vect{a}} = |c|\norm{\vect{a}}$, which for $c = -1$ equals $|-1|\norm{\vect{a}} = \norm{\vect{a}} = \sqrt{14}$. Alternatively, the definition of length gives us the same result: $\norm{\mx{ -1 \\ -2 \\ -3 }} = \sqrt{(-1)^2 + (-2)^2 + (-3)^2} = \sqrt{14}$.
 
   
   
@@ -203,13 +204,13 @@ Because we suppose $\vect{a}$, $\vect{b}$, $\vect{c}$ are unit $n$-vectors with 
 % =====================================================================
 \section*{Exercise 2.3}
 \begin{exercise}
-Work in $\R^2$ with the vector $\begin{bmatrix} 3 \\ 4 \end{bmatrix}$.
+Work in $\R^2$ with the vector $\mx{ 3 \\ 4 }$.
 \begin{enumerate}
   \item Find every nonzero vector perpendicular to
-    $\begin{bmatrix} 3 \\ 4 \end{bmatrix}$, and describe the geometric shape
+    $\mx{ 3 \\ 4 }$, and describe the geometric shape
     formed by all the vectors perpendicular to it.
   \item Find every unit vector perpendicular to
-    $\begin{bmatrix} 3 \\ 4 \end{bmatrix}$.
+    $\mx{ 3 \\ 4 }$.
 \end{enumerate}
 \end{exercise}
 
@@ -218,28 +219,28 @@ Work in $\R^2$ with the vector $\begin{bmatrix} 3 \\ 4 \end{bmatrix}$.
   \item
   
   	\begin{answer}
-		All nonzero vectors $\begin{bmatrix}x\\y\end{bmatrix}$ that lie along the line through the origin $y = -\frac{3}{4}x$ are perpendicular to $\begin{bmatrix} 3 \\ 4 \end{bmatrix}$.
+		All nonzero vectors $\mx{x\\y}$ that lie along the line through the origin $y = -\frac{3}{4}x$ are perpendicular to $\mx{ 3 \\ 4 }$.
 	\end{answer}
   
-  By Definition 2.1.6.iii, we know that two vectors with a dot product of 0 are perpendicular. Suppose another vector $\begin{bmatrix}x\\y\end{bmatrix}$ is perpendicular to $\begin{bmatrix}3\\4\end{bmatrix}$. This means that
+  By Definition 2.1.6.iii, we know that two vectors with a dot product of 0 are perpendicular. Suppose another vector $\mx{x\\y}$ is perpendicular to $\mx{3\\4}$. This means that
   
-  \[\begin{bmatrix}3\\4\end{bmatrix} \cdot \begin{bmatrix}x\\y\end{bmatrix} = 3x + 4y = 0\quad\text{or}\quad y = -\frac{3}{4}x.\]
+  \[\mx{3\\4} \cdot \mx{x\\y} = 3x + 4y = 0\quad\text{or}\quad y = -\frac{3}{4}x.\]
   
-  Reading the above in reverse, all points on the line have a dot product of zero with $\begin{bmatrix}3\\4\end{bmatrix}$ and the geometric shape of all the perpendicular vectors is a line through the origin.
+  Reading the above in reverse, all points on the line have a dot product of zero with $\mx{3\\4}$ and the geometric shape of all the perpendicular vectors is a line through the origin.
   
   \item
   
   \begin{answer}
-  The unit vectors perpendicular to $\begin{bmatrix} 3 \\ 4 \end{bmatrix}$ are $\begin{bmatrix}-\frac{4}{5}\\\frac{3}{5}\end{bmatrix}$ and $\begin{bmatrix}\frac{4}{5}\\-\frac{3}{5}\end{bmatrix}$.
+  The unit vectors perpendicular to $\mx{ 3 \\ 4 }$ are $\mx{-\frac{4}{5}\\\frac{3}{5}}$ and $\mx{\frac{4}{5}\\-\frac{3}{5}}$.
   \end{answer}
   
-We begin with $\begin{bmatrix} -4 \\ 3 \end{bmatrix}$, a point that lies along the line in (a) through the origin perpendicular to $\begin{bmatrix}3\\4 \end{bmatrix}$. To find the unit vector that points in the same direction as this point, we scale this vector by the reciprocal of its length (see Sections 1.6 and 1.7),
+We begin with $\mx{ -4 \\ 3 }$, a point that lies along the line in (a) through the origin perpendicular to $\mx{3\\4 }$. To find the unit vector that points in the same direction as this point, we scale this vector by the reciprocal of its length (see Sections 1.6 and 1.7),
   
-  \[\norm{\begin{bmatrix}-4\\3\end{bmatrix}} = \sqrt{(-4)^2 + 3^2} =5, \]
+  \[\norm{\mx{-4\\3}} = \sqrt{(-4)^2 + 3^2} =5, \]
   
-  which gives a unit vector of $\begin{bmatrix}-\frac{4}{5}\\\frac{3}{5}\end{bmatrix}$.
+  which gives a unit vector of $\mx{-\frac{4}{5}\\\frac{3}{5}}$.
   
-Also from Section 1.6, because $\norm{c\vect{v}} = |c|\norm{\vect{v}}$, the negative of the unit vector, $\begin{bmatrix}\frac{4}{5}\\-\frac{3}{5}\end{bmatrix}$, also has a length of 1, as $\norm{(-1)\vect{v}} = |-1|\norm{\vect{v}} = \norm{\vect{v}}$.
+Also from Section 1.6, because $\norm{c\vect{v}} = |c|\norm{\vect{v}}$, the negative of the unit vector, $\mx{\frac{4}{5}\\-\frac{3}{5}}$, also has a length of 1, as $\norm{(-1)\vect{v}} = |-1|\norm{\vect{v}} = \norm{\vect{v}}$.
 
 To prove that there are exactly two unit vectors, consider that by the definition of length $\sqrt{x^2 + y^2} = 1$. As the unit vector points must also lie on the line $y = -\frac{3}{4}x$, we can substitute for $y$ and arrive at
 
@@ -253,14 +254,14 @@ which by its two solutions demonstrates that there are exactly two $x$ coordinat
 % =====================================================================
 \section*{Exercise 2.4}
 \begin{exercise}
-Work in $\R^3$ with the vector $\begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix}$.
+Work in $\R^3$ with the vector $\mx{ 1 \\ 2 \\ 2 }$.
 \begin{enumerate}
   \item Find two nonzero vectors perpendicular to
-    $\begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix}$ such that neither is a scalar
+    $\mx{ 1 \\ 2 \\ 2 }$ such that neither is a scalar
     multiple of the other. Describe the geometric shape formed by all the
-    vectors perpendicular to $\begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix}$.
+    vectors perpendicular to $\mx{ 1 \\ 2 \\ 2 }$.
   \item Find one unit vector perpendicular to
-    $\begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix}$, and describe the geometric
+    $\mx{ 1 \\ 2 \\ 2 }$, and describe the geometric
     shape formed by all such unit vectors.
 \end{enumerate}
 \end{exercise}
@@ -269,11 +270,11 @@ Work in $\R^3$ with the vector $\begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix}$.
 \begin{enumerate}
   \item
   	\begin{answer}
-	Two nonzero perpendicular vectors that are not scalar multiples of each other are $\begin{bmatrix}0\\2\\-2\end{bmatrix}$ and $\begin{bmatrix}8\\-2\\-2\end{bmatrix}$. The shape formed by all perpendicular vectors will be a plane in $\R^3$.
+	Two nonzero perpendicular vectors that are not scalar multiples of each other are $\mx{0\\2\\-2}$ and $\mx{8\\-2\\-2}$. The shape formed by all perpendicular vectors will be a plane in $\R^3$.
 
 	\end{answer}
 	
-	A $3$-vector $\begin{bmatrix}x\\y\\z\end{bmatrix}$ is perpendicular to $\begin{bmatrix}1\\2\\2\end{bmatrix}$ if their dot product is $0$. This means that
+	A $3$-vector $\mx{x\\y\\z}$ is perpendicular to $\mx{1\\2\\2}$ if their dot product is $0$. This means that
 	
 	\[x + 2y + 2z = 0.\]
 	
@@ -281,12 +282,12 @@ Work in $\R^3$ with the vector $\begin{bmatrix} 1 \\ 2 \\ 2 \end{bmatrix}$.
   
   \item
   	\begin{answer}
-	$\begin{bmatrix}0\\\frac{2}{2\sqrt{2}}\\\frac{-2}{2\sqrt{2}}\end{bmatrix}$ is a perpendicular unit vector. All perpendicular unit vectors form a circle of radius 1 centered at the origin on the plane found in (a).
+	$\mx{0\\\frac{2}{2\sqrt{2}}\\\frac{-2}{2\sqrt{2}}}$ is a perpendicular unit vector. All perpendicular unit vectors form a circle of radius 1 centered at the origin on the plane found in (a).
 	\end{answer}
   
   To find the unit vector that points in the same direction as a non-unit vector, we multiply the vector by the reciprocal of its length (Sections 1.6 and 1.7):
   
-  \[\frac{1}{\sqrt{0^2 + 2^2 + (-2)^2}}\begin{bmatrix}0\\2\\-2\end{bmatrix} = \frac{1}{2\sqrt{2}}\begin{bmatrix}0\\2\\-2\end{bmatrix} = \begin{bmatrix}0\\\frac{2}{2\sqrt{2}}\\\frac{-2}{2\sqrt{2}}\end{bmatrix}.\]
+  \[\frac{1}{\sqrt{0^2 + 2^2 + (-2)^2}}\mx{0\\2\\-2} = \frac{1}{2\sqrt{2}}\mx{0\\2\\-2} = \mx{0\\\frac{2}{2\sqrt{2}}\\\frac{-2}{2\sqrt{2}}}.\]
   
 The perpendicular unit vectors form a circle of radius 1 centered at the origin on the plane described in (a): every unit vector has a length of 1, and every perpendicular unit vector lies on the plane in (a), which passes through the origin.
   
@@ -297,8 +298,8 @@ The perpendicular unit vectors form a circle of radius 1 centered at the origin 
 \section*{Exercise 2.5}
 \begin{exercise}
 \begin{enumerate}
-  \item Sketch all the 2-vectors $\begin{bmatrix} x \\ y \end{bmatrix}$ that
-    make a $45^\circ$ angle with $\begin{bmatrix} 1 \\ -1 \end{bmatrix}$, and
+  \item Sketch all the 2-vectors $\mx{ x \\ y }$ that
+    make a $45^\circ$ angle with $\mx{ 1 \\ -1 }$, and
     mark which of them are unit vectors.
   \item Find those unit vectors algebraically, using dot products instead of
     the picture. (The book's point: algebra reaches the same conclusions as
@@ -314,7 +315,7 @@ The perpendicular unit vectors form a circle of radius 1 centered at the origin 
   
   \item
   \begin{answer}
-  The unit vectors $\begin{bmatrix}1\\0\end{bmatrix}$ and $\begin{bmatrix}0\\-1\end{bmatrix}$ form a $45^\circ$ angle with $\begin{bmatrix}1\\-1\end{bmatrix}$.
+  The unit vectors $\mx{1\\0}$ and $\mx{0\\-1}$ form a $45^\circ$ angle with $\mx{1\\-1}$.
   \end{answer}
   
   Because $\cos(45^\circ) = \frac{\sqrt{2}}{2}$, we are looking for unit vectors where both
@@ -343,7 +344,7 @@ x = y + 1
   2y(y + 1) = 0
   \]
  
- and $y = 0, -1$. Because $x = y + 1$, the $2$-vectors $\begin{bmatrix}1\\0\end{bmatrix}$ and $\begin{bmatrix}0\\-1\end{bmatrix}$ are the unit vectors that make a $45^\circ$ angle with $\begin{bmatrix}1\\-1\end{bmatrix}$.
+ and $y = 0, -1$. Because $x = y + 1$, the $2$-vectors $\mx{1\\0}$ and $\mx{0\\-1}$ are the unit vectors that make a $45^\circ$ angle with $\mx{1\\-1}$.
   
 \end{enumerate}
 \end{solution}
@@ -364,7 +365,7 @@ x = y + 1
   \item
   	\begin{answer}
 	$\vect{v}$ can be the $1000$-vector whose entries are all $1$, and $\vect{w}$ can be the $1000$-vector whose first $500$ entries are $1$ and whose last $500$ entries are $-1$.
-	%$\begin{bmatrix}v_1 = 1 \\ \vdots \\ v_{1000} = 1\end{bmatrix}\quad\text{and}\quad  \begin{bmatrix}v_1 = 1 \\ \vdots \\ v_{500} = 1 \\ v_{501} = -1 \\ \vdots \\ v_{1000} = -1\end{bmatrix}$
+	%$\mx{v_1 = 1 \\ \vdots \\ v_{1000} = 1}\quad\text{and}\quad  \mx{v_1 = 1 \\ \vdots \\ v_{500} = 1 \\ v_{501} = -1 \\ \vdots \\ v_{1000} = -1}$
 	\end{answer}
 	Two perpendicular vectors $\vect{v}$ and $\vect{w}$ have a dot product of 0. When $n$ is even, it is possible for two vectors entirely full of $1$ and $-1$ to be orthogonal (have a dot product of 0). The first $500$ products will be $1 \cdot 1 = 1$ and the last $500$ will be $1 \cdot (-1) = -1$, so $\vect{v} \cdot \vect{w} = 500 - 500 = 0$.
 	
@@ -384,13 +385,13 @@ x = y + 1
 \section*{Exercise 2.7}
 \begin{exercise}
 \begin{enumerate}
-  \item Verify that $\vect{v} = \begin{bmatrix} 3 \\ 4 \\ 5 \end{bmatrix}$
+  \item Verify that $\vect{v} = \mx{ 3 \\ 4 \\ 5 }$
     makes a $45^\circ$ angle with every vector
-    $\vect{u} = \begin{bmatrix} 0 \\ 0 \\ t \end{bmatrix}$ with $t > 0$
+    $\vect{u} = \mx{ 0 \\ 0 \\ t }$ with $t > 0$
     (the vectors pointing along the positive $z$-axis in $\R^3$).
   \item For $x > 0$, express the cosine of the angle between
-    $\vect{w} = \begin{bmatrix} 1 \\ -4 \\ 1 \end{bmatrix}$ and
-    $\vect{z} = \begin{bmatrix} x \\ 1 \\ -1 \end{bmatrix}$ in terms of $x$.
+    $\vect{w} = \mx{ 1 \\ -4 \\ 1 }$ and
+    $\vect{z} = \mx{ x \\ 1 \\ -1 }$ in terms of $x$.
     Differentiate this expression to find the $x$ at which the angle is
     largest, and use it to confirm that the largest angle is $120^\circ$,
     that is, $30^\circ$ past a right angle. (Pictures may suggest that the
@@ -410,7 +411,7 @@ x = y + 1
   
   \[\cos(\theta) = \frac{\sqrt{2}}{2} = \frac{\vect{v} \cdot \vect{u}}{\norm{\vect{v}}\norm{\vect{u}}}\]
   
-  We observe that $\vect{u} = t\begin{bmatrix}0\\0\\1\end{bmatrix}$. Let $\vect{e} = \begin{bmatrix}0\\0\\1\end{bmatrix}$. Using properties of vector lengths (Section 1.6) and dot products (Theorem 2.2.1), this gives
+  We observe that $\vect{u} = t\mx{0\\0\\1}$. Let $\vect{e} = \mx{0\\0\\1}$. Using properties of vector lengths (Section 1.6) and dot products (Theorem 2.2.1), this gives
   
   \[\frac{\vect{v} \cdot \vect{u}}{\norm{\vect{v}}\norm{\vect{u}}}
   = \frac{\vect{v} \cdot t\vect{e}}{\norm{\vect{v}}\norm{t\vect{e}}}
@@ -422,8 +423,8 @@ x = y + 1
  
   \begin{answer}
   The cosine of the angle in terms of $x$ between
-    $\vect{w} = \begin{bmatrix} 1 \\ -4 \\ 1 \end{bmatrix}$ and
-    $\vect{z} = \begin{bmatrix} x \\ 1 \\ -1 \end{bmatrix}$ is
+    $\vect{w} = \mx{ 1 \\ -4 \\ 1 }$ and
+    $\vect{z} = \mx{ x \\ 1 \\ -1 }$ is
     
     \[f(x) = \frac{x -5}{\sqrt{18(x^2 + 2)}}.\]
     
@@ -469,10 +470,10 @@ following.
   	\begin{answer}
 	$|\vect{v} \cdot \vect{w}| < \norm{\vect{v}}\norm{\vect{w}}$
 	for nonzero $3$-vectors 
-	$\vect{v} = \begin{bmatrix}0\\0\\1\end{bmatrix}$ and $\vect{w} = \begin{bmatrix}0\\1\\1\end{bmatrix}$.
+	$\vect{v} = \mx{0\\0\\1}$ and $\vect{w} = \mx{0\\1\\1}$.
 	\end{answer}
 	
-	By $|\vect{v} \cdot \vect{w}| = |\cos\theta|\norm{\vect{v}}\norm{\vect{w}}$, if $|\vect{v} \cdot \vect{w}| < \norm{\vect{v}}\norm{\vect{w}}$, $|\cos{\theta}| < 1$. $|\cos{\theta}| = 1$ when one vector is a multiple of the other, and we need two $3$-vectors that aren't multiples of one another. For the $3$-vectors $\begin{bmatrix}0\\0\\1\end{bmatrix}$ and $\begin{bmatrix}0\\1\\1\end{bmatrix}$, $|\cos(\theta)| = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}$, and
+	By $|\vect{v} \cdot \vect{w}| = |\cos\theta|\norm{\vect{v}}\norm{\vect{w}}$, if $|\vect{v} \cdot \vect{w}| < \norm{\vect{v}}\norm{\vect{w}}$, $|\cos{\theta}| < 1$. $|\cos{\theta}| = 1$ when one vector is a multiple of the other, and we need two $3$-vectors that aren't multiples of one another. For the $3$-vectors $\mx{0\\0\\1}$ and $\mx{0\\1\\1}$, $|\cos(\theta)| = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}$, and
 	\[
 		|\vect{v} \cdot \vect{w}| = 1
 	\]
@@ -486,10 +487,10 @@ following.
 	\begin{answer}
 	$|\vect{v} \cdot \vect{w}| = \norm{\vect{v}}\norm{\vect{w}}$
 	for nonzero $3$-vectors 
-	$\vect{v} = \begin{bmatrix}2\\3\\4\end{bmatrix}$ and $\vect{w} = \begin{bmatrix}-2\\-3\\-4\end{bmatrix}$.
+	$\vect{v} = \mx{2\\3\\4}$ and $\vect{w} = \mx{-2\\-3\\-4}$.
 	\end{answer}
 	
-	By $|\vect{v} \cdot \vect{w}| = |\cos(\theta)|\norm{\vect{v}}\norm{\vect{w}}$, if $|\vect{v} \cdot \vect{w}| = \norm{\vect{v}}\norm{\vect{w}}$, $|\cos{\theta}| = 1$. $|\cos{\theta}| = 1$ when one vector is a multiple of the other, and we need two $3$-vectors that are multiples of one another. For the $3$-vectors $\begin{bmatrix}2\\3\\4\end{bmatrix}$ and $\begin{bmatrix}-2\\-3\\-4\end{bmatrix}$, $|\cos(\theta)| = 1$, and
+	By $|\vect{v} \cdot \vect{w}| = |\cos(\theta)|\norm{\vect{v}}\norm{\vect{w}}$, if $|\vect{v} \cdot \vect{w}| = \norm{\vect{v}}\norm{\vect{w}}$, $|\cos{\theta}| = 1$. $|\cos{\theta}| = 1$ when one vector is a multiple of the other, and we need two $3$-vectors that are multiples of one another. For the $3$-vectors $\mx{2\\3\\4}$ and $\mx{-2\\-3\\-4}$, $|\cos(\theta)| = 1$, and
 	\[
 		|\vect{v} \cdot \vect{w}| = 29
 	\]
@@ -563,45 +564,45 @@ The formula tells us that
   \item
   	\begin{answer}
 	$
-		\begin{bmatrix}
+		\mx{
 		-1\\1\\4
-		\end{bmatrix}
+		}
 	$
 	and
 	$
-		\begin{bmatrix}
+		\mx{
 		2\\-2\\1
-		\end{bmatrix}
+		}
 	$
 	\end{answer}
   
   \item
   	\begin{answer}
 	$
-		\begin{bmatrix}
+		\mx{
 		1\\1\\4
-		\end{bmatrix}
+		}
 	$
 	and
 	$
-		\begin{bmatrix}
+		\mx{
 		2\\2\\1
-		\end{bmatrix}
+		}
 	$
 	\end{answer}
   
   \item
   	\begin{answer}
 	$
-		\begin{bmatrix}
+		\mx{
 		-1\\-1\\-4
-		\end{bmatrix}
+		}
 	$
 	and
 	$
-		\begin{bmatrix}
+		\mx{
 		2\\2\\1
-		\end{bmatrix}
+		}
 	$
 	\end{answer}
   
@@ -735,12 +736,12 @@ Let $\vect{v}$ and $\vect{w}$ be nonzero 2-vectors of equal length.
     you may find this form easier. By the parallelogram picture, this also
     explains the Euclidean fact that a diagonal of a rhombus bisects the
     rhombus's angles at its two ends.)
-  \item For $\vect{v} = \begin{bmatrix} 3 \\ 4 \end{bmatrix}$ and
-    $\vect{w} = \begin{bmatrix} 5 \\ 0 \end{bmatrix}$, find a nonzero
+  \item For $\vect{v} = \mx{ 3 \\ 4 }$ and
+    $\vect{w} = \mx{ 5 \\ 0 }$, find a nonzero
     $\vect{u} \in \R^2$ that bisects the angle between $\vect{v}$ and
     $\vect{w}$.
-  \item For $\vect{v}' = \begin{bmatrix} 4 \\ 3 \end{bmatrix}$ and
-    $\vect{w}' = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$, which do not have
+  \item For $\vect{v}' = \mx{ 4 \\ 3 }$ and
+    $\vect{w}' = \mx{ 1 \\ 0 }$, which do not have
     the same length, find a nonzero $\vect{u}' \in \R^2$ that bisects the
     angle between $\vect{v}'$ and $\vect{w}'$. (Hint: does replacing
     $\vect{w}'$ with a positive scalar multiple of it change the angle?)
@@ -868,11 +869,11 @@ Let $\vect{v}$ and $\vect{w}$ be nonzero 2-vectors of equal length.
 \begin{exercise}
 This exercise connects an algebraic and a geometric description of a plane
 in $\R^3$, a topic Chapter 3 develops in detail. Let
-$\vect{n} = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$.
+$\vect{n} = \mx{ 1 \\ 2 \\ 3 }$.
 \begin{enumerate}
   \item Find a nonzero vector perpendicular to $\vect{n}$.
   \item Find scalars $a$, $b$, $c$ such that the 3-vectors perpendicular to
-    $\vect{n}$ are exactly the $\begin{bmatrix} x \\ y \\ z \end{bmatrix}$
+    $\vect{n}$ are exactly the $\mx{ x \\ y \\ z }$
     satisfying $ax + by + cz = 0$.
   \item Find a nonzero 3-vector perpendicular to the plane given by
     $3x + 4y + 5z = 0$.
@@ -883,25 +884,25 @@ $\vect{n} = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$.
 \begin{enumerate}
   \item
   	\begin{answer}
-	$\begin{bmatrix}2\\-1\\0\end{bmatrix}$ is a nonzero vector perpendicular to $\vect{n}$.
+	$\mx{2\\-1\\0}$ is a nonzero vector perpendicular to $\vect{n}$.
 	\end{answer}
   
-  Nonzero vectors perpendicular to $\begin{bmatrix}1\\2\\3\end{bmatrix}$ satisfy the equation for the plane $x + 2y + 3z = 0$ (and lie on this plane). This is one condition on three unknowns, and we have two free variables. Taking $x = 2$ and $z = 0$ gives us $2 + 2y = 0$ and $y = -1$, so $\begin{bmatrix}2\\-1\\0\end{bmatrix}$. We check that $1(2) + 2(-1) + 0 = 0$.
+  Nonzero vectors perpendicular to $\mx{1\\2\\3}$ satisfy the equation for the plane $x + 2y + 3z = 0$ (and lie on this plane). This is one condition on three unknowns, and we have two free variables. Taking $x = 2$ and $z = 0$ gives us $2 + 2y = 0$ and $y = -1$, so $\mx{2\\-1\\0}$. We check that $1(2) + 2(-1) + 0 = 0$.
   
   \item
   \begin{answer}
   Scalars $a$, $b$, and $c$ are $1$, $2$, and $3$ respectively.
   \end{answer}
   
-  The $3$-vectors perpendicular to $\vect{n}$ lie on the plane $x + 2y + 3z = 0$: every vector $\begin{bmatrix}x\\y\\z\end{bmatrix}$ perpendicular to $\begin{bmatrix}1\\2\\3\end{bmatrix}$ satisfies $\begin{bmatrix}1\\2\\3\end{bmatrix} \cdot \begin{bmatrix}x\\y\\z\end{bmatrix} = 0$ and this is the same as satisfying $x + 2y + 3z = 0$. Every vector that satisfies $x + 2y + 3z = 0$ is perpendicular to $\begin{bmatrix}1\\2\\3\end{bmatrix}$ because $x + 2y + 3z = 0$ is the same as $\begin{bmatrix}1\\2\\3\end{bmatrix} \cdot \begin{bmatrix}x\\y\\z\end{bmatrix} = 0$, which is the definition of orthogonality for the dot product.
+  The $3$-vectors perpendicular to $\vect{n}$ lie on the plane $x + 2y + 3z = 0$: every vector $\mx{x\\y\\z}$ perpendicular to $\mx{1\\2\\3}$ satisfies $\mx{1\\2\\3} \cdot \mx{x\\y\\z} = 0$ and this is the same as satisfying $x + 2y + 3z = 0$. Every vector that satisfies $x + 2y + 3z = 0$ is perpendicular to $\mx{1\\2\\3}$ because $x + 2y + 3z = 0$ is the same as $\mx{1\\2\\3} \cdot \mx{x\\y\\z} = 0$, which is the definition of orthogonality for the dot product.
   
   
   \item
   	\begin{answer}
-		$\begin{bmatrix}3\\4\\5\end{bmatrix}$ is a nonzero $3$-vector perpendicular to the plane $3x + 4y + 5z =0$.
+		$\mx{3\\4\\5}$ is a nonzero $3$-vector perpendicular to the plane $3x + 4y + 5z =0$.
 	\end{answer}
 	
-	Because $3x + 4y + 5z =0$ equals $\begin{bmatrix}3\\4\\5\end{bmatrix} \cdot \begin{bmatrix}x\\y\\z\end{bmatrix} = 0$, and a zero dot product indicates orthogonality, the nonzero $3$-vector $\begin{bmatrix}3\\4\\5\end{bmatrix}$ is perpendicular to every point on the plane $3x + 4y + 5z =0$. 
+	Because $3x + 4y + 5z =0$ equals $\mx{3\\4\\5} \cdot \mx{x\\y\\z} = 0$, and a zero dot product indicates orthogonality, the nonzero $3$-vector $\mx{3\\4\\5}$ is perpendicular to every point on the plane $3x + 4y + 5z =0$. 
   
 \end{enumerate}
 \end{solution}
@@ -909,8 +910,8 @@ $\vect{n} = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$.
 % =====================================================================
 \section*{Exercise 2.13}
 \begin{exercise}
-Let $P = \begin{bmatrix} x \\ y \end{bmatrix}$ and
-$\vect{v} = \begin{bmatrix} v_1 \\ v_2 \end{bmatrix}$ be nonzero 2-vectors,
+Let $P = \mx{ x \\ y }$ and
+$\vect{v} = \mx{ v_1 \\ v_2 }$ be nonzero 2-vectors,
 and let $\ell$ be the line through the origin made of all scalar multiples
 of $\vect{v}$. The shortest distance from $P$ to $\ell$ is the length of the
 segment $L'$ that contains $P$ and is perpendicular to $\ell$. Let $\vect{v}'$
@@ -1005,8 +1006,8 @@ where $k$ is a nonzero scalar.
 	The correlation coefficient r = 0.
 	\end{answer}
   	
-	$\vect{X} = \begin{bmatrix}1\\-1\\1\\-1\end{bmatrix}$
-	$\vect{Y} = \begin{bmatrix}1\\-1\\-1\\1\end{bmatrix}$
+	$\vect{X} = \mx{1\\-1\\1\\-1}$
+	$\vect{Y} = \mx{1\\-1\\-1\\1}$
 	$r = \frac{0}{4} = 0$
   
   \item
@@ -1042,8 +1043,8 @@ where $k$ is a nonzero scalar.
 	Geometrically, the first two points, $(1, 1)$ and $(-1, -1)$ suggest a line with a slope of $1$ through the origin where, if $y = mx$, $m = 1$; on the other hand, the third and fourth points $(k, -k)$ and $(-k, k)$ suggest an orthogonal line with a slope of $-1$ through the origin where, if $y = mx$, $m = -1$. ($k \ne 0$, and the third and fourth points cannot lie on the line $y = x$.) A correlation coefficient $r$ of $1$ or $-1$ would require all points to lie on a single line, but no single line can have both $m = 1$ and $m = -1$, so $r(k) = \pm 1$ is impossible.
 	\end{answer}
   
-  $\vect{X} = \begin{bmatrix}1\\-1\\k\\-k\end{bmatrix}$
-	$\vect{Y} = \begin{bmatrix}1\\-1\\-k\\k\end{bmatrix}$
+  $\vect{X} = \mx{1\\-1\\k\\-k}$
+	$\vect{Y} = \mx{1\\-1\\-k\\k}$
 	$r = \frac{2(1 - k^2)}{2(1 + k^2)} = \frac{1 - k^2}{1 + k^2}$
 	
 	
@@ -1070,8 +1071,8 @@ words what $r$ tells you about the data.
 \begin{enumerate}
   \item
   	\begin{answer}
-	$\vect{X} = \begin{bmatrix}-2\\-1\\0\\1\\2\end{bmatrix}$
-	$\vect{Y} = \begin{bmatrix}-4\\-2\\0\\2\\4\end{bmatrix}$
+	$\vect{X} = \mx{-2\\-1\\0\\1\\2}$
+	$\vect{Y} = \mx{-4\\-2\\0\\2\\4}$
 	$r = \frac{(8 + 2 + 0 + 2 + 8)}{\sqrt{4 + 1 + 0 + 1 + 4}\sqrt{16 + 4 + 0 + 4 + 16}}$
 	$= \frac{20}{\sqrt{10}\sqrt{40}}$
 	$= \frac{20}{20} = 1$
@@ -1082,8 +1083,8 @@ words what $r$ tells you about the data.
   
   \item
   \begin{answer}
-	$\vect{X} = \begin{bmatrix}-2\\-1\\0\\1\\2\end{bmatrix}$
-	$\vect{Y} = \begin{bmatrix}-5\\3\\1\\-3\\4\end{bmatrix}$
+	$\vect{X} = \mx{-2\\-1\\0\\1\\2}$
+	$\vect{Y} = \mx{-5\\3\\1\\-3\\4}$
 	$r = \frac{(10 - 3 + 0 - 3 + 8)}{\sqrt{4 + 1 + 0 + 1 + 4}\sqrt{25 + 9 + 1 + 9 + 16}}$
 	$= \frac{12}{\sqrt{10}\sqrt{60}}$
 	$= \frac{12}{10\sqrt{6}} \approx 0.490 $
@@ -1094,8 +1095,8 @@ words what $r$ tells you about the data.
   
   \item
   \begin{answer}
-	$\vect{X} = \begin{bmatrix}-2\\-1\\0\\1\\2\end{bmatrix}$
-	$\vect{Y} = \begin{bmatrix}6\\2\\-1\\-2\\-5\end{bmatrix}$
+	$\vect{X} = \mx{-2\\-1\\0\\1\\2}$
+	$\vect{Y} = \mx{6\\2\\-1\\-2\\-5}$
 	$r = \frac{(-12 - 2 + 0 - 2 - 10)}{\sqrt{4 + 1 + 0 + 1 + 4}\sqrt{36 + 4 + 1 + 4 + 25}}$
 	$= \frac{-26}{\sqrt{10}\sqrt{70}}$
 	$= \frac{-26}{10\sqrt{7}} \approx -0.983 $
@@ -1106,8 +1107,8 @@ words what $r$ tells you about the data.
   
   \item
     \begin{answer}
-	$\vect{X} = \begin{bmatrix}-2\\-1\\0\\1\\2\end{bmatrix}$
-	$\vect{Y} = \begin{bmatrix}4\\-2\\-1\\3\\-4\end{bmatrix}$
+	$\vect{X} = \mx{-2\\-1\\0\\1\\2}$
+	$\vect{Y} = \mx{4\\-2\\-1\\3\\-4}$
 	$r = \frac{(-8 + 2 + 0 + 3 - 8)}{\sqrt{4 + 1 + 0 + 1 + 4}\sqrt{16 + 4 + 1 + 9 + 16}}$
 	$= \frac{-11}{\sqrt{10}\sqrt{46}}$
 	$= \frac{-11}{2\sqrt{115}} \approx -0.513 $
