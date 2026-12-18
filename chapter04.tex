@@ -1,0 +1,719 @@
+% Math 51 self-study: Chapter 4 exercises (Section 4.3)
+% Textbook: "Linear Algebra, Multivariable Calculus, and Modern Applications"
+% (Stanford Math 51, version of March 25, 2021).
+% The exercise statements below are copied from the book (pages 82-84).
+%
+% Compile with:  latexmk -pdf chapter04.tex
+%
+% ---------- Example: how to write a solution ----------
+% Each solution starts with the final answer inside an answer box,
+% then gives the explanation as ordinary text after the box.
+% (This example is a comment, so it does not appear in the PDF.)
+% An answer box can hold several lines of sentences and displayed equations
+% written with \[...\]. Two limits come from the varwidth package, which
+% shrinks the box to fit: a blank line starts a new line but prints no empty
+% line, and align* is pushed to the right instead of centered.
+% A blank line inside a box starts a new paragraph with a blank line of space.
+%
+%   \begin{solution}
+%   \begin{enumerate}
+%     \item
+%       \begin{answer}
+%         $\mx{ 1 \\ 2 } \cdot
+%          \mx{ 3 \\ 4 } = 11$
+%       \end{answer}
+%       The dot product multiplies matching entries and adds the products
+%       (Definition 2.1.6(i)).
+%     \item
+%       \begin{answer}
+%         Not defined.
+%       \end{answer}
+%       Explanation for part (b) goes here.
+%   \end{enumerate}
+%   \end{solution}
+
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}  % page margins
+\usepackage{amsmath}               % bmatrix, align, etc.
+\usepackage{amsthm}                % theorem-style environments (load before newtxmath)
+\usepackage[T1]{fontenc}
+\usepackage[lining]{ebgaramond}    % text font: EB Garamond
+\usepackage[ebgaramond,vvarbb]{newtxmath} % matching Garamond math; also \mathbb
+\usepackage{microtype}             % finer letter spacing and line breaks
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{8C1515} % Stanford cardinal
+\pagecolor{accent!4}               % page background: same faint tint as the answer boxes
+\usepackage{titlesec}              % section-heading style: cardinal small caps, thin rule
+\titleformat{\section}{\large\scshape\color{accent}}{}{0pt}{}[{\color{accent!40}\titlerule}]
+\titlespacing*{\section}{0pt}{2.2em}{0.8em}
+% Start a new page before an Exercise heading unless at least 10 lines remain,
+% so a heading never sits alone at the bottom of a page. (The needspace
+% package also nudged TeX toward a page break before every heading, which
+% once left page 1 blank after the title; this version doesn't.)
+\makeatletter
+% \keepspace{n}: start a new page here unless at least n lines remain.
+\newcommand{\keepspace}[1]{\par\penalty\@M\begingroup
+  \dimen@ii\pagegoal \advance\dimen@ii-\pagetotal
+  \ifdim\dimen@ii>\z@ % (if the page is already full, TeX breaks on its own)
+    \ifdim #1\baselineskip>\dimen@ii \vfil\break\fi
+  \fi\endgroup}
+\makeatother
+\preto\section{\keepspace{10}}
+\usepackage{enumitem}              % (a), (b), (c) lists
+\usepackage{varwidth}              % boxes that shrink to fit their contents
+\usepackage[most]{tcolorbox}       % boxes; [most] enables page-breaking boxes
+% A blank line in the source starts a new paragraph with one blank line of
+% space before it and no indent. (Inside the (a), (b) lists, parsep below does
+% the same job, since lists use their own paragraph spacing.)
+\usepackage[skip=\baselineskip]{parskip}
+
+% ---------- Notation ----------
+\newcommand{\R}{\mathbb{R}}                    % the real numbers
+\newcommand{\vect}[1]{\mathbf{#1}}             % bold vector: \vect{v}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert} % length: \norm{\vect{v}}
+\newcommand{\Span}{\operatorname{span}}         % span(v, w), upright like the book
+\newcommand{\mx}[1]{\begin{bmatrix}#1\end{bmatrix}} % column vector/matrix: \mx{1\\-3\\2}
+
+% Row spacing in bmatrix (and every other array): n times the normal height
+\renewcommand{\arraystretch}{1.2}
+% Minimum gap between lines when tall inline math (vectors) would crowd
+% the line above: if two lines come closer than \lineskiplimit, TeX
+% separates them by \lineskip instead. The \normal... versions are what
+% LaTeX restores on every font-size change (such as inside answer boxes),
+% so they are set too.
+\setlength{\lineskiplimit}{4pt}
+\setlength{\lineskip}{4pt}
+\setlength{\normallineskiplimit}{4pt}
+\setlength{\normallineskip}{4pt}
+
+% ---------- Exercise and solution environments ----------
+\theoremstyle{definition}
+\newtheorem*{exercise}{Exercise}               % numbered by hand below
+% \leavevmode\par puts "Solution." on a line of its own, so the first
+% answer box has the full line width to itself.
+% \keepspace{6} and \nopagebreak keep "Solution." off the last line of a
+% page: it moves to the next page together with what follows it.
+% \@beginparpenalty\@M also forbids a break between "Solution." and the
+% first (a) item, so "Solution." moves along when the first answer box
+% doesn't fit.
+\makeatletter
+\newenvironment{solution}
+  {\keepspace{6}%
+   \renewcommand{\qed}{}% no end-of-solution mark (not even an empty line); the headings mark each exercise
+   \begin{proof}[Solution]\leavevmode\par\nopagebreak
+   \@beginparpenalty\@M}
+  {\end{proof}}
+\makeatother
+
+% Answer box: white background, sharp black border.
+% hbox and varwidth upper make the box only as wide as its widest line.
+% The box can still hold several lines and \[...\] displayed equations;
+% text wraps once it reaches the maximum width, \linewidth-28pt. The 28pt
+% leaves room for the border and padding, so the box stays inside the margin.
+% nobeforeafter keeps the box on the same line as the (a), (b) label.
+% baseline sets how far the label's line sits above the box's bottom edge:
+% the box's height (\tcb@height) minus the border (0.8pt), the top padding
+% (4pt), and the height of one line of text (\ht\strutbox). This lines the
+% label up with the first line of text inside the box.
+% \tcb@height contains @, which LaTeX allows in a name only between
+% \makeatletter and \makeatother.
+% parbox=false lets blank lines inside the box start new paragraphs, each on
+% a new line. before upper gives those paragraphs one blank line of space
+% before them, as outside the box (tcolorbox otherwise sets it to zero).
+\makeatletter
+\newtcolorbox{answer}{colback=accent!4, colframe=accent!70!black,
+  boxrule=0.6pt, arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  % roomier lines inside the box: when a tall line (a vector) would come
+  % within 4pt of its neighbor, separate them by 7pt instead of 4pt
+  fontupper={\setlength{\normallineskiplimit}{4pt}\setlength{\normallineskip}{7pt}\normalsize},
+  hbox, varwidth upper=\linewidth-28pt, nobeforeafter, parbox=false,
+  baseline=\tcb@height-4.8pt-\ht\strutbox,
+  after=\par,
+  before upper app={\AddToHookNext{para/after}{\setlength{\parskip}{\baselineskip}}}}
+\makeatother
+
+% Long-answer box: same look as the answer box, but full width and able to
+% split across pages (breakable), so a tall answer never leaves a page half
+% empty. Use it for answers longer than a few lines.
+% Inside an (a), (b) list, the label would otherwise sit on a line of its
+% own above the box. \longanswer@grablabel takes the waiting label off the
+% line, and the overlay draws it beside the box's first line of text, where
+% the short answer box puts it.
+\makeatletter
+\newsavebox{\longanswer@label}
+\newcommand{\longanswer@grablabel}{%
+  \if@inlabel
+    \global\setbox\longanswer@label\box\@labels
+    \global\@inlabelfalse
+  \else
+    \global\setbox\longanswer@label\box\voidb@x
+  \fi}
+\newtcolorbox{longanswer}{enhanced, breakable,
+  colback=accent!4, colframe=accent!70!black,
+  boxrule=0.6pt, arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fontupper={\setlength{\normallineskiplimit}{4pt}\setlength{\normallineskip}{7pt}\normalsize},
+  parbox=false, before={\longanswer@grablabel\par},
+  after=\par,
+  overlay unbroken and first={\node[anchor=base west, inner sep=0pt, outer sep=0pt]
+    at ([yshift=-4.6pt-\the\ht\strutbox]frame.north west) {\usebox{\longanswer@label}};},
+  before upper app={\AddToHookNext{para/after}{\setlength{\parskip}{\baselineskip}}}}
+\makeatother
+
+% A list inside an answer box would otherwise print the (a), (b) label
+% inside the box, on top of its left border. \leavevmode prints the label
+% before the box starts. (\BeforeBeginEnvironment comes from etoolbox,
+% which tcolorbox loads.)
+\BeforeBeginEnvironment{answer}{\leavevmode}
+
+% Keep an answer box on the same page as the explanation that follows it.
+% After the box, \answer@peek looks at what comes next in the source
+% (skipping blank lines). If it is the next (a), (b) item or the end of an
+% environment, a page break may follow the box as usual. Otherwise (text
+% follows), \nopagebreak forbids a break there, so a box that would sit at
+% the bottom of a page moves to the next page with its explanation.
+\makeatletter
+\def\answer@peek{\@ifnextchar\par{\answer@eatpar}{%
+  \@ifnextchar\item{\medskip}{\@ifnextchar\end{\medskip}{\nopagebreak\medskip}}}}
+\def\answer@eatpar\par{\answer@peek}
+% \end{...} runs this hook and then "\if@ignore...\fi"; let that finish
+% first, so the peek sees the source that follows.
+\def\answer@afterend#1\fi{#1\fi\answer@peek}
+\AfterEndEnvironment{answer}{\answer@afterend}
+\AfterEndEnvironment{longanswer}{\answer@afterend}
+\makeatother
+
+\setlist[enumerate,1]{label=(\alph*), parsep=\baselineskip, itemsep=0pt}
+% Bulleted lists: an indent only as wide as the bullet, so they fit inside
+% the narrow answer boxes. nosep removes the default spacing; topsep and
+% itemsep then add half a line above the list and between items, so tall
+% math (such as \overrightarrow arrows) doesn't touch the line above.
+\setlist[itemize]{nosep, leftmargin=*, topsep=0.5\baselineskip,
+  itemsep=0.5\baselineskip}
+
+
+\title{Math 51, Chapter 4 Exercises\\
+  \large Span, subspaces, and dimension (Section 4.3)}
+\author{Jeff Trevino}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\section*{Exercise 4.1}
+\begin{exercise}
+For each of the following collections of vectors, show that either it is a
+span of finitely many vectors (so it is a linear subspace) or that it
+violates the conclusion of Proposition 4.1.11 (i.e., fails to contain a
+linear combination of \emph{some} vectors in it) so it is \emph{not} a
+linear subspace.
+\begin{enumerate}
+  \item $\left\{ \mx{ x \\ y \\ z } \in \R^3 :
+    z = 2x - y \right\}$
+  \item $\left\{ \mx{ x \\ y \\ z } \in \R^3 :
+    z = 1 + 2x - y \right\}$
+  \item $\left\{ \mx{ x \\ y } \in \R^2 :
+    y = x^2 \right\}$
+  \item $\left\{ \mx{ x \\ y \\ z } \in \R^3 :
+    3x - y + z = 0,\ x + y - 4z = 0 \right\}$ (such notation with
+    equations separated by commas means that \emph{both} equations are
+    satisfied)
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	$\left\{ \mx{ x \\ y \\ z } \in \R^3 :
+    z = 2x - y \right\}
+    = \Span(\vect{v}, \vect{w})$ for
+   $\vect{v} =
+	\mx{
+		1
+		\\0
+		\\2
+	}$
+	and $\vect{w} =
+	\mx{
+		0
+		\\1
+		\\-1
+	}.
+$
+
+	\end{answer}
+  
+  	The plane equation $z = 2x - y$ has a parametric form
+	\[
+	\mx{
+		x
+		\\y
+		\\2x - y
+	}
+	= 
+	x
+	\mx{
+		1
+		\\0
+		\\2
+	}
+	+ y
+	\mx{
+		0
+		\\1
+		\\-1
+	}	
+	 = x\vect{v} + y\vect{w}
+	 \quad\text{for}\quad
+   \vect{v} =
+	\mx{
+		1
+		\\0
+		\\2
+	}
+	\quad\text{and}\quad
+	\vect{w} =
+	\mx{
+		0
+		\\1
+		\\-1
+	}
+	.
+	\]
+	Because $x$ and $y$ can be any value, the vectors in the set $\left\{ \mx{ x \\ y \\ z } \in \R^3 :
+    z = 2x - y \right\}$ are exactly the linear combinations $x\vect{v} + y\vect{w}$, which means the set equals $\Span(\vect{v}, \vect{w})$ and is a linear subspace.
+
+  \item
+  	\begin{answer}
+	This set is not a linear subspace because it fails to contain a linear combination of a vector in it.
+	\end{answer}
+	
+	Consider the vector $\vect{v} = \mx{0\\0\\1}$, which is in the set because $1 = 1 + 2(0) - 0$. The linear combination $0\vect{v}$ lands at the origin, but  $\mx{0\\0\\0}$ does not satisfy $z = 1 + 2x - y$, because $0 = 1 + 0 - 0$ is false. The set contains $\vect{v}$, but not $c\vect{v}$ with $c = 0$, and this violates Proposition 4.1.11.
+	
+
+  \item
+  	\begin{answer}
+	This set is not a linear subspace because it fails to contain a linear combination of a vector in it.
+	\end{answer}
+	Consider the vector $\vect{v} = \mx{1\\1}$, which is in the set because $1 = (1)^2$. The linear combination $2\vect{v}$ would need to be in the set, but  $\mx{2\\2}$ does not satisfy $y = x^2$, because $2 = 2^2$ is false. The set contains $\vect{v}$, but not $c\vect{v}$ with $c = 2$, and this violates Proposition 4.1.11.
+	
+	
+
+  \item
+  \begin{answer}
+	$\left\{ \mx{ x \\ y \\ z } \in \R^3 :
+    3x - y + z = 0,\ x + y - 4z = 0 \right\}
+    = \Span(\vect{v})$ for
+   $\vect{v} =
+	\mx{
+		3
+		\\13
+		\\4
+	}.
+$
+
+	\end{answer}
+	
+	Two conditions on three unknowns leave one free variable and two determined variables. Choosing $z$ as the free variable gives $x = (3/4)z$ (adding the equations eliminates $y$) and $y = (13/4)z$ (adding $-3$ times the second equation eliminates $x$), or
+	$z\mx{3/4\\13/4\\1}$,
+	which is a multiple of $\mx{3\\13\\4}
+	$. 
+	
+	Because $z$ can be any value, the vectors in the set $\left\{ \mx{ x \\ y \\ z } \in \R^3 :
+    3x - y + z = 0,\ x + y - 4z = 0 \right\}
+$ are exactly the linear combinations $z\vect{v}$, which means the set equals $\Span(\vect{v})$ and is a linear subspace.
+
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 4.2}
+\begin{exercise}
+For $\vect{v} = \mx{ 2 \\ 0 \\ 1 }$ and
+$\vect{w} = \mx{ -1 \\ 1 \\ 3 }$, find scalars
+$a, b, c$ so that
+\[
+  \Span(\vect{v}, \vect{w})
+  = \left\{ \mx{ x \\ y \\ z } \in \R^3 :
+    ax + by + cz = 0 \right\}.
+\]
+(Hint: first find a candidate triple $(a, b, c)$ by solving for $b, c$ in
+terms of $a$ using that $\vect{v}, \vect{w}$ must satisfy $ax + by + cz = 0$,
+and then setting $a = 1$, show the resulting triple really works.)
+\end{exercise}
+
+\begin{solution}
+	\begin{answer}
+	$a = 1\quad b = 7\quad c = -2$
+	\end{answer}
+	
+	For the plane $ax + by + cz = 0$ to contain both $\vect{v}$ and $\vect{w}$, both $\vect{v}$ and $\vect{w}$ must satisfy $ax+ by + cz = 0$, with vector $\vect{n} = \mx{a\\b\\c}$ as the plane's normal vector. This means that $\mx{a\\b\\c}$ satisfies both
+	\[
+	\mx{2\\0\\1} \cdot \mx{a\\b\\c}
+	= 2a + c = 0\quad\text{and}\quad
+	\mx{-1\\1\\3} \cdot \mx{a\\b\\c} 
+	= -a + b + 3c = 0
+	\]
+	First we find $a$, $b$, and $c$. Choosing $c$ as a free variable gives $a = (-1/2)c$, and then adding $2$ times the second equation to the first gives $b = (-7/2)c$. After multiplying by $-2$ to eliminate fractions and match the hint, the solutions to both equations are the linear combination $j\vect{n}$ where $\vect{n} = \mx{1\\7\\-2} = \mx{a\\b\\c} $. Choosing $j = 1$ satisfies both equations ($2(1) + (-2) = 0$; $-(1) + (7) + 3(-2) = 0$) and the entries in $\vect{n}$ are the values of $a$, $b$, and $c$.
+	
+The span of $\vect{v}$ and $\vect{w}$ lies on the plane $ax + by + cz = 0$ because $\vect{n} \cdot (s\vect{v} + t\vect{w}) = s(\vect{n} \cdot \vect{v}) + t(\vect{n} \cdot \vect{w}) = s(0) + t(0) = 0$.
+
+A point $(x, y, z)$ on the plane $x + 7y - 2z = 0$ is a linear combination $s\vect{v} + t\vect{w}$ if there exist scalars $s$ and $t$ such that
+\[x = 2s - t
+\]
+\[
+y = t
+\]
+\[
+z = s + 3t
+\]
+With $t = y$, $s = (x + y) / 2$; by substitution into the equation for $z$,
+\[
+s + 3y = (x + y)/2 + 3y = (x + 7y)/2,
+\]
+which by the plane's equation equals $z$. Because all three equations hold, all points on the plane are a linear combination $s\vect{v} + t\vect{w}$.
+
+
+
+
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 4.3}
+\begin{exercise}
+For $\vect{v} = \mx{ 1 \\ 1 \\ 1 }$ and
+$\vect{w} = \mx{ 4 \\ 2 \\ 1 }$, find scalars
+$a, b, c$ so that
+\[
+  \Span(\vect{v}, \vect{w})
+  = \left\{ \mx{ x \\ y \\ z } \in \R^3 :
+    ax + by + cz = 0 \right\}.
+\]
+(Hint: first find a candidate triple $(a, b, c)$ by solving for $b, c$ in
+terms of $a$ using that $\vect{v}, \vect{w}$ must satisfy $ax + by + cz = 0$,
+and then setting $a = 1$ show the resulting triple really works.)
+\end{exercise}
+
+\begin{solution}
+	\begin{answer}
+	$a = 1\quad b = -3\quad c = 2$
+	\end{answer}
+	
+	For the plane
+	$ax + by + cz = 0$
+	to contain both
+	$\vect{v}$ and $\vect{w}$,
+	both $\vect{v}$ and $\vect{w}$
+	must satisfy $ax+ by + cz = 0$, with vector
+	$\vect{n} = \mx{a\\b\\c}$ as the plane's normal vector.
+	This means that
+	$\mx{a\\b\\c}$ satisfies both
+	\[
+        	\mx{1\\1\\1} \cdot \mx{a\\b\\c}
+        	= a + b + c = 0\quad\text{and}\quad
+        	\mx{4\\2\\1} \cdot \mx{a\\b\\c} 
+        	= 4a + 2b + c = 0
+	\]
+	First we find $a$, $b$, and $c$. Choosing $b$ as a free variable gives $a = (-1/3)b$ and $c = (-2/3)b$, and the solution to both equations is $\mx{(-1/3)b\\b\\(-2/3)b} = b\mx{-1/3\\1\\-2/3}$, a multiple of $\mx{1\\-3\\2}$ and the linear combination  $j\vect{n}$ where $\vect{n} = \mx{1\\-3\\2} = \mx{a\\b\\c} $.
+	
+The span of $\vect{v}$ and $\vect{w}$ lies on the plane $ax + by + cz = 0$ because $\vect{n} \cdot (s\vect{v} + t\vect{w}) = s(\vect{n} \cdot \vect{v}) + t(\vect{n} \cdot \vect{w}) = s(0) + t(0) = 0$.
+
+A point $(x, y, z)$ on the plane $x - 3y + 2z = 0$ is a linear combination $s\vect{v} + t\vect{w}$ if there exist scalars $s$ and $t$ such that
+\[x = s + 4t
+\]
+\[
+y = s + 2t
+\]
+\[
+z = s + t
+\]
+With $t = z - s$, $s = 2z - y$; by substitution into the equation for $x$,
+\[
+s + 4t = 2z - y + 4(z - s) = 2z - y + 4z - 4(2z - y) = 6z - y - 8z + 4y = -2z + 3y
+\]
+which by the plane's equation equals $x$. Because all three equations hold, all points on the plane are a linear combination $s\vect{v} + t\vect{w}$.
+
+
+
+
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 4.4}
+\begin{exercise}
+For the 4-vectors
+$\vect{w} = \mx{ -2 \\ 2 \\ 1 \\ 1 }$ and
+$\vect{w}' = \mx{ 3 \\ 4 \\ 0 \\ 1 }$, show that the
+collection of vectors
+\[
+  V = \left\{ \vect{x} =
+    \mx{ x_1 \\ x_2 \\ x_3 \\ x_4 } \in \R^4 :
+    \vect{x} \cdot \vect{w} = 0,\ \vect{x} \cdot \vect{w}' = 0 \right\}
+\]
+is a linear subspace of $\R^4$ in each of the following ways:
+\begin{enumerate}
+  \item for $\vect{x} \in V$, solve for each of $x_3$ and $x_4$ in terms of
+    $x_1$ and $x_2$ to write $V$ as a span of two vectors;
+  \item for $\vect{x} \in V$, solve for each of $x_1$ and $x_4$ in terms of
+    $x_2$ and $x_3$ to write $V$ as a span of two vectors.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	$V = \Span\left(\mx{1\\0\\5\\-3}, \mx{0\\1\\2\\-4}\right)$
+	\end{answer}
+	
+	The conditions $\vect{x} \cdot \vect{w} = 0$ and $\vect{x} \cdot \vect{w'} = 0$ require each $\vect{x}$ in $V$ to satisfy both 
+	\[
+	-2x_1 + 2x_2 + x_3 + x_4 = 0\quad\text{and}\quad 3x_1 + 4x_2 + 0x_3 + x_4 = 0
+	\]
+	
+	Subtracting equation 2 from equation 1 and solving for $x_3$ gives $x_3 = 5x_1 + 2x_2$. Equation $2$ gives $x_4 = -3x_1 - 4x_2$. This allows us to write each $\vect{x}$ in $V$ as a linear combination of two vectors:
+	\[
+	\mx{x_1\\x_2\\5x_1 + 2x_2 \\ -3x_1 - 4x_2} = x_1\mx{1\\0\\5\\-3} + x_2\mx{0\\1\\2\\-4}.
+	\]
+	Because $x_1$ and $x_2$ can be any values, the points of $V$ are exactly the linear combinations of these two vectors, and $V = \Span\left(\mx{1\\0\\5\\-3}, \mx{0\\1\\2\\-4}\right)$. Because $V$ can be written as the span of these two vectors, $V$ is a linear subspace of $\R^4$.
+
+  \item
+  \begin{answer}
+	$V = \Span\left(\mx{-2\\5\\0\\-14}, \mx{1\\0\\5\\-3}\right)$
+	\end{answer}
+	
+	The conditions $\vect{x} \cdot \vect{w} = 0$ and $\vect{x} \cdot \vect{w'} = 0$ require each $\vect{x}$ in $V$ to satisfy both 
+	\[
+	-2x_1 + 2x_2 + x_3 + x_4 = 0\quad\text{and}\quad 3x_1 + 4x_2 + 0x_3 + x_4 = 0
+	\]
+	
+	Subtracting equation $2$ from equation $1$ and solving for $x_1$ gives $x_1 = (-2/5)x_2 + (1/5)x_3$. Subtracting two times equation $2$ from equation $1$, substituting in $x_1$, and solving for $x_4$ gives $x_4 = (-14/5)x_2 - (3/5)x_3$. This allows us to write each $\vect{x}$ in $V$ as a linear combination of two vectors:
+	\[
+	\mx{(-2/5)x_2 + (1/5)x_3\\x_2\\x_3\\(-14/5)x_2 - (3/5)x_3} = x_2\mx{-2/5\\1\\0\\-14/5} + x_3\mx{1/5\\0\\1\\-3/5}.
+	\]
+	Because $x_2$ and $x_3$ can be any values, the points of $V$ are exactly the linear combinations of these two vectors. Multiplying each vector by $5$ doesn't change the span, and $V = \Span\left(\mx{-2\\5\\0\\-14}, \mx{1\\0\\5\\-3}\right)$. Because $V$ can be written as the span of these two vectors, $V$ is a linear subspace of $\R^4$.
+
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 4.5}
+\begin{exercise}
+Find a nonzero 3-vector $\vect{v}$ so that
+\[
+  \left\{ \vect{x} \in \R^3 :
+    \vect{x} \cdot \mx{ 3 \\ 2 \\ 1 } = 0,\
+    \vect{x} \cdot \mx{ -2 \\ -1 \\ 1 } = 0 \right\}
+  = \Span(\vect{v}).
+\]
+Then, using the \emph{geometric} fact that any two different planes through
+the origin in $\R^3$ meet along a line through the origin, interpret this
+algebraic outcome that the left side is the span of a single vector.
+\end{exercise}
+
+\begin{solution}
+\begin{answer}
+	$\vect{v} = \mx{3\\-5\\1}$
+	\end{answer}
+	
+	The conditions $\vect{x} \cdot \mx{3\\2\\1} = 0$ and $\vect{x} \cdot \mx{-2\\-1\\1} = 0$ require each $\vect{x}$ to satisfy both 
+	\[
+	3x + 2y + z = 0\quad\text{and}\quad -2x - y + z = 0.
+	\]
+	
+	Choosing $x$ as the free variable, the first equation gives $z = -3x - 2y$, and then substituting this result into the second equation for $z$ and solving for $y$ gives $y = (-5/3)x$. Substituting $y$ in the equation for $z$ gives $z = (1/3)x$. This allows us to write each $\vect{x}$ in the set as a linear combination of a single vector:
+	\[
+	\mx{x\\(-5/3)x\\(1/3)x} = x\mx{1\\(-5/3)\\(1/3)}
+	\]
+	Because $x$ can be any value, the points of the set are exactly the linear combinations of this vector. Multiplying the vector by $3$ doesn't change the span, and the set equals the span of $\mx{3\\-5\\1}$.
+	
+The geometric interpretation of this algebraic outcome is that each of the conditions in the set on the left describes a plane through the origin of the form $\vect{x} \cdot \vect{n} = 0$ where $\vect{n}$ is a vector normal to the plane. Because the two conditions' normal vectors are not scalar multiples of each other (the first entry requires scalar $c = (-2/3)$ while the second requires $c = -1/2$), the planes are different. Two different planes through the origin intersect at a line through the origin. This means that the set of points meeting both conditions is exactly that line through the origin. A line through the origin is the span of a single vector, and the set is equal to the span of a single vector, the line's direction vector $(3, -5, 1)$.
+
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 4.6}
+\begin{exercise}
+Find a pair of 3-vectors $\vect{v}, \vect{w}$ so that
+\[
+  \left\{ \mx{ x \\ y \\ z } \in \R^3 :
+    2x - 3y + 2z = 0 \right\}
+  = \Span(\vect{v}, \vect{w}).
+\]
+\end{exercise}
+
+\begin{solution}
+	\begin{answer}
+	$\vect{v} = \mx{0\\2\\3}$ $\vect{w} = \mx{2\\0\\-2}$ or $\vect{v} = \mx{3/2\\1\\0}$ $\vect{w} = \mx{-1\\0\\1}$
+	\end{answer}
+	
+	Consider three points that satisfy the plane equation
+	
+	$P = \mx{0\\0\\0}$, $Q = \mx{0\\2\\3}$, and $R = \mx{2\\0\\-2}$.
+	
+	Because difference vectors $\overrightarrow{PQ} = Q - P = \mx{0\\2\\3}$, and $\overrightarrow{PR} = R - P = \mx{2\\0\\-2}$ are non-collinear (the second entry requires scalar $c = 0$ while the third requires scalar $c = -2/3$), the parametric form of the plane's equation is $P + s\overrightarrow{PQ} + t\overrightarrow{PR}$, where $P$ is a point on the plane. Because $P$ is the origin, the parametric form becomes $s\overrightarrow{PQ} + t\overrightarrow{PR}$, which equals $\Span(\vect{v}, \vect{w})$.
+	
+Alternatively, we choose $y$ and $z$ as free variables and describe each point in the set as $\mx{(3/2)y - z\\y\\z}$, which equals $y\mx{(3/2)\\1\\0} + z\mx{-1\\0\\1}$. Because $y$ and $z$ can be any values, the points of the set are exactly the linear combinations of these two vectors, which equals $\Span(\vect{v}, \vect{w})$.
+
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 4.7}
+\begin{exercise}
+Define the 3-vectors
+\[
+  \vect{v} = \mx{ 1 \\ 0 \\ 1 },\
+  \vect{w} = \mx{ 1 \\ 1 \\ -1 },\
+  \vect{v}' = \mx{ 3 \\ 1 \\ 1 },\
+  \vect{w}' = \mx{ -2 \\ -3 \\ 4 }
+\]
+no two of which are scalar multiples of each other. Show in both of the
+following ways that the planes $\Span(\vect{v}, \vect{w})$ and
+$\Span(\vect{v}', \vect{w}')$ are the same:
+\begin{enumerate}
+    \item Write each of $\vect{v}'$ and $\vect{w}'$ as a linear combination of
+    $\vect{v}$ and $\vect{w}$ (so $\Span(\vect{v}', \vect{w}')$ is contained
+    in $\Span(\vect{v}, \vect{w})$, forcing equality since both spans are
+    planes).
+  \item Compute an equation for the plane $\Span(\vect{v}, \vect{w})$ and
+    check $\vect{v}', \vect{w}'$ each satisfy that equation (so both lie in
+    that plane, and hence likewise for $\Span(\vect{v}', \vect{w}')$).
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	$\vect{v'} = 2\vect{v} + 1\vect{w}$
+	
+	$\vect{w'} = 1\vect{v} - 3\vect{w}$
+	\end{answer}
+	
+	We can write $\vect{v'}$ as a linear combination of vectors $\vect{v}$ and $\vect{w}$: $\mx{3\\1\\1} = 2\mx{1\\0\\1} + 1\mx{1\\1\\-1}$.
+	
+	We can also write $\vect{w'}$ as a linear combination of vectors $\vect{v}$ and $\vect{w}$: $\mx{-2\\-3\\4} = 1\mx{1\\0\\1} - 3\mx{1\\1\\-1}$.
+
+  \item
+  	\begin{answer}
+	$x - 2y - z = 0$
+	\end{answer}
+	
+	The equation has the form $\vect{n} \cdot \vect{v} = 0$ where $\vect{n}$ is normal to plane difference vector $\vect{v}$. This means that $\vect{n}$ must satisfy both $\vect{n} \cdot \mx{1\\0\\1} = 0$ and $\vect{n} \cdot \mx{1\\1\\-1}$, or both $x + z = 0$ and $x + y - z = 0$. Solving with $x$ free gives a solution of the form $\mx{x\\-2x\\-x}$ or $x\mx{1\\-2\\-1}$, and $\vect{n} = \mx{1\\-2\\-1}$. We know that $\vect{v'}$ is a point that satisfies the equation, and we can use it to construct a difference vector $\vect{v} = \mx{x - 3\\y - 1\\z - 1}$. This gives an equation of $\mx{x - 3\\y - 1\\z - 1} \cdot \mx{1\\-2\\-1} = 0$ or $x - 2y - z= 0$. We see that both $\vect{v'}$ and $\vect{w'}$ satisfy this equation: $(3) - 2(1) - (1) = 0$ and $(-2) - 2(-3) - (4) = 0$.
+
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 4.8}
+\begin{exercise}
+Use Theorem 4.2.5 to determine the dimension (1, 2, or 3) of each of the
+following linear subspaces in $\R^3$:
+\begin{enumerate}
+  \item $\Span(\vect{v}, \vect{w})$ for
+    $\vect{v} = \mx{ -2 \\ 1 \\ 1 }$,
+    $\vect{w} = \mx{ 1 \\ 1 \\ 1 }$.
+  \item $\Span(\vect{v}', \vect{w}')$ for
+    $\vect{v}' = \mx{ 3 \\ 6 \\ -3 }$,
+    $\vect{w}' = \mx{ -2 \\ -4 \\ 2 }$.
+  \item $\Span(\vect{v}'', \vect{w}'', \vect{u}'')$ for
+    $\vect{v}'' = \mx{ 1 \\ -2 \\ 3 }$,
+    $\vect{w}'' = \mx{ 4 \\ 0 \\ 2 }$,
+    $\vect{u}'' = \mx{ 3 \\ -2 \\ 4 }$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+  	\begin{answer}
+	$2$
+	\end{answer}
+	The dimension is $2$ because $\vect{v}$ and $\vect{w}$ are not scalar multiples of each other: the first entry requires scalar $c = -1/2$ while the second entry requires scalar $c = 1$.
+
+  \item
+
+  \item
+
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 4.9}
+\begin{exercise}
+Consider the three nonzero vectors
+\[
+  \vect{v}_1 = \mx{ 1 \\ -2 \\ 3 },\quad
+  \vect{v}_2 = \mx{ 2 \\ 0 \\ 1 },\quad
+  \vect{v}_3 = \mx{ 3 \\ -2 \\ 1 }.
+\]
+\begin{enumerate}
+  \item Show that $\vect{v}_1$ does not belong to the span of $\vect{v}_2$
+    and $\vect{v}_3$. (Hint: if $\vect{v}_1 = a\vect{v}_2 + b\vect{v}_3$ for
+    some scalars $a$ and $b$, express this as a system of 3 equations on $a$
+    and $b$ and show that these equations have no simultaneous solution.)
+  \item Similarly show $\vect{v}_2$ does not belong to the span of
+    $\vect{v}_1$ and $\vect{v}_3$, and that $\vect{v}_3$ does not belong to
+    the span of $\vect{v}_1$ and $\vect{v}_2$.
+  \item Using (a) and (b), apply Theorem 4.2.5 to conclude that the linear
+    subspace $V = \Span(\vect{v}_1, \vect{v}_2, \vect{v}_3)$ in $\R^3$ has
+    dimension equal to 3 (so it coincides with $\R^3$, by Theorem 4.2.8).
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+
+  \item
+
+  \item
+
+\end{enumerate}
+\end{solution}
+
+% =====================================================================
+\section*{Exercise 4.10}
+\begin{exercise}
+Let $V$ be the span of the collection of three nonzero 3-vectors
+\[
+  \vect{v}_1 = \mx{ 1 \\ -2 \\ 3 },\quad
+  \vect{v}_2 = \mx{ 2 \\ 0 \\ 1 },\quad
+  \vect{v}_3 = \mx{ 3 \\ -2 \\ 1 }.
+\]
+Here is an approach based on orthogonality to show $\dim V = 3$ (so
+$V = \R^3$, by Theorem 4.2.8).
+\begin{enumerate}
+  \item Explain either geometrically or algebraically why if the dimension
+    were 1 or 2 then there would be a \emph{nonzero} 3-vector $\vect{n}$
+    orthogonal to the span (hint: show that for \emph{any} linear subspace of
+    $\R^3$ with dimension 1 or 2 there is a nonzero 3-vector orthogonal to
+    it).
+  \item Check directly that the simultaneous conditions
+    \[
+      \vect{n} \cdot \mx{ 1 \\ -2 \\ 3 } = 0,\quad
+      \vect{n} \cdot \mx{ 2 \\ 0 \\ 1 } = 0,\quad
+      \vect{n} \cdot \mx{ 3 \\ -2 \\ 1 } = 0
+    \]
+    on the entries of
+    $\vect{n} = \mx{ a \\ b \\ c }$ have no solution
+    $(a, b, c) \neq (0, 0, 0)$.
+  \item Use the conclusion of (b) to rule out the possibilities of the
+    dimension being 1 or 2 with the aid of (a) (so the dimension must be 3).
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+\begin{enumerate}
+  \item
+
+  \item
+
+  \item
+
+\end{enumerate}
+\end{solution}
+
+\end{document}

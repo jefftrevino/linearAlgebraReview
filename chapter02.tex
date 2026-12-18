@@ -89,11 +89,17 @@
 % answer box has the full line width to itself.
 % \keepspace{6} and \nopagebreak keep "Solution." off the last line of a
 % page: it moves to the next page together with what follows it.
+% \@beginparpenalty\@M also forbids a break between "Solution." and the
+% first (a) item, so "Solution." moves along when the first answer box
+% doesn't fit.
+\makeatletter
 \newenvironment{solution}
   {\keepspace{6}%
    \renewcommand{\qed}{}% no end-of-solution mark (not even an empty line); the headings mark each exercise
-   \begin{proof}[Solution]\leavevmode\par\nopagebreak}
+   \begin{proof}[Solution]\leavevmode\par\nopagebreak
+   \@beginparpenalty\@M}
   {\end{proof}}
+\makeatother
 
 % Answer box: white background, sharp black border.
 % hbox and varwidth upper make the box only as wide as its widest line.
@@ -117,7 +123,7 @@
   fontupper={\setlength{\normallineskiplimit}{4pt}\setlength{\normallineskip}{7pt}\normalsize},
   hbox, varwidth upper=\linewidth-28pt, nobeforeafter, parbox=false,
   baseline=\tcb@height-4.8pt-\ht\strutbox,
-  after=\par\medskip}
+  after=\par}
 \makeatother
 
 % Long-answer box: same look as the answer box, but full width and able to
@@ -141,7 +147,7 @@
   boxrule=0.6pt, arc=0pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
   fontupper={\setlength{\normallineskiplimit}{4pt}\setlength{\normallineskip}{7pt}\normalsize},
   parbox=false, before={\longanswer@grablabel\par},
-  after skip=\medskipamount,
+  after=\par,
   overlay unbroken and first={\node[anchor=base west, inner sep=0pt, outer sep=0pt]
     at ([yshift=-4.6pt-\the\ht\strutbox]frame.north west) {\usebox{\longanswer@label}};},
   before upper app={\AddToHookNext{para/after}{\setlength{\parskip}{\baselineskip}}}}
@@ -152,6 +158,23 @@
 % before the box starts. (\BeforeBeginEnvironment comes from etoolbox,
 % which tcolorbox loads.)
 \BeforeBeginEnvironment{answer}{\leavevmode}
+
+% Keep an answer box on the same page as the explanation that follows it.
+% After the box, \answer@peek looks at what comes next in the source
+% (skipping blank lines). If it is the next (a), (b) item or the end of an
+% environment, a page break may follow the box as usual. Otherwise (text
+% follows), \nopagebreak forbids a break there, so a box that would sit at
+% the bottom of a page moves to the next page with its explanation.
+\makeatletter
+\def\answer@peek{\@ifnextchar\par{\answer@eatpar}{%
+  \@ifnextchar\item{\medskip}{\@ifnextchar\end{\medskip}{\nopagebreak\medskip}}}}
+\def\answer@eatpar\par{\answer@peek}
+% \end{...} runs this hook and then "\if@ignore...\fi"; let that finish
+% first, so the peek sees the source that follows.
+\def\answer@afterend#1\fi{#1\fi\answer@peek}
+\AfterEndEnvironment{answer}{\answer@afterend}
+\AfterEndEnvironment{longanswer}{\answer@afterend}
+\makeatother
 
 \setlist[enumerate,1]{label=(\alph*)}
 % Bulleted lists (used only inside answer boxes): no extra vertical space,
